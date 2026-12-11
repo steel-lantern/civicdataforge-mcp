@@ -25,6 +25,8 @@ Apify Store: <https://apify.com/civicdataforge>
 
 Live STR proof: <https://apify.com/civicdataforge/str-permit-registry/examples/check-orlando-str-permits>
 
+**Checking an Austin short-term rental?** [Start with the Austin guide](https://civicdataforge.pages.dev/str-permit-data?ref=github-austin#austin-rentals) for the City's free jurisdiction and licensing tools. The [paid Austin Apify example](https://apify.com/civicdataforge/str-permit-registry/examples/austin-rental-permit-street-block-audit) uses two fictional addresses to show the report. Austin's public feed provides street-block candidates for review; it cannot confirm an exact address, current license status, or expiration. A missing candidate does not establish that a property is unlicensed.
+
 Dated product proof: <https://civicdataforge.pages.dev/proof>
 
 ## Pricing at a glance
@@ -35,7 +37,7 @@ Tool discovery and the request check are free. Evidence calls are paid per resul
 - AWS Marketplace API/MCP: $0.10 per successful evidence request; failed requests and idempotent retries are not billed.
 - One-off audits and weekly permit monitoring are also available.
 
-Current prices and terms: <https://civicdataforge.pages.dev/pricing.md>
+Current prices and terms: <https://civicdataforge.pages.dev/pricing>
 
 ## Add the remote MCP server
 
