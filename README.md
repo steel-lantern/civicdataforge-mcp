@@ -4,6 +4,8 @@ Developer guides: [discover tools before billing](https://github.com/equinoxaifi
 
 Export official Chicago inspection records or compare inspections across a list of exact restaurant locations. [Restaurant inspection monitoring on Apify](guides/restaurant-inspection-monitoring.md)
 
+Use a public repository shortlist to track changes. [GitHub Repo Discovery & Watch pilot](guides/github-repo-discovery-watch.md)
+
 n8n: [open our approved template in n8n's library](https://n8n.io/workflows/20002-validate-us-property-request-scope-with-civicdataforge-and-http-request/) · [setup and result guide](guides/n8n/README.md). Validate one public property request before a separate purchase; no credentials, evidence retrieval or automatic purchase in this bounded client.
 
 **Start with one request:** [try the no-charge input and purchase-option check](https://civicdataforge.pages.dev/connect-agent?utm_source=github&utm_medium=developer&utm_campaign=first_request_20260925#try-request), or [copy the cURL walkthrough](guides/first-request.md). This validates request syntax and current purchase options; it does not retrieve evidence, establish record coverage, or initiate payment.
