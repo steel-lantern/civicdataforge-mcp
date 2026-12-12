@@ -7,7 +7,7 @@ const actors = catalog.sections.flatMap(section => section.entries);
 const aliases = {
   'str-permit-registry': ['orlando rental permit', 'municipal short term rental permit', 'city str permit'],
   'fl-dbpr-vacation-rentals': ['florida dbpr license', 'vacation rental license florida', 'cnd license', 'dwe license'],
-  'restaurant-inspection-scores': ['restaurant inspection', 'chicago health inspection', 'restaurant health violation'],
+  'restaurant-inspection-scores': ['restaurant inspection', 'chicago health inspection', 'restaurant health violation', 'restaurant health inspection'],
   'property-violations': ['property code violations', 'building code violation', 'code enforcement records'],
   'texas-childcare-licensing': ['texas childcare', 'texas child care', 'hhsc operation'],
   'multistate-childcare-licensing': ['multistate childcare', 'child care license delaware', 'child care inspections connecticut'],
@@ -48,7 +48,19 @@ export function discover(raw) {
   if (!exact && ((has('los angeles') || has('citywide')) && (has('filming') || has('film permit'))) && !has('west hollywood')) {
     return hint('OUT_OF_SCOPE', 'West Hollywood is a separate jurisdiction. This catalog does not offer Los Angeles citywide film permitting.');
   }
-  const found = exact ? [exact] : actors.filter(a => aliases[a.actor.split('/')[1]].some(has));
+  const chicago = has('chicago') && /\b(inspection|inspections|reinspection|reinspections)\b/.test(q);
+  const food = /\b(restaurant|restaurants|food|health|kitchen)\b/.test(q);
+  const orlando = has('orlando') && /\b(permit|permits)\b/.test(q) && /\b(rental|rentals|str|airbnb|vrbo|municipal|city)\b/.test(q);
+  const dbpr = has('dbpr') && /\b(license|licenses|rental|rentals|status|expiry|expires|expiration|cnd|dwe)\b/.test(q);
+  const byContext = new Set([
+    ...(chicago && food ? ['restaurant-inspection-scores'] : []),
+    ...(orlando ? ['str-permit-registry'] : []),
+    ...(dbpr ? ['fl-dbpr-vacation-rentals'] : [])
+  ]);
+  const found = exact ? [exact] : actors.filter(a => {
+    const slug = a.actor.split('/')[1];
+    return byContext.has(slug) || aliases[slug].some(has);
+  });
   if (found.length > 1) return { ...hint('NEED_SCOPE', 'Which one of these tasks or jurisdictions should be checked first?'), candidates: found.map(a => a.actor) };
   if (found.length === 0) return hint('NEED_SCOPE', 'Which publisher, identifier, and jurisdiction does the request refer to?');
   const a = found[0];

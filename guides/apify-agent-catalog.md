@@ -20,6 +20,14 @@ node guides/apify-discover.mjs "Florida DBPR license"
 
 The resolver returns the exact Actor, details-tool arguments, pricing link, and any published example. It makes no network requests and does not run an Actor. It asks for scope on ambiguous or unsupported input rather than substituting a different jurisdiction. Use the [agent quickstart](https://docs.apify.com/agents/quickstart) for authorized execution.
 
+To include current public input-schema metadata and published pricing, use the read-only preflight:
+
+```sh
+node guides/apify-preflight.mjs "Has my Chicago restaurant had a food inspection since I last checked?"
+```
+
+It reads only Apify's public Actor and default-build metadata. It does not send the prompt or any supplied address/license number, fetch records, request a token, or create a run. The three guided cases are Chicago inspection monitoring, municipal STR address evidence, and Florida DBPR exact-license lookup. Rates are the effective public schedule, not a personalized cost quote. Unsupported, ambiguous, or stale-schema cases do not get guessed inputs.
+
 ## Property, licensing, and credentialing
 
 | Job | Exact Actor | Start with |
