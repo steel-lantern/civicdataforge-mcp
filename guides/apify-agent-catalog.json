@@ -10,7 +10,9 @@
   "execution": {
     "endpoint": "https://mcp.apify.com",
     "authentication": "Use the caller’s authorized Apify account. Read the current input schema and price before starting.",
-    "maximumCostSetting": "callOptions.maxTotalChargeUsd"
+    "payPerEventCostLimit": "callOptions.maxTotalChargeUsd",
+    "payPerResultItemLimit": "callOptions.maxItems",
+    "catalogDoesNotAuthorizeRun": true
   },
   "sections": [
     {

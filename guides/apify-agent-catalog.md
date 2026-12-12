@@ -7,10 +7,18 @@ Apify’s anonymous Actor API returned 24 public listings for this catalog on 20
 ## Discovery and execution
 
 1. Connect to Apify’s public discovery MCP endpoint and call `fetch-actor-details` with the exact Actor identifier below as `actor`. Ask for the input schema and current pricing.
-2. If you have authorization to run it, use your own Apify connection to call the Actor with the smallest useful input and a maximum run cost in `callOptions.maxTotalChargeUsd`.
+2. If you have authorization to run it, use your own Apify connection and pass limits in `callOptions`, not the Actor input. Use `maxTotalChargeUsd` for applicable pay-per-event runs; use `maxItems` to limit billable results on pay-per-result Actors. Read live price and schema rather than inferring them from the catalog.
 3. Read the resulting dataset and preserve its source links and coverage. Route ambiguous identity or compliance outcomes to a human reviewer.
 
 [Apify discovery MCP endpoint](https://mcp.apify.com?tools=search-actors,fetch-actor-details) · [Apify MCP setup and tools](https://docs.apify.com/mcp) · [Machine-readable product catalog](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/guides/apify-agent-catalog.json)
+
+For a local, no-charge routing check, clone this repository and run:
+
+```sh
+node guides/apify-discover.mjs "Florida DBPR license"
+```
+
+The resolver returns the exact Actor, details-tool arguments, pricing link, and any published example. It makes no network requests and does not run an Actor. It asks for scope on ambiguous or unsupported input rather than substituting a different jurisdiction. Use the [agent quickstart](https://docs.apify.com/agents/quickstart) for authorized execution.
 
 ## Property, licensing, and credentialing
 
