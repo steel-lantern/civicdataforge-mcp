@@ -17,7 +17,6 @@
         {
           "name": "X-Apify-Token",
           "description": "Optional caller-owned Apify API token. Paid Actor calls require an Apify token or a CivicDataForge API key. Discovery and the free permit helper require neither.",
-          "isRequired": false,
           "isSecret": true
         }
       ]
