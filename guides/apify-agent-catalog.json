@@ -1,0 +1,360 @@
+{
+  "title": "CivicDataForge public Apify tools",
+  "publicActorReadbackAt": "2026-12-12T09:22:31.029Z",
+  "actorCount": 24,
+  "publicDiscovery": {
+    "endpoint": "https://mcp.apify.com?tools=search-actors,fetch-actor-details",
+    "exactDetailsTool": "fetch-actor-details",
+    "detailInputKey": "actor"
+  },
+  "execution": {
+    "endpoint": "https://mcp.apify.com",
+    "authentication": "Use the caller’s authorized Apify account. Read the current input schema and price before starting.",
+    "maximumCostSetting": "callOptions.maxTotalChargeUsd"
+  },
+  "sections": [
+    {
+      "group": "property-and-licensing",
+      "title": "Property, licensing, and credentialing",
+      "entries": [
+        {
+          "actor": "civicdataforge/str-permit-registry",
+          "title": "US Short-Term Rental Permit Lookup",
+          "actorId": "NJbyqWXpegfaImequ",
+          "task": "Check a U.S. short-term rental address against official municipal permit records",
+          "audience": "Property operations and rental compliance",
+          "firstRun": "Start with Orlando address evidence. Retain the city source, match status, and coverage.",
+          "apifyStorePage": "https://apify.com/civicdataforge/str-permit-registry",
+          "apiReference": "https://apify.com/civicdataforge/str-permit-registry/api",
+          "pricingPage": "https://apify.com/civicdataforge/str-permit-registry/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--str-permit-registry",
+          "example": "https://apify.com/civicdataforge/str-permit-registry/examples/check-orlando-str-address-evidence"
+        },
+        {
+          "actor": "civicdataforge/fl-dbpr-vacation-rentals",
+          "title": "Florida DBPR Vacation Rental License Lookup",
+          "actorId": "DcVHAhDzE2eVnmHMg",
+          "task": "Look up Florida DBPR vacation rental license records",
+          "audience": "Florida rental licensing and property operations",
+          "firstRun": "Start with two known license identifiers. State license and municipal permit checks are separate.",
+          "apifyStorePage": "https://apify.com/civicdataforge/fl-dbpr-vacation-rentals",
+          "apiReference": "https://apify.com/civicdataforge/fl-dbpr-vacation-rentals/api",
+          "pricingPage": "https://apify.com/civicdataforge/fl-dbpr-vacation-rentals/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--fl-dbpr-vacation-rentals",
+          "example": "https://apify.com/civicdataforge/fl-dbpr-vacation-rentals/examples/check-two-florida-dbpr-license-ids"
+        },
+        {
+          "actor": "civicdataforge/restaurant-inspection-scores",
+          "title": "Restaurant Health Inspection & Violation Lookup",
+          "actorId": "bBZtR2jMMwiavqSBk",
+          "task": "Look up restaurant health inspections or compare Chicago snapshots by exact license ID",
+          "audience": "Restaurant operations and food-safety data",
+          "firstRun": "Start with one Chicago license. Keep the completed snapshot and the source coverage for later comparison.",
+          "apifyStorePage": "https://apify.com/civicdataforge/restaurant-inspection-scores",
+          "apiReference": "https://apify.com/civicdataforge/restaurant-inspection-scores/api",
+          "pricingPage": "https://apify.com/civicdataforge/restaurant-inspection-scores/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--restaurant-inspection-scores",
+          "example": "https://apify.com/civicdataforge/restaurant-inspection-scores/examples/monitor-chicago-restaurant-inspections-by-license-id"
+        },
+        {
+          "actor": "civicdataforge/property-violations",
+          "title": "Property Code Violations — Chicago, NYC, SF & Austin",
+          "actorId": "5Ne1jNQCukLW4offn",
+          "task": "Find published municipal building or property code violation records",
+          "audience": "Civic data and property operations",
+          "firstRun": "Start with one supported city and a bounded query. Report the publisher status and date.",
+          "apifyStorePage": "https://apify.com/civicdataforge/property-violations",
+          "apiReference": "https://apify.com/civicdataforge/property-violations/api",
+          "pricingPage": "https://apify.com/civicdataforge/property-violations/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--property-violations"
+        },
+        {
+          "actor": "civicdataforge/texas-childcare-licensing",
+          "title": "Texas Child Care License & Inspection Lookup",
+          "actorId": "RgxfuTacueSbESAJL",
+          "task": "Look up official Texas childcare licensing and inspection records by operation ID",
+          "audience": "Childcare data and referral researchers",
+          "firstRun": "Use one public operation ID and retain coverage limits and published inspection dates.",
+          "apifyStorePage": "https://apify.com/civicdataforge/texas-childcare-licensing",
+          "apiReference": "https://apify.com/civicdataforge/texas-childcare-licensing/api",
+          "pricingPage": "https://apify.com/civicdataforge/texas-childcare-licensing/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--texas-childcare-licensing"
+        },
+        {
+          "actor": "civicdataforge/multistate-childcare-licensing",
+          "title": "Child Care License Lookup for NY, NJ, CO, CT & DE",
+          "actorId": "DDy9hjKyAsSXiGG8E",
+          "task": "Look up published childcare licensing in New York, New Jersey, Colorado, Connecticut or Delaware",
+          "audience": "Childcare data and public-records researchers",
+          "firstRun": "Use one state and a bounded city query. Coverage and reported fields differ by state.",
+          "apifyStorePage": "https://apify.com/civicdataforge/multistate-childcare-licensing",
+          "apiReference": "https://apify.com/civicdataforge/multistate-childcare-licensing/api",
+          "pricingPage": "https://apify.com/civicdataforge/multistate-childcare-licensing/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--multistate-childcare-licensing"
+        },
+        {
+          "actor": "civicdataforge/leie-exclusion-screening",
+          "title": "OIG Exclusion List Lookup by NPI or Name",
+          "actorId": "tjDCKBrcuGaVcf62A",
+          "task": "Retrieve OIG exclusion screening evidence by NPI or name",
+          "audience": "Provider credentialing and compliance operations",
+          "firstRun": "Use an exact public NPI for a bounded lookup. Keep name-only candidates in human review.",
+          "apifyStorePage": "https://apify.com/civicdataforge/leie-exclusion-screening",
+          "apiReference": "https://apify.com/civicdataforge/leie-exclusion-screening/api",
+          "pricingPage": "https://apify.com/civicdataforge/leie-exclusion-screening/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--leie-exclusion-screening"
+        }
+      ]
+    },
+    {
+      "group": "company-and-compliance",
+      "title": "Company, trade and environmental evidence",
+      "entries": [
+        {
+          "actor": "civicdataforge/india-company-registry",
+          "title": "India Company Lookup by CIN — MCA & GLEIF LEI",
+          "actorId": "P5CCMgThEnbdVFQ0P",
+          "task": "Look up an Indian CIN and its exact GLEIF LEI",
+          "audience": "Company verification and procurement",
+          "firstRun": "Try the published GLEIF-only example. MCA records require the caller’s separate government data key.",
+          "apifyStorePage": "https://apify.com/civicdataforge/india-company-registry",
+          "apiReference": "https://apify.com/civicdataforge/india-company-registry/api",
+          "pricingPage": "https://apify.com/civicdataforge/india-company-registry/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--india-company-registry",
+          "example": "https://apify.com/civicdataforge/india-company-registry/examples/verify-india-company-by-cin"
+        },
+        {
+          "actor": "civicdataforge/norway-company-evidence",
+          "title": "Norway Company Registry Lookup",
+          "actorId": "L9veafufAtLFNgiWP",
+          "task": "Find Norwegian company registry evidence by organization number",
+          "audience": "Nordic procurement and entity verification",
+          "firstRun": "Use one public organization number and retain the registry source.",
+          "apifyStorePage": "https://apify.com/civicdataforge/norway-company-evidence",
+          "apiReference": "https://apify.com/civicdataforge/norway-company-evidence/api",
+          "pricingPage": "https://apify.com/civicdataforge/norway-company-evidence/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--norway-company-evidence",
+          "example": "https://apify.com/civicdataforge/norway-company-evidence/examples/look-up-norway-company-by-organisation-number"
+        },
+        {
+          "actor": "civicdataforge/cross-border-restricted-party-evidence",
+          "title": "US Consolidated Screening List Lookup",
+          "actorId": "c8kc65IZxqSTdCrRD",
+          "task": "Retrieve candidate matches from the U.S. Consolidated Screening List",
+          "audience": "Trade compliance operations",
+          "firstRun": "Run one public test name and inspect the source list and matching evidence. Refer unresolved identities to a reviewer.",
+          "apifyStorePage": "https://apify.com/civicdataforge/cross-border-restricted-party-evidence",
+          "apiReference": "https://apify.com/civicdataforge/cross-border-restricted-party-evidence/api",
+          "pricingPage": "https://apify.com/civicdataforge/cross-border-restricted-party-evidence/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--cross-border-restricted-party-evidence"
+        },
+        {
+          "actor": "civicdataforge/epa-echo-facility-compliance",
+          "title": "EPA ECHO Facility Compliance Lookup by FRS ID",
+          "actorId": "8KrgJjVYCfBmDtdlB",
+          "task": "Look up source-linked EPA ECHO facility evidence by FRS ID",
+          "audience": "Environmental data, EHS and facilities research",
+          "firstRun": "Use one public facility ID and keep the publisher’s time range and coverage.",
+          "apifyStorePage": "https://apify.com/civicdataforge/epa-echo-facility-compliance",
+          "apiReference": "https://apify.com/civicdataforge/epa-echo-facility-compliance/api",
+          "pricingPage": "https://apify.com/civicdataforge/epa-echo-facility-compliance/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--epa-echo-facility-compliance"
+        },
+        {
+          "actor": "civicdataforge/evidence-review-workflow",
+          "title": "Government Records Review Queue API",
+          "actorId": "FcGODT92pjDfNSKLc",
+          "task": "Turn a source-linked government record receipt into a human review case",
+          "audience": "Data operations and compliance workflow builders",
+          "firstRun": "Start with one authorized evidence receipt and a caller-owned review decision.",
+          "apifyStorePage": "https://apify.com/civicdataforge/evidence-review-workflow",
+          "apiReference": "https://apify.com/civicdataforge/evidence-review-workflow/api",
+          "pricingPage": "https://apify.com/civicdataforge/evidence-review-workflow/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--evidence-review-workflow"
+        },
+        {
+          "actor": "civicdataforge/civicdataforge-evidence-gateway",
+          "title": "Government Records API & MCP Connector",
+          "actorId": "y1xw8kPgXj1xIsJO1",
+          "task": "Route a bounded government records question to the CivicDataForge evidence gateway",
+          "audience": "MCP and workflow builders building source-backed requests",
+          "firstRun": "Choose one supported task and inspect the source and scope before any paid execution.",
+          "apifyStorePage": "https://apify.com/civicdataforge/civicdataforge-evidence-gateway",
+          "apiReference": "https://apify.com/civicdataforge/civicdataforge-evidence-gateway/api",
+          "pricingPage": "https://apify.com/civicdataforge/civicdataforge-evidence-gateway/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--civicdataforge-evidence-gateway"
+        }
+      ]
+    },
+    {
+      "group": "media-mapping-and-publishing",
+      "title": "Media, geospatial and publishing",
+      "entries": [
+        {
+          "actor": "civicdataforge/nyc-film-permits",
+          "title": "NYC Film Permit Lookup by Date & Borough",
+          "actorId": "ImmRrE4Msebkpm1KZ",
+          "task": "Export NYC filming permits by date and borough",
+          "audience": "Film production and location research",
+          "firstRun": "Try the 10-row Manhattan March 2026 example and inspect the city’s scheduled activity.",
+          "apifyStorePage": "https://apify.com/civicdataforge/nyc-film-permits",
+          "apiReference": "https://apify.com/civicdataforge/nyc-film-permits/api",
+          "pricingPage": "https://apify.com/civicdataforge/nyc-film-permits/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--nyc-film-permits",
+          "example": "https://apify.com/civicdataforge/nyc-film-permits/examples/export-manhattan-film-permits-for-march-2026"
+        },
+        {
+          "actor": "civicdataforge/la-film-permits",
+          "title": "West Hollywood Film Permit Lookup",
+          "actorId": "f4Id11WUxHCDYsUmr",
+          "task": "Look up published West Hollywood film permits by date",
+          "audience": "Film production and West Hollywood location scouts",
+          "firstRun": "Use a bounded date range for the West Hollywood publisher.",
+          "apifyStorePage": "https://apify.com/civicdataforge/la-film-permits",
+          "apiReference": "https://apify.com/civicdataforge/la-film-permits/api",
+          "pricingPage": "https://apify.com/civicdataforge/la-film-permits/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--la-film-permits"
+        },
+        {
+          "actor": "civicdataforge/music-publishing-splits",
+          "title": "Songwriter & Publisher Shares Lookup — The MLC",
+          "actorId": "Nz1d0bJ6K3PbwafhQ",
+          "task": "Find songwriter and publisher information reported by The MLC",
+          "audience": "Music publishing and rights operations",
+          "firstRun": "Start with a public song title or ISWC and keep the publisher’s stated coverage.",
+          "apifyStorePage": "https://apify.com/civicdataforge/music-publishing-splits",
+          "apiReference": "https://apify.com/civicdataforge/music-publishing-splits/api",
+          "pricingPage": "https://apify.com/civicdataforge/music-publishing-splits/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--music-publishing-splits",
+          "example": "https://apify.com/civicdataforge/music-publishing-splits/examples/find-songwriter-ownership-by-song-title"
+        },
+        {
+          "actor": "civicdataforge/devto-publication-evidence",
+          "title": "DEV.to Article Publication Status Checker",
+          "actorId": "ES7hLewF7v9amqu1r",
+          "task": "Check the public publication state of a DEV article",
+          "audience": "Developer publishing and feed automation",
+          "firstRun": "Use one article URL and retain the observed endpoint fields and status.",
+          "apifyStorePage": "https://apify.com/civicdataforge/devto-publication-evidence",
+          "apiReference": "https://apify.com/civicdataforge/devto-publication-evidence/api",
+          "pricingPage": "https://apify.com/civicdataforge/devto-publication-evidence/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--devto-publication-evidence"
+        },
+        {
+          "actor": "civicdataforge/earth-observation-evidence",
+          "title": "NASA HLS & Sentinel Scene Metadata Search",
+          "actorId": "hLegZU9lt9g5hT2sQ",
+          "task": "Find NASA HLS and Copernicus Sentinel scene identifiers and footprints for an area and date window",
+          "audience": "GIS and remote sensing developers",
+          "firstRun": "Use a small bounding box and date range and inspect source scene metadata.",
+          "apifyStorePage": "https://apify.com/civicdataforge/earth-observation-evidence",
+          "apiReference": "https://apify.com/civicdataforge/earth-observation-evidence/api",
+          "pricingPage": "https://apify.com/civicdataforge/earth-observation-evidence/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--earth-observation-evidence"
+        },
+        {
+          "actor": "civicdataforge/civic-telemetry-spine",
+          "title": "US Weather, Earthquakes & Water Data + India Alerts",
+          "actorId": "vaZpBQLhRXQUfdUb1",
+          "task": "Retrieve timestamped official U.S. weather, earthquake or water feeds, or India public safety alerts",
+          "audience": "Civic tech and hazard-feed developers",
+          "firstRun": "Select one publisher and record its timestamp and freshness.",
+          "apifyStorePage": "https://apify.com/civicdataforge/civic-telemetry-spine",
+          "apiReference": "https://apify.com/civicdataforge/civic-telemetry-spine/api",
+          "pricingPage": "https://apify.com/civicdataforge/civic-telemetry-spine/pricing",
+          "detectedPricingModel": "FREE",
+          "mcpToolName": "civicdataforge--civic-telemetry-spine"
+        }
+      ]
+    },
+    {
+      "group": "feed-and-commerce-operations",
+      "title": "Feed and commerce operations",
+      "entries": [
+        {
+          "actor": "civicdataforge/job-feed-cleanup",
+          "title": "Job Feed Cleanup",
+          "actorId": "95X967Pk94kvotSk8",
+          "task": "Check imported Greenhouse, Lever or Ashby job listings and flag duplicates or uncertainty",
+          "audience": "Job-board operators and feed integration teams",
+          "firstRun": "Start with a small authorized feed sample that includes duplicate or uncertain entries.",
+          "apifyStorePage": "https://apify.com/civicdataforge/job-feed-cleanup",
+          "apiReference": "https://apify.com/civicdataforge/job-feed-cleanup/api",
+          "pricingPage": "https://apify.com/civicdataforge/job-feed-cleanup/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--job-feed-cleanup"
+        },
+        {
+          "actor": "civicdataforge/ad-to-offer-tracker",
+          "title": "Ad-to-Offer Tracker",
+          "actorId": "4fPETVbtCCMw702Fp",
+          "task": "Compare the offer on landing pages referenced by supplied ad records",
+          "audience": "Performance marketing and ecommerce operations",
+          "firstRun": "Use two authorized observations for the same landing page and keep inaccessible destinations in review.",
+          "apifyStorePage": "https://apify.com/civicdataforge/ad-to-offer-tracker",
+          "apiReference": "https://apify.com/civicdataforge/ad-to-offer-tracker/api",
+          "pricingPage": "https://apify.com/civicdataforge/ad-to-offer-tracker/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--ad-to-offer-tracker"
+        },
+        {
+          "actor": "civicdataforge/used-equipment-sold-comps",
+          "title": "Used Equipment Sold Comps",
+          "actorId": "v8sg0WacAsFyM0g27",
+          "task": "Build a price range from qualifying completed vehicle or equipment sales",
+          "audience": "Fleet resale and equipment remarketing",
+          "firstRun": "Start with a supported completed-sale source and inspect sample size and exclusions.",
+          "apifyStorePage": "https://apify.com/civicdataforge/used-equipment-sold-comps",
+          "apiReference": "https://apify.com/civicdataforge/used-equipment-sold-comps/api",
+          "pricingPage": "https://apify.com/civicdataforge/used-equipment-sold-comps/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--used-equipment-sold-comps"
+        },
+        {
+          "actor": "civicdataforge/amazon-review-defect-alerts",
+          "title": "Amazon Review Defect Alerts",
+          "actorId": "QZGMIsAw5xDbN20fn",
+          "task": "Flag change in reported product defect topics for an exact variant in authorized review exports",
+          "audience": "Seller operations and product quality",
+          "firstRun": "Start with a clearly labeled review export and verify exact-variant scope and minimum sample conditions.",
+          "apifyStorePage": "https://apify.com/civicdataforge/amazon-review-defect-alerts",
+          "apiReference": "https://apify.com/civicdataforge/amazon-review-defect-alerts/api",
+          "pricingPage": "https://apify.com/civicdataforge/amazon-review-defect-alerts/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--amazon-review-defect-alerts"
+        },
+        {
+          "actor": "civicdataforge/retail-price-stock-watch",
+          "title": "Retail Price and Stock Watch",
+          "actorId": "XxLlAkWcaf4odoJ4x",
+          "task": "Compare matching retail SKUs, packs and delivery conditions across price and stock observations",
+          "audience": "Retail pricing and inventory operations",
+          "firstRun": "Compare like barcode, pack, postcode and fulfillment and inspect any coverage gaps before acting.",
+          "apifyStorePage": "https://apify.com/civicdataforge/retail-price-stock-watch",
+          "apiReference": "https://apify.com/civicdataforge/retail-price-stock-watch/api",
+          "pricingPage": "https://apify.com/civicdataforge/retail-price-stock-watch/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--retail-price-stock-watch"
+        }
+      ]
+    }
+  ]
+}

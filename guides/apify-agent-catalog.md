@@ -1,0 +1,57 @@
+# CivicDataForge Apify tools for agents
+
+Choose a public Actor by the job you need to do. Open its exact Store listing, input schema, and pricing before you run it. Use the published examples for a small first check.
+
+Apify’s anonymous Actor API returned 24 public listings for this catalog on 2026-12-12. Prices and availability can change.
+
+## Discovery and execution
+
+1. Connect to Apify’s public discovery MCP endpoint and call `fetch-actor-details` with the exact Actor identifier below as `actor`. Ask for the input schema and current pricing.
+2. If you have authorization to run it, use your own Apify connection to call the Actor with the smallest useful input and a maximum run cost in `callOptions.maxTotalChargeUsd`.
+3. Read the resulting dataset and preserve its source links and coverage. Route ambiguous identity or compliance outcomes to a human reviewer.
+
+[Apify discovery MCP endpoint](https://mcp.apify.com?tools=search-actors,fetch-actor-details) · [Apify MCP setup and tools](https://docs.apify.com/mcp) · [Machine-readable product catalog](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/guides/apify-agent-catalog.json)
+
+## Property, licensing, and credentialing
+
+| Job | Exact Actor | Start with |
+| --- | --- | --- |
+| Check a U.S. short-term rental address against official municipal permit records | [civicdataforge/str-permit-registry](https://apify.com/civicdataforge/str-permit-registry) | Start with Orlando address evidence. Retain the city source, match status, and coverage. [Public example](https://apify.com/civicdataforge/str-permit-registry/examples/check-orlando-str-address-evidence) · [Markdown](https://apify.com/civicdataforge/str-permit-registry/examples/check-orlando-str-address-evidence.md) |
+| Look up Florida DBPR vacation rental license records | [civicdataforge/fl-dbpr-vacation-rentals](https://apify.com/civicdataforge/fl-dbpr-vacation-rentals) | Start with two known license identifiers. State license and municipal permit checks are separate. [Public example](https://apify.com/civicdataforge/fl-dbpr-vacation-rentals/examples/check-two-florida-dbpr-license-ids) |
+| Look up restaurant health inspections or compare Chicago snapshots by exact license ID | [civicdataforge/restaurant-inspection-scores](https://apify.com/civicdataforge/restaurant-inspection-scores) | Start with one Chicago license. Keep the completed snapshot and the source coverage for later comparison. [Public example](https://apify.com/civicdataforge/restaurant-inspection-scores/examples/monitor-chicago-restaurant-inspections-by-license-id) · [Markdown](https://apify.com/civicdataforge/restaurant-inspection-scores/examples/monitor-chicago-restaurant-inspections-by-license-id.md) |
+| Find published municipal building or property code violation records | [civicdataforge/property-violations](https://apify.com/civicdataforge/property-violations) | Start with one supported city and a bounded query. Report the publisher status and date. |
+| Look up official Texas childcare licensing and inspection records by operation ID | [civicdataforge/texas-childcare-licensing](https://apify.com/civicdataforge/texas-childcare-licensing) | Use one public operation ID and retain coverage limits and published inspection dates. |
+| Look up published childcare licensing in New York, New Jersey, Colorado, Connecticut or Delaware | [civicdataforge/multistate-childcare-licensing](https://apify.com/civicdataforge/multistate-childcare-licensing) | Use one state and a bounded city query. Coverage and reported fields differ by state. |
+| Retrieve OIG exclusion screening evidence by NPI or name | [civicdataforge/leie-exclusion-screening](https://apify.com/civicdataforge/leie-exclusion-screening) | Use an exact public NPI for a bounded lookup. Keep name-only candidates in human review. |
+
+## Company, trade and environmental evidence
+
+| Job | Exact Actor | Start with |
+| --- | --- | --- |
+| Look up an Indian CIN and its exact GLEIF LEI | [civicdataforge/india-company-registry](https://apify.com/civicdataforge/india-company-registry) | Try the published GLEIF-only example. MCA records require the caller’s separate government data key. [Public example](https://apify.com/civicdataforge/india-company-registry/examples/verify-india-company-by-cin) |
+| Find Norwegian company registry evidence by organization number | [civicdataforge/norway-company-evidence](https://apify.com/civicdataforge/norway-company-evidence) | Use one public organization number and retain the registry source. [Public example](https://apify.com/civicdataforge/norway-company-evidence/examples/look-up-norway-company-by-organisation-number) |
+| Retrieve candidate matches from the U.S. Consolidated Screening List | [civicdataforge/cross-border-restricted-party-evidence](https://apify.com/civicdataforge/cross-border-restricted-party-evidence) | Run one public test name and inspect the source list and matching evidence. Refer unresolved identities to a reviewer. |
+| Look up source-linked EPA ECHO facility evidence by FRS ID | [civicdataforge/epa-echo-facility-compliance](https://apify.com/civicdataforge/epa-echo-facility-compliance) | Use one public facility ID and keep the publisher’s time range and coverage. |
+| Turn a source-linked government record receipt into a human review case | [civicdataforge/evidence-review-workflow](https://apify.com/civicdataforge/evidence-review-workflow) | Start with one authorized evidence receipt and a caller-owned review decision. |
+| Route a bounded government records question to the CivicDataForge evidence gateway | [civicdataforge/civicdataforge-evidence-gateway](https://apify.com/civicdataforge/civicdataforge-evidence-gateway) | Choose one supported task and inspect the source and scope before any paid execution. |
+
+## Media, geospatial and publishing
+
+| Job | Exact Actor | Start with |
+| --- | --- | --- |
+| Export NYC filming permits by date and borough | [civicdataforge/nyc-film-permits](https://apify.com/civicdataforge/nyc-film-permits) | Try the 10-row Manhattan March 2026 example and inspect the city’s scheduled activity. [Public example](https://apify.com/civicdataforge/nyc-film-permits/examples/export-manhattan-film-permits-for-march-2026) · [Markdown](https://apify.com/civicdataforge/nyc-film-permits/examples/export-manhattan-film-permits-for-march-2026.md) |
+| Look up published West Hollywood film permits by date | [civicdataforge/la-film-permits](https://apify.com/civicdataforge/la-film-permits) | Use a bounded date range for the West Hollywood publisher. |
+| Find songwriter and publisher information reported by The MLC | [civicdataforge/music-publishing-splits](https://apify.com/civicdataforge/music-publishing-splits) | Start with a public song title or ISWC and keep the publisher’s stated coverage. [Public example](https://apify.com/civicdataforge/music-publishing-splits/examples/find-songwriter-ownership-by-song-title) |
+| Check the public publication state of a DEV article | [civicdataforge/devto-publication-evidence](https://apify.com/civicdataforge/devto-publication-evidence) | Use one article URL and retain the observed endpoint fields and status. |
+| Find NASA HLS and Copernicus Sentinel scene identifiers and footprints for an area and date window | [civicdataforge/earth-observation-evidence](https://apify.com/civicdataforge/earth-observation-evidence) | Use a small bounding box and date range and inspect source scene metadata. |
+| Retrieve timestamped official U.S. weather, earthquake or water feeds, or India public safety alerts | [civicdataforge/civic-telemetry-spine](https://apify.com/civicdataforge/civic-telemetry-spine) | Select one publisher and record its timestamp and freshness. |
+
+## Feed and commerce operations
+
+| Job | Exact Actor | Start with |
+| --- | --- | --- |
+| Check imported Greenhouse, Lever or Ashby job listings and flag duplicates or uncertainty | [civicdataforge/job-feed-cleanup](https://apify.com/civicdataforge/job-feed-cleanup) | Start with a small authorized feed sample that includes duplicate or uncertain entries. |
+| Compare the offer on landing pages referenced by supplied ad records | [civicdataforge/ad-to-offer-tracker](https://apify.com/civicdataforge/ad-to-offer-tracker) | Use two authorized observations for the same landing page and keep inaccessible destinations in review. |
+| Build a price range from qualifying completed vehicle or equipment sales | [civicdataforge/used-equipment-sold-comps](https://apify.com/civicdataforge/used-equipment-sold-comps) | Start with a supported completed-sale source and inspect sample size and exclusions. |
+| Flag change in reported product defect topics for an exact variant in authorized review exports | [civicdataforge/amazon-review-defect-alerts](https://apify.com/civicdataforge/amazon-review-defect-alerts) | Start with a clearly labeled review export and verify exact-variant scope and minimum sample conditions. |
+| Compare matching retail SKUs, packs and delivery conditions across price and stock observations | [civicdataforge/retail-price-stock-watch](https://apify.com/civicdataforge/retail-price-stock-watch) | Compare like barcode, pack, postcode and fulfillment and inspect any coverage gaps before acting. |
