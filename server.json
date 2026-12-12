@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.equinoxaifinance-rgb/civicdataforge",
   "title": "CivicDataForge Public-Records Data",
-  "description": "Ten government-record evidence tools for property, healthcare, facilities, Norway, and routing.",
-  "version": "1.4.1",
+  "description": "Public-records tools for permits, inspections, government registries, and evidence routing.",
+  "version": "1.4.4",
   "repository": {
     "url": "https://github.com/equinoxaifinance-rgb/civicdataforge-mcp",
     "source": "github"
@@ -16,8 +16,8 @@
       "headers": [
         {
           "name": "X-Apify-Token",
-          "description": "Raw caller-owned Apify API token. Public initialize and tools/list discovery do not require it; tool calls do.",
-          "isRequired": true,
+          "description": "Optional caller-owned Apify API token. Paid Actor calls require an Apify token or a CivicDataForge API key. Discovery and the free permit helper require neither.",
+          "isRequired": false,
           "isSecret": true
         }
       ]

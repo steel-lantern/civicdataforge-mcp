@@ -17,7 +17,7 @@ Open the Chicago example, set the maximum to five, and run it. Review each inspe
 
 ## Compare inspections for an exact location
 
-Use the establishment ID supplied by its health department. The Chicago example below uses a public license identifier. Enter it as a string and keep your own internal reference separate. [Chicago publisher records for license 3109212](https://data.cityofchicago.org/resource/4ijn-s7e5.json?license_=3109212&%24select=inspection_id%2Cinspection_date%2Cresults)
+Open the prefilled Chicago starter to run one public establishment license. For another location, enter the ID supplied by its health department as a string and keep your internal reference separate. [Run the Chicago starter](https://apify.com/civicdataforge/restaurant-inspection-scores/examples/monitor-chicago-restaurant-inspections-by-license-id) · [Starter Markdown for agents](https://apify.com/civicdataforge/restaurant-inspection-scores/examples/monitor-chicago-restaurant-inspections-by-license-id.md) · [Chicago publisher records for license 3109212](https://data.cityofchicago.org/resource/4ijn-s7e5.json?license_=3109212&%24select=inspection_id%2Cinspection_date%2Cresults)
 
 ```json
 {
