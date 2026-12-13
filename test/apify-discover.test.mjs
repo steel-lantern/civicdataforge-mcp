@@ -5,9 +5,10 @@ import { discover } from '../guides/apify-discover.mjs';
 
 const catalog = JSON.parse(readFileSync(new URL('../guides/apify-agent-catalog.json', import.meta.url), 'utf8'));
 
-test('each of 24 actors and its exact ID resolve without an execution route', () => {
+test('each catalog Actor and its exact ID resolve without an execution route', () => {
   const actors = catalog.sections.flatMap(section => section.entries);
-  assert.equal(actors.length, 24);
+  assert.equal(actors.length, catalog.actorCount);
+  assert.equal(new Set(actors.map(actor => actor.actor)).size, actors.length);
   for (const a of actors) {
     for (const key of [a.actor, a.actorId]) {
       const answer = discover(key);
@@ -36,4 +37,17 @@ test('reduces false matches and refuses to broaden West Hollywood', () => {
   assert.equal(discover('compare NYC film permits with West Hollywood film permits').state, 'NEED_SCOPE');
   assert.equal(discover('do I have a permit').state, 'NEED_SCOPE');
   assert.equal(discover('x'.repeat(5000)).state, 'NEED_SCOPE');
+});
+
+test('routes the four monitoring jobs while preserving ambiguous requests', () => {
+  const cases = [
+    ['Find LinkedIn competitor ads', 'linkedin-ad-change-watch'],
+    ['Compare an RFP amendment', 'rfp-amendment-alerts'],
+    ['Find NYC construction permit milestones', 'permit-milestone-leads'],
+    ['Audit AI citations', 'ai-citation-qa'],
+  ];
+  for (const [request, slug] of cases) {
+    assert.equal(discover(request).actor, `civicdataforge/${slug}`);
+  }
+  assert.equal(discover('Check an RFP amendment and audit AI citations').state, 'NEED_SCOPE');
 });

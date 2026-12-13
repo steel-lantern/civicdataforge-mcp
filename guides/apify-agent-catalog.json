@@ -1,7 +1,7 @@
 {
   "title": "CivicDataForge public Apify tools",
-  "publicActorReadbackAt": "2026-12-12T09:22:31.029Z",
-  "actorCount": 24,
+  "publicActorReadbackAt": "2026-12-13T03:18:40.090Z",
+  "actorCount": 28,
   "publicDiscovery": {
     "endpoint": "https://mcp.apify.com?tools=search-actors,fetch-actor-details",
     "exactDetailsTool": "fetch-actor-details",
@@ -15,6 +15,64 @@
     "catalogDoesNotAuthorizeRun": true
   },
   "sections": [
+    {
+      "group": "repeat-monitoring-and-qa",
+      "title": "Repeat monitoring and quality checks",
+      "entries": [
+        {
+          "actor": "civicdataforge/linkedin-ad-change-watch",
+          "title": "LinkedIn Ad Change Watch",
+          "actorId": "GlfJ8fumPcGOVceky",
+          "task": "Show what changed in competitors' public LinkedIn ads",
+          "audience": "B2B paid media agencies and marketing agents",
+          "firstRun": "Run a three-ad saved watch, then reuse the same search and watchlist on your next run.",
+          "apifyStorePage": "https://apify.com/civicdataforge/linkedin-ad-change-watch",
+          "apiReference": "https://apify.com/civicdataforge/linkedin-ad-change-watch/api",
+          "pricingPage": "https://apify.com/civicdataforge/linkedin-ad-change-watch/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--linkedin-ad-change-watch"
+        },
+        {
+          "actor": "civicdataforge/rfp-amendment-alerts",
+          "title": "RFP Amendment Alerts",
+          "actorId": "dRzaf5qOch8UFqyst",
+          "task": "Compare authoritative solicitation revisions and deadline changes",
+          "audience": "Bid managers, proposal consultants and procurement agents",
+          "firstRun": "Compare two official revisions of the same solicitation and retain the changed wording and page references.",
+          "apifyStorePage": "https://apify.com/civicdataforge/rfp-amendment-alerts",
+          "apiReference": "https://apify.com/civicdataforge/rfp-amendment-alerts/api",
+          "pricingPage": "https://apify.com/civicdataforge/rfp-amendment-alerts/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--rfp-amendment-alerts"
+        },
+        {
+          "actor": "civicdataforge/permit-milestone-leads",
+          "title": "Permit Milestone Leads",
+          "actorId": "18hyegDfTBICzushC",
+          "task": "Watch published NYC construction permit milestones",
+          "audience": "NYC trades, suppliers and public-data agents",
+          "firstRun": "Start with one borough and a work type. Preserve the NYC Open Data source link and coverage flags.",
+          "apifyStorePage": "https://apify.com/civicdataforge/permit-milestone-leads",
+          "apiReference": "https://apify.com/civicdataforge/permit-milestone-leads/api",
+          "pricingPage": "https://apify.com/civicdataforge/permit-milestone-leads/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--permit-milestone-leads"
+        },
+        {
+          "actor": "civicdataforge/ai-citation-qa",
+          "title": "AI Citation QA",
+          "actorId": "ceUgEEJEbNYYfjfDa",
+          "task": "Audit links cited by captured AI answers",
+          "audience": "AI-search agencies, SEO teams and AI QA agents",
+          "firstRun": "Send a small set of captured answers and an allowed domain. Review broken URLs, redirects and missing coverage.",
+          "apifyStorePage": "https://apify.com/civicdataforge/ai-citation-qa",
+          "apiReference": "https://apify.com/civicdataforge/ai-citation-qa/api",
+          "pricingPage": "https://apify.com/civicdataforge/ai-citation-qa/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--ai-citation-qa"
+        }
+      ]
+    },
     {
       "group": "property-and-licensing",
       "title": "Property, licensing, and credentialing",

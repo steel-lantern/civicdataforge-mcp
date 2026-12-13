@@ -5,6 +5,10 @@ import { pathToFileURL } from 'node:url';
 const catalog = JSON.parse(readFileSync(new URL('./apify-agent-catalog.json', import.meta.url), 'utf8'));
 const actors = catalog.sections.flatMap(section => section.entries);
 const aliases = {
+  'linkedin-ad-change-watch': ['linkedin ad change watch', 'linkedin ad changes', 'linkedin competitor ads', 'linkedin ad library', 'competitor linkedin ads'],
+  'rfp-amendment-alerts': ['rfp amendment', 'rfp amendments', 'solicitation amendment', 'solicitation revisions', 'bid deadline change'],
+  'permit-milestone-leads': ['nyc construction permit', 'nyc building permits', 'brooklyn plumbing permit', 'nyc permit milestones', 'nyc construction permit milestones'],
+  'ai-citation-qa': ['ai citation qa', 'ai citation audit', 'audit ai citations', 'broken ai citations', 'llm citation links'],
   'str-permit-registry': ['orlando rental permit', 'municipal short term rental permit', 'city str permit'],
   'fl-dbpr-vacation-rentals': ['florida dbpr license', 'vacation rental license florida', 'cnd license', 'dwe license'],
   'restaurant-inspection-scores': ['restaurant inspection', 'chicago health inspection', 'restaurant health violation', 'restaurant health inspection'],

@@ -2,7 +2,7 @@
 
 Choose a public Actor by the job you need to do. Open its exact Store listing, input schema, and pricing before you run it. Use the published examples for a small first check.
 
-Apify’s anonymous Actor API returned 24 public listings for this catalog on 2026-12-12. Prices and availability can change.
+Four monitoring and QA tools were added after direct public Actor API readback on December 12, 2026. Check current prices and availability before running.
 
 ## Discovery and execution
 
@@ -27,6 +27,17 @@ node guides/apify-preflight.mjs "Has my Chicago restaurant had a food inspection
 ```
 
 It reads only Apify's public Actor and default-build metadata. It does not send the prompt or any supplied address/license number, fetch records, request a token, or create a run. The three guided cases are Chicago inspection monitoring, municipal STR address evidence, and Florida DBPR exact-license lookup. Rates are the effective public schedule, not a personalized cost quote. Unsupported, ambiguous, or stale-schema cases do not get guessed inputs.
+
+## Monitoring and quality checks
+
+[Four first-run workflows](four-apify-monitoring-workflows.md)
+
+| Job | Exact Actor | Start with |
+| --- | --- | --- |
+| Show what changed in competitors' public LinkedIn ads | [civicdataforge/linkedin-ad-change-watch](https://apify.com/civicdataforge/linkedin-ad-change-watch) | Run a three-ad saved watch, then reuse the same search and watchlist on your next run. |
+| Compare authoritative solicitation revisions and deadline changes | [civicdataforge/rfp-amendment-alerts](https://apify.com/civicdataforge/rfp-amendment-alerts) | Compare two official revisions of the same solicitation and retain the changed wording and page references. |
+| Watch published NYC construction permit milestones | [civicdataforge/permit-milestone-leads](https://apify.com/civicdataforge/permit-milestone-leads) | Start with one borough and a work type. Preserve the NYC Open Data source link and coverage flags. |
+| Audit links cited by captured AI answers | [civicdataforge/ai-citation-qa](https://apify.com/civicdataforge/ai-citation-qa) | Send a small set of captured answers and an allowed domain. Review broken URLs, redirects and missing coverage. |
 
 ## Property, licensing, and credentialing
 
