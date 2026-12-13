@@ -8,6 +8,8 @@ Use a public repository shortlist to track changes. [GitHub Repo Discovery & Wat
 
 Find a live data Actor by task and copy its exact identifier. [Apify tool catalog for agents](guides/apify-agent-catalog.md) · [JSON catalog](guides/apify-agent-catalog.json)
 
+**For operators:** [find a first-run Apify workflow by the job you need done](guides/apify-workflows-by-job.md)—property and local operations, registry research, media and publishing, and commerce.
+
 Start with the right records: [Florida license vs. city permit, and how to report a missing record](guides/public-records-no-match.md).
 
 Use a stable identifier when names collide: [reported music publishing shares and Norwegian supplier registry checks](guides/verify-record-identities.md).
