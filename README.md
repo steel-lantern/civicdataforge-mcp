@@ -1,5 +1,7 @@
 # CivicDataForge — Official Public-Records Data for AI Agents
 
+**Using an AI agent?** [Connect to the hosted MCP server and run a first free permit check](agents.md). [Machine-readable discovery index](llms.txt).
+
 Developer guides: [discover tools before billing](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/guides/discovery-before-billing.md) · [inspect the Bengaluru sample](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/guides/bengaluru-sample.md).
 
 Export official Chicago inspection records or compare inspections across a list of exact restaurant locations. [Restaurant inspection monitoring on Apify](guides/restaurant-inspection-monitoring.md)

@@ -1,0 +1,11 @@
+# CivicDataForge
+
+> Public-records evidence for permits, inspections, licenses, and registries. Source links and search limits belong in every result.
+
+## Connect and discover
+
+- [Agent quickstart](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/agents.md): Hosted MCP setup, first free permit check, and how to choose a route.
+- [Hosted MCP endpoint](https://civicdataforge.steellantern.com/mcp): Streamable HTTP. Initialize and list tools before calling them.
+- [MCP server manifest](https://raw.githubusercontent.com/equinoxaifinance-rgb/civicdataforge-mcp/main/server.json): Registry and connection metadata.
+- [Apify Actor catalog](https://raw.githubusercontent.com/equinoxaifinance-rgb/civicdataforge-mcp/main/guides/apify-agent-catalog.json): Exact Actor identifiers, example links, and pricing links.
+- [No-charge request check](https://civicdataforge.steellantern.com/connect-agent#try-request): Input validation and current purchase options.
