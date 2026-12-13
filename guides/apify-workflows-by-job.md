@@ -9,7 +9,7 @@ The fastest first run starts with a narrow question: one address, one known iden
 | Check what a city publishes for a rental address | [Municipal STR address example](https://apify.com/civicdataforge/str-permit-registry/examples/check-orlando-str-address-evidence). Use a full street address in the actual issuing jurisdiction. Keep the city source and coverage; a bounded miss is not a verdict. |
 | See whether a Florida state rental license changed | [Florida DBPR exact license example](https://apify.com/civicdataforge/fl-dbpr-vacation-rentals/examples/check-two-florida-dbpr-license-ids). Start with a CND or DWE identifier. Compare to eligible prior evidence; keep the extract date and district link. |
 | Inspect a property’s published code-violation records | [Property Violations](https://apify.com/civicdataforge/property-violations). Choose a supported city and one address or narrow query; use the record ID, date and status. Do not infer financial distress. |
-| Find published permit milestones in a construction territory | [Permit Milestone Leads](https://apify.com/civicdataforge/permit-milestone-leads). Start with a Brooklyn trade or borough filter and a named watchlist. Keep the published sequence and source, not an assumption about project readiness. |
+| Find published permit milestones in a construction territory | [Watch Brooklyn plumbing permits](https://apify.com/civicdataforge/permit-milestone-leads/examples/watch-brooklyn-plumbing-permits). Start with a Brooklyn trade or borough filter and a named watchlist. Keep the published sequence and source, not an assumption about project readiness. |
 | Check the same restaurant on two dates | [Chicago inspection monitoring example](https://apify.com/civicdataforge/restaurant-inspection-scores/examples/monitor-chicago-restaurant-inspections-by-license-id). Use the establishment’s license ID. Save the complete snapshot and receipt before comparing a later run. |
 
 ## Registry and compliance research
@@ -36,7 +36,7 @@ The fastest first run starts with a narrow question: one address, one known iden
 | Check whether a DEV article is publicly visible | [DEV publication evidence](https://apify.com/civicdataforge/devto-publication-evidence). Use one URL or public article ID. No account access, private drafts or publishing. |
 | Locate satellite imagery by region and observation dates | [NASA HLS and Sentinel metadata](https://apify.com/civicdataforge/earth-observation-evidence). Start with a small bounding box; keep scene identifiers and rights info. It returns metadata, not an image interpretation. |
 | Record the age and source of a published civic feed | [Civic telemetry](https://apify.com/civicdataforge/civic-telemetry-spine). Pick one feed and check its observation time separately from the time we fetched it. Not an emergency alert service. |
-| Audit links in AI answers you already captured | [AI Citation QA](https://apify.com/civicdataforge/ai-citation-qa). Give it a small set of answers and an approved domain; distinguish broken from unverifiable. |
+| Audit links in AI answers you already captured | [Audit a broken citation](https://apify.com/civicdataforge/ai-citation-qa/examples/audit-one-broken-ai-citation). Give it a small set of answers and an approved domain; distinguish broken from unverifiable. |
 
 ## Commerce, hiring data and bid operations
 
@@ -47,7 +47,7 @@ The fastest first run starts with a narrow question: one address, one known iden
 | Compare actual sale prices for equipment | [Used Equipment Sold Comps](https://apify.com/civicdataforge/used-equipment-sold-comps). Keep completed transactions on a comparable currency and price basis, and check sample size. |
 | Notice changes in defects for a particular Amazon variant | [Amazon Review Defect Alerts](https://apify.com/civicdataforge/amazon-review-defect-alerts). Compare authorized review exports for the same child ASIN and compatible time windows. |
 | Track price and stock without comparing different packs or locations | [Retail Price and Stock Watch](https://apify.com/civicdataforge/retail-price-stock-watch). Match barcode, pack, postal area and fulfillment conditions first. |
-| Compare changes in a public B2B ad watchlist | [LinkedIn Ad Change Watch](https://apify.com/civicdataforge/linkedin-ad-change-watch). Reuse the same watchlist and scope; a missing ad isn't evidence it stopped running. |
-| Find what changed in an RFP amendment | [RFP Amendment Alerts](https://apify.com/civicdataforge/rfp-amendment-alerts). Provide the two official revisions and keep the old and new deadlines with their source pages. |
+| Compare changes in a public B2B ad watchlist | [Watch three competitor ads](https://apify.com/civicdataforge/linkedin-ad-change-watch/examples/watch-three-competitor-linkedin-ads). Reuse the same watchlist and scope; a missing ad isn't evidence it stopped running. |
+| Find what changed in an RFP amendment | [Compare a sample deadline amendment](https://apify.com/civicdataforge/rfp-amendment-alerts/examples/compare-an-rfp-deadline-amendment). Provide the two official revisions and keep the old and new deadlines with their source pages. |
 
 If you're building an integration, use the [agent catalog](apify-agent-catalog.md) to inspect current schemas and published pricing. For small, concrete examples of the newer watchlists, see [four monitoring and QA workflows](four-apify-monitoring-workflows.md). These tools are metered per their Apify listings; opening a guide does not authorize a run.

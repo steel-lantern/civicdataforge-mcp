@@ -34,10 +34,10 @@ It reads only Apify's public Actor and default-build metadata. It does not send 
 
 | Job | Exact Actor | Start with |
 | --- | --- | --- |
-| Show what changed in competitors' public LinkedIn ads | [civicdataforge/linkedin-ad-change-watch](https://apify.com/civicdataforge/linkedin-ad-change-watch) | Run a three-ad saved watch, then reuse the same search and watchlist on your next run. |
-| Compare authoritative solicitation revisions and deadline changes | [civicdataforge/rfp-amendment-alerts](https://apify.com/civicdataforge/rfp-amendment-alerts) | Compare two official revisions of the same solicitation and retain the changed wording and page references. |
-| Watch published NYC construction permit milestones | [civicdataforge/permit-milestone-leads](https://apify.com/civicdataforge/permit-milestone-leads) | Start with one borough and a work type. Preserve the NYC Open Data source link and coverage flags. |
-| Audit links cited by captured AI answers | [civicdataforge/ai-citation-qa](https://apify.com/civicdataforge/ai-citation-qa) | Send a small set of captured answers and an allowed domain. Review broken URLs, redirects and missing coverage. |
+| Show what changed in competitors' public LinkedIn ads | [civicdataforge/linkedin-ad-change-watch](https://apify.com/civicdataforge/linkedin-ad-change-watch) | Run a three-ad saved watch, then reuse the same search and watchlist on your next run. [Watch three competitor ads](https://apify.com/civicdataforge/linkedin-ad-change-watch/examples/watch-three-competitor-linkedin-ads). |
+| Compare authoritative solicitation revisions and deadline changes | [civicdataforge/rfp-amendment-alerts](https://apify.com/civicdataforge/rfp-amendment-alerts) | Compare two official revisions of the same solicitation and retain the changed wording and page references. [Compare a sample deadline amendment](https://apify.com/civicdataforge/rfp-amendment-alerts/examples/compare-an-rfp-deadline-amendment). |
+| Watch published NYC construction permit milestones | [civicdataforge/permit-milestone-leads](https://apify.com/civicdataforge/permit-milestone-leads) | Start with one borough and a work type. Preserve the NYC Open Data source link and coverage flags. [Watch Brooklyn plumbing permits](https://apify.com/civicdataforge/permit-milestone-leads/examples/watch-brooklyn-plumbing-permits). |
+| Audit links cited by captured AI answers | [civicdataforge/ai-citation-qa](https://apify.com/civicdataforge/ai-citation-qa) | Send a small set of captured answers and an allowed domain. Review broken URLs, redirects and missing coverage. [Audit a broken citation](https://apify.com/civicdataforge/ai-citation-qa/examples/audit-one-broken-ai-citation). |
 
 ## Property, licensing, and credentialing
 
