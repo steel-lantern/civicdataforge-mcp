@@ -10,6 +10,8 @@ Find a live data Actor by task and copy its exact identifier. [Apify tool catalo
 
 Start with the right records: [Florida license vs. city permit, and how to report a missing record](guides/public-records-no-match.md).
 
+Use a stable identifier when names collide: [reported music publishing shares and Norwegian supplier registry checks](guides/verify-record-identities.md).
+
 n8n: [open our approved template in n8n's library](https://n8n.io/workflows/20002-validate-us-property-request-scope-with-civicdataforge-and-http-request/) · [setup and result guide](guides/n8n/README.md). Validate one public property request before a separate purchase; no credentials, evidence retrieval or automatic purchase in this bounded client.
 
 **Start with one request:** [try the no-charge input and purchase-option check](https://civicdataforge.pages.dev/connect-agent?utm_source=github&utm_medium=developer&utm_campaign=first_request_20260925#try-request), or [copy the cURL walkthrough](guides/first-request.md). This validates request syntax and current purchase options; it does not retrieve evidence, establish record coverage, or initiate payment.
