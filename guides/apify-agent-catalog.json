@@ -1,7 +1,7 @@
 {
   "title": "CivicDataForge public Apify tools",
-  "publicActorReadbackAt": "2026-12-13T03:18:40.090Z",
-  "actorCount": 28,
+  "publicActorReadbackAt": "2026-12-14T06:59:28.503516Z",
+  "actorCount": 30,
   "publicDiscovery": {
     "endpoint": "https://mcp.apify.com?tools=search-actors,fetch-actor-details",
     "exactDetailsTool": "fetch-actor-details",
@@ -19,6 +19,32 @@
       "group": "repeat-monitoring-and-qa",
       "title": "Repeat monitoring and quality checks",
       "entries": [
+        {
+          "actor": "civicdataforge/mobile-release-incident-feed",
+          "title": "Mobile Release Incident Feed",
+          "actorId": "aXrkuUebYQeHkX4Gv",
+          "task": "Compare review complaints around two mobile app releases",
+          "audience": "Mobile release and quality teams",
+          "firstRun": "Supply authorized versioned review exports and compare equal post-release windows. Review the evidence before filing a ticket.",
+          "apifyStorePage": "https://apify.com/civicdataforge/mobile-release-incident-feed",
+          "apiReference": "https://apify.com/civicdataforge/mobile-release-incident-feed/api",
+          "pricingPage": "https://apify.com/civicdataforge/mobile-release-incident-feed/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--mobile-release-incident-feed"
+        },
+        {
+          "actor": "civicdataforge/commercial-lease-change-watch",
+          "title": "Commercial Lease Change Watch",
+          "actorId": "mivWQJ0hid2LxOenP",
+          "task": "Compare lease rates, terms, and availability for the same commercial suites",
+          "audience": "Commercial leasing and tenant-rep teams",
+          "firstRun": "Compare two authorized listing snapshots for the same commercial suites; align rent units and terms first.",
+          "apifyStorePage": "https://apify.com/civicdataforge/commercial-lease-change-watch",
+          "apiReference": "https://apify.com/civicdataforge/commercial-lease-change-watch/api",
+          "pricingPage": "https://apify.com/civicdataforge/commercial-lease-change-watch/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--commercial-lease-change-watch"
+        },
         {
           "actor": "civicdataforge/linkedin-ad-change-watch",
           "title": "LinkedIn Ad Change Watch",

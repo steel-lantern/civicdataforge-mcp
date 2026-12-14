@@ -32,7 +32,9 @@ const aliases = {
   'ad-to-offer-tracker': ['ad landing page offer', 'ad to offer', 'offer change from ad'],
   'used-equipment-sold-comps': ['used equipment sold comps', 'equipment sold price', 'completed equipment sales'],
   'amazon-review-defect-alerts': ['amazon review defect', 'child asin review', 'amazon defect topic'],
-  'retail-price-stock-watch': ['retail price and stock', 'barcode stock', 'compare retail offers']
+  'retail-price-stock-watch': ['retail price and stock', 'barcode stock', 'compare retail offers'],
+  'mobile-release-incident-feed': ['mobile release incident feed', 'reviews after a mobile app release', 'mobile app release reviews', 'app release review changes'],
+  'commercial-lease-change-watch': ['commercial lease change watch', 'commercial lease availability and rent changes', 'commercial suite lease changes', 'compare commercial lease listings']
 };
 const normalize = value => String(value).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const noRun = { startsRun: false, retrievesEvidence: false, authorizesSpend: false };
@@ -63,7 +65,7 @@ export function discover(raw) {
   ]);
   const found = exact ? [exact] : actors.filter(a => {
     const slug = a.actor.split('/')[1];
-    return byContext.has(slug) || aliases[slug].some(has);
+    return byContext.has(slug) || (aliases[slug] ?? []).some(has);
   });
   if (found.length > 1) return { ...hint('NEED_SCOPE', 'Which one of these tasks or jurisdictions should be checked first?'), candidates: found.map(a => a.actor) };
   if (found.length === 0) return hint('NEED_SCOPE', 'Which publisher, identifier, and jurisdiction does the request refer to?');

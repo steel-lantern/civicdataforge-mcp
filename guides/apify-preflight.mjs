@@ -17,8 +17,45 @@ const workflows = {
     input: ['exactLicenseIds'], optionalForRepeat: ['trackLicenseChanges', 'paidBaselineProof'],
     minimum: 'One exact Florida DBPR CND or DWE license number. A change comparison also needs qualifying prior exact-export evidence; inspect the current Actor instructions.',
     coverage: 'Dated Florida DBPR district extracts. Not municipal permits or proof of current legal operating eligibility.'
+  },
+  'civicdataforge-evidence-gateway': {
+    input: ['task', 'subject'], optionalForRepeat: [],
+    minimum: 'Select a live task and supply one matching subject object. For U.S. property evidence, submit a complete address, city, and two-letter state.',
+    coverage: 'One supported evidence packet, with source links and a receipt. Not a regulatory decision; availability depends on task and source coverage.'
   }
 };
+
+const firstChecks = {
+  'str-permit-registry': { event: 'apify-default-dataset-item', field: 'outputMode', value: 'address_evidence',
+    sample: {outputMode:'address_evidence', addresses:['400 S Orange Ave'], cities:['orlando']},
+    whenNoPaidAuthorization: 'https://civicdataforge.steellantern.com/connect-agent' },
+  'fl-dbpr-vacation-rentals': { event: 'apify-default-dataset-item',
+    sample: {exactLicenseIds:'CND1600060'}, whenNoPaidAuthorization: 'https://apify.com/civicdataforge/fl-dbpr-vacation-rentals/examples/check-two-florida-dbpr-license-ids' },
+  'civicdataforge-evidence-gateway': { event: 'evidence-packet', field: 'task', value: 'us_property_decision',
+    sample: {task:'us_property_decision', subject:{address:'400 S Orange Ave',city:'Orlando',state:'FL'}},
+    whenNoPaidAuthorization: 'https://civicdataforge.steellantern.com/connect-agent' }
+};
+
+function matchesField(value, schema) {
+  if (!schema || schema.isSecret || (schema.enum && !schema.enum.includes(value))) return false;
+  if (schema.type === 'array') return Array.isArray(value) && value.every(item => matchesField(item, schema.items));
+  if (schema.type === 'object') return value !== null && typeof value === 'object' && !Array.isArray(value) &&
+    (schema.required ?? []).every(k => Object.hasOwn(value,k)) &&
+    Object.entries(value).every(([key, item]) => schema.properties?.[key] ? matchesField(item, schema.properties[key]) : schema.additionalProperties !== false);
+  return schema.type === 'string' && typeof value === 'string';
+}
+
+function costScenario(events, eventId, defaultMemoryMiB) {
+  const start = events.find(e => e.id === 'apify-actor-start');
+  const result = events.find(e => e.id === eventId);
+  if (!start?.memoryMetered || events.length !== 2 || !result || !Number.isInteger(defaultMemoryMiB) || defaultMemoryMiB <= 0) return null;
+  const amount = e => e.tierPriceUsd.FREE ?? e.unitPriceUsd;
+  const startUnit = amount(start), resultUnit = amount(result);
+  if (![startUnit, resultUnit].every(n => typeof n === 'number' && Number.isFinite(n) && n >= 0)) return null;
+  const one = memory => Number((Math.max(1, Math.ceil(memory / 1024)) * startUnit + resultUnit).toFixed(6));
+  return { tier: 'FREE', assumption: 'One start plus one charged result; scenario, not an invoice or spending approval.',
+    defaultMemoryMiB, atDefaultMemoryUsd: one(defaultMemoryMiB), at1024MiBUsd: one(1024) };
+}
 
 export async function preflight(query, get = fetch, now = new Date()) {
   const found = discover(query);
@@ -39,7 +76,8 @@ export async function preflight(query, get = fetch, now = new Date()) {
       .sort((a, b) => Date.parse(b.startedAt) - Date.parse(a.startedAt))[0];
     if (!current?.pricingModel) throw new Error('No currently effective public price record');
     const events = Object.entries(current.pricingPerEvent?.actorChargeEvents ?? {}).map(([id, e]) => ({
-      id, unitPriceUsd: e.eventPriceUsd ?? null, tierPriceUsd: Object.fromEntries(
+      id, memoryMetered: id === 'apify-actor-start' && /one event per GB/i.test(e.eventDescription ?? ''),
+      unitPriceUsd: e.eventPriceUsd ?? null, tierPriceUsd: Object.fromEntries(
         Object.entries(e.eventTieredPricingUsd ?? {}).map(([tier, x]) => [tier, x.tieredEventPriceUsd])
       )
     }));
@@ -48,12 +86,22 @@ export async function preflight(query, get = fetch, now = new Date()) {
     const intended = [...(workflow?.input ?? []), ...(workflow?.optionalForRepeat ?? [])];
     const eligible = slug !== 'restaurant-inspection-scores' || /\bchicago\b/i.test(query);
     const workflowMatch = Boolean(eligible && workflow && intended.every(key => keys.includes(key)));
+    const check = firstChecks[slug];
+    const sampleAllowed = workflowMatch && check && Object.entries(check.sample).every(([k,v]) => matchesField(v,schema.properties[k])) &&
+      (schema.required ?? []).every(k => Object.hasOwn(check.sample,k)) &&
+      (!check.field || schema.properties[check.field]?.enum?.includes(check.value));
     return {
       ...found, state: 'PREFLIGHT_ONLY', observedAt: now.toISOString(), defaultBuild: build.id,
       schemaRequiredFields: (schema.required ?? []).filter(key => keys.includes(key)),
       workflowInputFields: workflowMatch ? intended : [],
       minimumUsefulInput: workflowMatch ? workflow.minimum : null,
       coverage: workflowMatch ? workflow.coverage : 'Inspect the current publisher scope and input instructions before use.',
+      firstCheck: sampleAllowed ? { publicIllustrativeInput: check.sample, replaceWithAuthorizedInput: true,
+        whenNoPaidAuthorization: check.whenNoPaidAuthorization,
+        costScenario: current.pricingModel === 'PAY_PER_EVENT' ? costScenario(events, check.event, actor.defaultRunOptions?.memoryMbytes) : null } : null,
+      executionPath: { tokenRequired: true, limitedPermissions: actor.actorPermissionLevel === 'LIMITED_PERMISSIONS',
+        prepaidTerms: 'https://docs.apify.com/agents/payments', paidRunTool: 'call-actor',
+        beforeRun: 'Use the caller’s authorized connection and get their spend cap. Pass limits in callOptions; set memory only if the selected route supports it.' },
       liveInputSchema: found.listing + '/input-schema',
       publicPrice: { model: current.pricingModel, effectiveAt: current.startedAt, source: found.pricing,
         pricePerUnitUsd: current.pricePerUnitUsd ?? null, events, notACostQuote: true },

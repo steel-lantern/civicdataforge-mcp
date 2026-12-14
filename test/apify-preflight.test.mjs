@@ -69,3 +69,40 @@ test('metadata failure and identity drift withhold price and never promote a run
     assert.equal(a.authorizesSpend, false);
   }
 });
+
+test('Gateway handoff is scoped, budget-visible, no-auth until execution, and invalid task drift withholds sample', async () => {
+  const a = { id:'y1xw8kPgXj1xIsJO1', name:'civicdataforge-evidence-gateway', username:'civicdataforge', isPublic:true,
+    actorPermissionLevel:'LIMITED_PERMISSIONS', defaultRunOptions:{memoryMbytes:1024},
+    pricingInfos:[{startedAt:'2026-01-01', pricingModel:'PAY_PER_EVENT', pricingPerEvent:{actorChargeEvents:{
+      'apify-actor-start':{eventDescription:'one event per GB',eventPriceUsd:0.01},
+      'evidence-packet':{eventTieredPricingUsd:{FREE:{tieredEventPriceUsd:0.1}}}
+    }}}] };
+  const b = {id:'gateway-fixture', inputSchema:{properties:{task:{type:'string',enum:['us_property_decision']}, subject:{type:'object'}}, required:['task','subject']}};
+  const get = async (url, init) => {
+    assert.equal(init.method,'GET');
+    assert.equal(init.headers,undefined);
+    return {ok:true,json:async()=>({data:url.endsWith('/default')?b:a})};
+  };
+  const args=['civicdataforge/civicdataforge-evidence-gateway',get,clock];
+  const check=await preflight(...args);
+  assert.equal(check.firstCheck.costScenario.atDefaultMemoryUsd,0.11);
+  assert.deepEqual(check.workflowInputFields,['task','subject']);
+  assert.equal(check.executionPath.tokenRequired,true);
+  assert.equal(check.authorizesSpend,false);
+  b.inputSchema.properties.task.enum=['other'];
+  assert.equal((await preflight(...args)).firstCheck,null);
+  b.inputSchema.properties.task.enum=['us_property_decision'];
+  a.pricingInfos[0].pricingPerEvent.actorChargeEvents['unexpected-event']={eventPriceUsd:99};
+  assert.equal((await preflight(...args)).firstCheck.costScenario,null);
+});
+
+test('new mobile and commercial tools resolve without calling a run', async () => {
+  for (const [query, expected] of [
+    ['compare reviews after a mobile app release','mobile-release-incident-feed'],
+    ['track commercial lease availability and rent changes','commercial-lease-change-watch']
+  ]) {
+    const result=await preflight(query,async()=>({ok:false,status:503}),clock);
+    assert.equal(result.actor,'civicdataforge/'+expected);
+    assert.equal(result.authorizesSpend,false);
+  }
+});

@@ -2,7 +2,7 @@
 
 Choose a public Actor by the job you need to do. Open its exact Store listing, input schema, and pricing before you run it. Use the published examples for a small first check.
 
-Four monitoring and QA tools were added after direct public Actor API readback on December 12, 2026. Check current prices and availability before running.
+The [machine-readable catalog](apify-agent-catalog.json) covers 30 public Actors. Check current prices and availability before running.
 
 ## Discovery and execution
 
@@ -26,7 +26,9 @@ To include current public input-schema metadata and published pricing, use the r
 node guides/apify-preflight.mjs "Has my Chicago restaurant had a food inspection since I last checked?"
 ```
 
-It reads only Apify's public Actor and default-build metadata. It does not send the prompt or any supplied address/license number, fetch records, request a token, or create a run. The three guided cases are Chicago inspection monitoring, municipal STR address evidence, and Florida DBPR exact-license lookup. Rates are the effective public schedule, not a personalized cost quote. Unsupported, ambiguous, or stale-schema cases do not get guessed inputs.
+It reads only Apify's public Actor and default-build metadata. It does not send the prompt or any supplied address/license number, fetch records, request a token, or create a run. Guided starts include Chicago inspection monitoring, municipal STR address evidence, Florida DBPR exact-license lookup, and the Evidence Gateway. Where the schema and event prices support it, preflight shows a public sample and a one-start/one-result cost scenario at default memory and 1 GiB. This is not a quote or permission to spend.
+
+**If you can find an Actor but can't run it:** public discovery and execution are separate. For a real run, use the caller's authorized Apify connection or [an eligible prepaid token](https://docs.apify.com/agents/payments), and get approval for the spend cap. Do not buy a token or start a run as part of discovery. For a no-key municipal check, use the [CivicDataForge agent setup](https://civicdataforge.steellantern.com/connect-agent) and select `civicdataforge_free_permit_check` where supported. Don't substitute a broad paid Gateway call for a single supported address check.
 
 ## Monitoring and quality checks
 
@@ -38,6 +40,8 @@ It reads only Apify's public Actor and default-build metadata. It does not send 
 | Compare authoritative solicitation revisions and deadline changes | [civicdataforge/rfp-amendment-alerts](https://apify.com/civicdataforge/rfp-amendment-alerts) | Compare two official revisions of the same solicitation and retain the changed wording and page references. [Compare a sample deadline amendment](https://apify.com/civicdataforge/rfp-amendment-alerts/examples/compare-an-rfp-deadline-amendment). |
 | Watch published NYC construction permit milestones | [civicdataforge/permit-milestone-leads](https://apify.com/civicdataforge/permit-milestone-leads) | Start with one borough and a work type. Preserve the NYC Open Data source link and coverage flags. [Watch Brooklyn plumbing permits](https://apify.com/civicdataforge/permit-milestone-leads/examples/watch-brooklyn-plumbing-permits). |
 | Audit links cited by captured AI answers | [civicdataforge/ai-citation-qa](https://apify.com/civicdataforge/ai-citation-qa) | Send a small set of captured answers and an allowed domain. Review broken URLs, redirects and missing coverage. [Audit a broken citation](https://apify.com/civicdataforge/ai-citation-qa/examples/audit-one-broken-ai-citation). |
+
+Also available: [Mobile Release Incident Feed](https://apify.com/civicdataforge/mobile-release-incident-feed) for authorized versioned review exports, and [Commercial Lease Change Watch](https://apify.com/civicdataforge/commercial-lease-change-watch) for comparable snapshots of the same suites.
 
 ## Property, licensing, and credentialing
 
