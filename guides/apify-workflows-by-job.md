@@ -2,6 +2,14 @@
 
 The fastest first run starts with a narrow question: one address, one known identifier, one source, or two comparable observations. Pick the job below. Each link leads to the relevant CivicDataForge Actor or a configured Apify example. Inspect the inputs and pricing before starting a run.
 
+## Three different jobs, three different starting points
+
+| What you have | Start here | What to take away |
+| --- | --- | --- |
+| A street address and its issuing city | [Check an Orlando address](https://apify.com/civicdataforge/str-permit-registry/examples/check-orlando-str-address-evidence) using **Address evidence** mode. | Keep the city source, scope and match status. Reuse the method only in supported jurisdictions. For lists of permit records, start with the [specialist registry](https://apify.com/civicdataforge/str-permit-registry), not the multi-source Gateway. |
+| Florida DBPR CND or DWE license numbers | [Check two exact state license IDs](https://apify.com/civicdataforge/fl-dbpr-vacation-rentals/examples/check-two-florida-dbpr-license-ids). | Save the district link, dates, and license number. A later status or expiry comparison requires a qualifying prior exact-list export. This state result does not answer the city permit question or establish individual-unit coverage. |
+| An application or agent that needs an evidence packet | [Government Evidence Gateway](https://apify.com/civicdataforge/civicdataforge-evidence-gateway). Pick one supported source workflow and read its live schema before sending a request. | On Apify Free at the default 1 GB, one charged packet plus one start is **$0.11 in Actor charges** ($0.10 + $0.01). The per-1,000 banner is not a minimum order. Recheck the active event prices, account tier and memory before automating. |
+
 ## Property and local operations
 
 | If you need to… | Start here and keep this evidence |
@@ -49,5 +57,7 @@ The fastest first run starts with a narrow question: one address, one known iden
 | Track price and stock without comparing different packs or locations | [Retail Price and Stock Watch](https://apify.com/civicdataforge/retail-price-stock-watch). Match barcode, pack, postal area and fulfillment conditions first. |
 | Compare changes in a public B2B ad watchlist | [Watch three competitor ads](https://apify.com/civicdataforge/linkedin-ad-change-watch/examples/watch-three-competitor-linkedin-ads). Reuse the same watchlist and scope; a missing ad isn't evidence it stopped running. |
 | Find what changed in an RFP amendment | [Compare a sample deadline amendment](https://apify.com/civicdataforge/rfp-amendment-alerts/examples/compare-an-rfp-deadline-amendment). Provide the two official revisions and keep the old and new deadlines with their source pages. |
+| See whether a mobile release introduced a new review trend | [Mobile Release Incident Feed](https://apify.com/civicdataforge/mobile-release-incident-feed). Start with your own versioned review exports, compare equal days after each release, and review the evidence before filing anything. |
+| Track a commercial lease listing without confusing it with a different suite | [Commercial Lease Change Watch](https://apify.com/civicdataforge/commercial-lease-change-watch). Compare two authorized snapshots for the same suites; keep rent units and terms comparable before interpreting the difference. |
 
 If you're building an integration, use the [agent catalog](apify-agent-catalog.md) to inspect current schemas and published pricing. For small, concrete examples of the newer watchlists, see [four monitoring and QA workflows](four-apify-monitoring-workflows.md). These tools are metered per their Apify listings; opening a guide does not authorize a run.
