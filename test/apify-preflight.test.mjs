@@ -106,3 +106,28 @@ test('new mobile and commercial tools resolve without calling a run', async () =
     assert.equal(result.authorizesSpend,false);
   }
 });
+
+test('missing or ended price never hides healthy schema or implies a free run', async () => {
+  for (const pricingInfos of [undefined,[{pricingModel:'FREE',startedAt:'2026-01-01',endedAt:'2026-08-01'}]]) {
+    const x = await preflight('civicdataforge/restaurant-inspection-scores', async (u)=>({ok:true,json:async()=>({data:u.endsWith('/default')?build:{...actor,pricingInfos}})}), clock);
+    assert.equal(x.state,'PRICE_NEEDS_CONFIRMATION');
+    assert.equal(x.publicPrice.model,null);
+    assert.equal(x.publicPrice.notACostQuote,true);
+    assert.equal(x.defaultBuild,'fixture-build');
+    assert.ok(x.inputFields.some(f=>f.name==='portfolio'));
+    assert.ok(!x.inputFields.some(f=>f.name==='socrataAppToken'));
+    assert.equal(x.hasRequiredSecretInput,true);
+    assert.ok(x.resultHandoff.afterRun.includes('same run'));
+    assert.equal(x.authorizesSpend,false);
+  }
+});
+
+test('rate-limit guidance withholds quotes and does not retry', async () => {
+  let calls=0;
+  const result=await preflight('civicdataforge/restaurant-inspection-scores',async()=>{calls++;return {ok:false,status:429};},clock);
+  assert.equal(calls,2);
+  assert.equal(result.failure.httpStatus,429);
+  assert.match(result.next,/retry interval/);
+  assert.equal(result.publicPrice,undefined);
+  assert.equal(result.startsRun,false);
+});

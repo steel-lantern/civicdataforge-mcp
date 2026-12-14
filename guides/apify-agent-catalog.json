@@ -5,13 +5,21 @@
   "publicDiscovery": {
     "endpoint": "https://mcp.apify.com?tools=search-actors,fetch-actor-details",
     "exactDetailsTool": "fetch-actor-details",
-    "detailInputKey": "actor"
+    "detailInputKey": "actor",
+    "detailsOptions": {"output": {"outputSchema": true}},
+    "scope": "This catalog and public discovery do not authorize or start a paid run."
   },
   "execution": {
     "endpoint": "https://mcp.apify.com",
     "authentication": "Use the caller’s authorized Apify account. Read the current input schema and price before starting.",
     "payPerEventCostLimit": "callOptions.maxTotalChargeUsd",
     "payPerResultItemLimit": "callOptions.maxItems",
+    "runTool": "call-actor",
+    "statusTool": "get-actor-run",
+    "datasetTool": "get-dataset-items",
+    "keyValueTool": "get-key-value-store-record",
+    "unknownSubmission": "If submission status is unclear, reconcile the existing run before retrying. Never automatically duplicate a paid call.",
+    "zeroResultBoundary": "A successful run with an empty output is not a clearance or a finding of absence; inspect source coverage and error status.",
     "catalogDoesNotAuthorizeRun": true
   },
   "sections": [

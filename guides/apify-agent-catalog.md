@@ -6,9 +6,9 @@ The [machine-readable catalog](apify-agent-catalog.json) covers 30 public Actors
 
 ## Discovery and execution
 
-1. Connect to Apify’s public discovery MCP endpoint and call `fetch-actor-details` with the exact Actor identifier below as `actor`. Ask for the input schema and current pricing.
+1. Connect to Apify’s public discovery MCP endpoint and call `fetch-actor-details` with the exact Actor identifier below as `actor`. Request `output.outputSchema: true` to see the result fields when the Actor declares them. Inspect the input schema and current price separately from execution.
 2. If you have authorization to run it, use your own Apify connection and pass limits in `callOptions`, not the Actor input. Use `maxTotalChargeUsd` for applicable pay-per-event runs; use `maxItems` to limit billable results on pay-per-result Actors. Read live price and schema rather than inferring them from the catalog.
-3. Read the resulting dataset and preserve its source links and coverage. Route ambiguous identity or compliance outcomes to a human reviewer.
+3. `call-actor` can return a run ID before the result is ready. Use `get-actor-run` on that same ID, then `get-dataset-items` for its returned dataset, or `get-key-value-store-record` for an output record specified by that Actor. A client timeout is not proof that no run started. Check for the original run before retrying, and do not treat an empty result or source error as a clearance.
 
 [Apify discovery MCP endpoint](https://mcp.apify.com?tools=search-actors,fetch-actor-details) · [Apify MCP setup and tools](https://docs.apify.com/mcp) · [Machine-readable product catalog](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/guides/apify-agent-catalog.json)
 
@@ -27,6 +27,8 @@ node guides/apify-preflight.mjs "Has my Chicago restaurant had a food inspection
 ```
 
 It reads only Apify's public Actor and default-build metadata. It does not send the prompt or any supplied address/license number, fetch records, request a token, or create a run. Guided starts include Chicago inspection monitoring, municipal STR address evidence, Florida DBPR exact-license lookup, and the Evidence Gateway. Where the schema and event prices support it, preflight shows a public sample and a one-start/one-result cost scenario at default memory and 1 GiB. This is not a quote or permission to spend.
+
+You can pass a CivicDataForge Store URL, example URL, exact Actor ID, slug, or a scoped natural-language request. When the input schema is reachable but the price is not published as an effective Actor record, preflight keeps the input fields and returns `PRICE_NEEDS_CONFIRMATION`. Keep the pricing check in the loop; it is not a free-run signal. If the service returns HTTP 429, respect its retry interval and don't run from stale terms.
 
 **If you can find an Actor but can't run it:** public discovery and execution are separate. For a real run, use the caller's authorized Apify connection or [an eligible prepaid token](https://docs.apify.com/agents/payments), and get approval for the spend cap. Do not buy a token or start a run as part of discovery. For a no-key municipal check, use the [CivicDataForge agent setup](https://civicdataforge.steellantern.com/connect-agent) and select `civicdataforge_free_permit_check` where supported. Don't substitute a broad paid Gateway call for a single supported address check.
 

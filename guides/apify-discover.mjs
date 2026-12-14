@@ -50,7 +50,12 @@ export function discover(raw) {
     if (/ (?:permits|licenses|inspections|violations|offers|records|alerts|topics)$/.test(phrase)) variants.push(phrase.slice(0, -1));
     return variants.some(x => (' ' + q + ' ').includes(' ' + x + ' '));
   };
-  const exact = actors.find(a => raw.trim() === a.actor || raw.trim() === a.actorId);
+  const candidate = raw.trim();
+  const storeUrl = candidate.match(/^https:\/\/apify\.com\/(civicdataforge\/[a-z0-9-]+)(?:\/(?:input-schema|pricing|api|examples(?:\/[a-z0-9-]+)?))?\/?(?:[?#][^\s]*)?$/i);
+  if (/^https?:\/\//i.test(candidate) && !storeUrl) return hint('OUT_OF_SCOPE', 'Provide a CivicDataForge Apify Store URL or describe one supported task.');
+  const lookup = storeUrl?.[1]?.toLowerCase() ?? candidate;
+  const exact = actors.find(a => lookup === a.actor || lookup === a.actorId || lookup === a.actor.split('/')[1]);
+  if (!exact && /^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(lookup)) return hint('NEED_SCOPE', 'This is not a current exact Actor in the CivicDataForge catalog. Use its Store URL or describe the job.');
   if (!exact && ((has('los angeles') || has('citywide')) && (has('filming') || has('film permit'))) && !has('west hollywood')) {
     return hint('OUT_OF_SCOPE', 'West Hollywood is a separate jurisdiction. This catalog does not offer Los Angeles citywide film permitting.');
   }
@@ -73,7 +78,7 @@ export function discover(raw) {
   return {
     state: 'DISCOVERY_ONLY', ...noRun, actor: a.actor, actorId: a.actorId, title: a.title,
     firstRun: a.firstRun, listing: a.apifyStorePage, pricing: a.pricingPage, example: a.example || null,
-    details: { endpoint: catalog.publicDiscovery.endpoint, tool: catalog.publicDiscovery.exactDetailsTool, arguments: { actor: a.actor } },
+    details: { endpoint: catalog.publicDiscovery.endpoint, tool: catalog.publicDiscovery.exactDetailsTool, arguments: { actor: a.actor, output: { outputSchema: true } } },
     askingFor: ['current input schema', 'live pricing model', 'publisher and coverage'],
     permissions: 'Ask the caller before any paid run. An exact Actor identifier is not approval to run it.'
   };

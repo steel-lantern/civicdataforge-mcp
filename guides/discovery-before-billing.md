@@ -4,7 +4,7 @@ CivicDataForge's public remote MCP discovery does not require a credential. Exec
 
 ## Enumerate the current schema
 
-Connect your Streamable HTTP MCP client to `https://civicdataforge.pages.dev/mcp`. Initialize and list tools without attaching a credential. Read the returned input schema rather than guessing parameters from the product name. A September 23, 2026 remote readback exposed ten focused Actor tools plus four run/storage helpers: `get-actor-run`, `get-dataset-items`, `get-key-value-store-record` and `abort-actor-run`. Discovery does not grant access to every listed tool: the first-party key is limited to its bounded evidence workflow; generic run/storage helpers require caller-owned Apify access. The installable stdio bundle and remote relay need not expose the same helper set. The broader [catalog](https://civicdataforge.pages.dev/api-catalog.json) contains additional products.
+Connect your Streamable HTTP MCP client to `https://civicdataforge.steellantern.com/mcp`. Initialize and list tools without attaching a credential. Read the returned input schema rather than guessing parameters from the product name. For the full direct Apify portfolio, use the [current machine-readable catalog](apify-agent-catalog.json) or the [preflight guide](apify-agent-catalog.md). The hosted CivicDataForge gateway and direct Apify MCP are different paths; a discovered tool is not proof a caller's token can execute it.
 
 ## Choose one supported job
 
@@ -12,8 +12,8 @@ For a property query, select a jurisdiction the corresponding Actor actually sup
 
 Choose the commercial route before execution:
 
-- **First-party gateway:** follow the current [agent connection guide](https://civicdataforge.pages.dev/connect-agent) and [API contract](https://civicdataforge.pages.dev/openapi/civicdataforge-evidence-api-v1.json). Use the issued CivicDataForge key in `Authorization: Bearer YOUR_CIVICDATAFORGE_KEY` or `X-CivicDataForge-Key`. Preserve a stable idempotency key for retries. This is not general access to the seller's Apify account.
-- **Direct Apify:** inspect the Actor's current Store price, source notes, input schema and output limits. Use your own Apify account and raw token in `X-Apify-Token` for direct Actor and run-management calls.
+- **First-party gateway:** follow the [canonical agent connection guide](https://civicdataforge.steellantern.com/connect-agent) and its current authentication instructions. Preserve the idempotency key where the endpoint specifies it. This is not general access to the seller's Apify account.
+- **Direct Apify MCP:** inspect the Actor's current Store price, source notes, input and output schemas. Use your own Apify connection or pass your Apify token as `Authorization: Bearer …` to `mcp.apify.com`. `X-Apify-Token` is for the CivicDataForge relay where documented, not the direct Apify MCP connection.
 
 Do not send both credential types in one request or substitute one for the other. Never put credentials in a URL, source repository, public issue or support message. Inspect the current offer before granting payment authority; a successful discovery request is not a purchase.
 
@@ -23,4 +23,4 @@ Retain the run ID, dataset reference, source URL, source scope and timestamps. A
 
 For production jobs, impose buyer-side time and spend limits and handle failed or timed-out runs without starting unlimited replacements. This tutorial makes no billable call. Public discovery and Store presence are not customer, payment or delivery evidence.
 
-Start with the [gateway installation guide](../README.md) and [current product catalog](https://civicdataforge.pages.dev/government-data-api). For a scoped integration question, contact civicdataforgehq@gmail.com without sending credentials or sensitive subject data.
+Start with the [gateway installation guide](../README.md) and [current product catalog](https://civicdataforge.steellantern.com/government-data-api). For a scoped integration question, contact civicdataforgehq@gmail.com without sending credentials or sensitive subject data.

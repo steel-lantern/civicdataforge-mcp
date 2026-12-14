@@ -10,10 +10,11 @@ test('each catalog Actor and its exact ID resolve without an execution route', (
   assert.equal(actors.length, catalog.actorCount);
   assert.equal(new Set(actors.map(actor => actor.actor)).size, actors.length);
   for (const a of actors) {
-    for (const key of [a.actor, a.actorId]) {
+    for (const key of [a.actor, a.actorId, a.actor.split('/')[1], a.apifyStorePage, a.pricingPage, ...(a.example?[a.example]:[])]) {
       const answer = discover(key);
       assert.equal(answer.actor, a.actor);
       assert.equal(answer.details.arguments.actor, a.actor);
+      assert.equal(answer.details.arguments.output.outputSchema, true);
       assert.equal(answer.listing, 'https://apify.com/' + a.actor);
       assert.equal(answer.startsRun, false);
       assert.equal(answer.retrievesEvidence, false);
@@ -21,6 +22,13 @@ test('each catalog Actor and its exact ID resolve without an execution route', (
       assert.equal(answer.state, 'DISCOVERY_ONLY');
     }
   }
+});
+
+test('rejects unrelated publisher URLs, misleading domains, and unknown exact references', () => {
+  assert.equal(discover('https://apify.com.example.org/civicdataforge/mobile-release-incident-feed').state, 'OUT_OF_SCOPE');
+  assert.equal(discover('https://apify.com/someone/mobile-release-incident-feed').state, 'OUT_OF_SCOPE');
+  assert.equal(discover('other/mobile-release-incident-feed').state, 'NEED_SCOPE');
+  assert.equal(discover('civicdataforge/actor-that-does-not-exist').authorizesSpend, false);
 });
 
 test('separates the Florida state license from Orlando city permit', () => {
