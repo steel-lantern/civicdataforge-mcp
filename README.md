@@ -1,6 +1,6 @@
 # CivicDataForge — Official Public-Records Data for AI Agents
 
-**Using an AI agent?** [Connect to the hosted MCP server and run a first free permit check](agents.md). [Machine-readable discovery index](llms.txt).
+**Start with a free permit check.** Search the issuing agency's published list for one public address and keep the source link with your result. [Run the hosted MCP example](agents.md) · [Agent discovery index](llms.txt).
 
 Developer guides: [discover tools before billing](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/guides/discovery-before-billing.md) · [inspect the Bengaluru sample](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/guides/bengaluru-sample.md).
 
