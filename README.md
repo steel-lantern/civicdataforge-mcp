@@ -184,7 +184,7 @@ ModelScope 与本地 MCP 客户端可直接从官方 GitHub 仓库安装开放�
 | Tool | What it returns | Typical workflow |
 |---|---|---|
 | `civicdataforge-evidence-gateway` | One minimized, rights-labeled packet across U.S., India, global screening, EPA, or China-facing intake tasks, with monitoring and optional transaction state | Route one identifier to the correct evidence workflow without losing provenance or uncertainty |
-| `str-permit-registry` | Self-service address evidence decisions plus official STR permit/license records, dates, source links, and normalized jurisdiction fields across 32 supported US jurisdictions | Property verification, portfolio research, registry monitoring, and municipal research |
+| `str-permit-registry` | Self-service address evidence decisions plus official STR permit/license records, dates, source links, and normalized jurisdiction fields across 121 sources in 120 US jurisdictions; Florida county records are state licenses, not municipal approvals | Property verification, portfolio research, registry monitoring, and municipal research |
 | `fl-dbpr-vacation-rentals` | Florida DBPR lodging-license records across seven official district files | State-license validation and property diligence |
 | `property-violations` | Normalized code and building-violation records from supported municipal sources | Property compliance research and monitoring |
 | `leie-exclusion-screening` | HHS-OIG LEIE records filtered by name, NPI, state, specialty, or exclusion type | Healthcare compliance and credentialing support |
