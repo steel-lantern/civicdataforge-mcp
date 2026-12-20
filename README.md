@@ -204,15 +204,9 @@ The 2026-08-23 logged-out readback returned HTTP 200 for both the [public Store 
 
 ## Fastest proof path
 
-The public Orlando task runs the STR Actor with a bounded input and exposes the resulting official records,
-field structure, source links, and integration routes:
+**Check one property.** [Try the free address check](https://civicdataforge.steellantern.com/) or [inspect the Orlando example on Apify](https://apify.com/civicdataforge/str-permit-registry/examples/check-orlando-str-permits). Review the listed fees before starting an Actor run.
 
-<https://apify.com/civicdataforge/str-permit-registry/examples/check-orlando-str-permits>
-
-For a downloadable evaluation artifact, the website publishes a 100-row STR sample covering the verified
-29-jurisdiction evaluation release together with a SHA-256 checksum:
-
-<https://civicdataforge.steellantern.com/str-permit-sample>
+**Compare markets without starting a run.** Download the December 16, 2026 permit summaries for [Seattle (CSV)](https://civicdataforge.steellantern.com/seattle-permit-records-2026-12.csv) or [Nashville (CSV)](https://civicdataforge.steellantern.com/nashville-permit-records-2026-12.csv). Each row gives the issuing agency’s status, count, share of records and source link. These are market totals, not individual property records.
 
 ## Use boundary
 
