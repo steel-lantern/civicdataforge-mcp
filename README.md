@@ -2,7 +2,7 @@
 
 **Start with a free permit check.** Search the issuing agency's published list for one public address and keep the source link with your result. [Run the hosted MCP example](agents.md) · [Agent discovery index](llms.txt).
 
-Developer guides: [discover tools before billing](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/guides/discovery-before-billing.md) · [inspect the Bengaluru sample](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/guides/bengaluru-sample.md).
+Developer guides: [discover tools before billing](https://github.com/steel-lantern/civicdataforge-mcp/blob/main/guides/discovery-before-billing.md) · [inspect the Bengaluru sample](https://github.com/steel-lantern/civicdataforge-mcp/blob/main/guides/bengaluru-sample.md).
 
 Export official Chicago inspection records or compare inspections across a list of exact restaurant locations. [Restaurant inspection monitoring on Apify](guides/restaurant-inspection-monitoring.md)
 
@@ -16,7 +16,7 @@ Start with the right records: [Florida license vs. city permit, and how to repor
 
 Use a stable identifier when names collide: [reported music publishing shares and Norwegian supplier registry checks](guides/verify-record-identities.md).
 
-n8n: install our n8n-approved community node, `n8n-nodes-civicdataforge-rental-permits` (Settings → Community nodes), to list coverage, check addresses, read rule changes and prepare orders · [node guide](https://github.com/equinoxaifinance-rgb/n8n-nodes-civicdataforge-permits#readme). No install: [download the free-quote workflow file](guides/n8n/civicdataforge-free-quote.workflow.json) and choose Import from File · [setup and result guide](guides/n8n/README.md). Validate one public property request before a separate purchase; no credentials, evidence retrieval or automatic purchase in this bounded client.
+n8n: install our n8n-approved community node, `n8n-nodes-civicdataforge-rental-permits` (Settings → Community nodes), to list coverage, check addresses, read rule changes and prepare orders · [node guide](https://github.com/steel-lantern/n8n-nodes-civicdataforge-permits#readme). No install: [download the free-quote workflow file](guides/n8n/civicdataforge-free-quote.workflow.json) and choose Import from File · [setup and result guide](guides/n8n/README.md). Validate one public property request before a separate purchase; no credentials, evidence retrieval or automatic purchase in this bounded client.
 
 **Start with one request:** [try the no-charge input and purchase-option check](https://civicdataforge.pages.dev/connect-agent?utm_source=github&utm_medium=developer&utm_campaign=first_request_20260925#try-request), or [copy the cURL walkthrough](guides/first-request.md). This validates request syntax and current purchase options; it does not retrieve evidence, establish record coverage, or initiate payment.
 
