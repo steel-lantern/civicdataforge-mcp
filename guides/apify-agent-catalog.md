@@ -43,7 +43,7 @@ You can pass a CivicDataForge Store URL, example URL, exact Actor ID, slug, or a
 | Watch published NYC construction permit milestones | [civicdataforge/permit-milestone-leads](https://apify.com/civicdataforge/permit-milestone-leads) | Start with one borough and a work type. Preserve the NYC Open Data source link and coverage flags. [Watch Brooklyn plumbing permits](https://apify.com/civicdataforge/permit-milestone-leads/examples/watch-brooklyn-plumbing-permits). |
 | Audit links cited by captured AI answers | [civicdataforge/ai-citation-qa](https://apify.com/civicdataforge/ai-citation-qa) | Send a small set of captured answers and an allowed domain. Review broken URLs, redirects and missing coverage. [Audit a broken citation](https://apify.com/civicdataforge/ai-citation-qa/examples/audit-one-broken-ai-citation). |
 
-Also available: [Mobile Release Incident Feed](https://apify.com/civicdataforge/mobile-release-incident-feed) for authorized versioned review exports, and [Commercial Lease Change Watch](https://apify.com/civicdataforge/commercial-lease-change-watch) for comparable snapshots of the same suites.
+Also available: [iOS & Android App Review Alerts by Release](https://apify.com/civicdataforge/mobile-release-incident-feed) for authorized versioned review exports, and [Commercial Lease Listings & Asking Rent Tracker](https://apify.com/civicdataforge/commercial-lease-change-watch) for comparable snapshots of the same suites.
 
 ## Property, licensing, and credentialing
 

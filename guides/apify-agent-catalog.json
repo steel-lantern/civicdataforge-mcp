@@ -1,6 +1,6 @@
 {
   "title": "CivicDataForge public Apify tools",
-  "publicActorReadbackAt": "2026-12-14T06:59:28.503516Z",
+  "publicActorReadbackAt": "2026-12-20T10:09:39.411Z",
   "actorCount": 30,
   "publicDiscovery": {
     "endpoint": "https://mcp.apify.com?tools=search-actors,fetch-actor-details",
@@ -29,7 +29,7 @@
       "entries": [
         {
           "actor": "civicdataforge/mobile-release-incident-feed",
-          "title": "Mobile Release Incident Feed",
+          "title": "iOS & Android App Review Alerts by Release",
           "actorId": "aXrkuUebYQeHkX4Gv",
           "task": "Compare review complaints around two mobile app releases",
           "audience": "Mobile release and quality teams",
@@ -42,7 +42,7 @@
         },
         {
           "actor": "civicdataforge/commercial-lease-change-watch",
-          "title": "Commercial Lease Change Watch",
+          "title": "Commercial Lease Listings & Asking Rent Tracker",
           "actorId": "mivWQJ0hid2LxOenP",
           "task": "Compare lease rates, terms, and availability for the same commercial suites",
           "audience": "Commercial leasing and tenant-rep teams",
@@ -55,7 +55,7 @@
         },
         {
           "actor": "civicdataforge/linkedin-ad-change-watch",
-          "title": "LinkedIn Ad Change Watch",
+          "title": "LinkedIn Ad Library Scraper & Competitor Tracker",
           "actorId": "GlfJ8fumPcGOVceky",
           "task": "Show what changed in competitors' public LinkedIn ads",
           "audience": "B2B paid media agencies and marketing agents",
@@ -69,7 +69,7 @@
         },
         {
           "actor": "civicdataforge/rfp-amendment-alerts",
-          "title": "RFP Amendment Alerts",
+          "title": "SAM.gov & Grants.gov RFP and Amendment Tracker",
           "actorId": "dRzaf5qOch8UFqyst",
           "task": "Compare authoritative solicitation revisions and deadline changes",
           "audience": "Bid managers, proposal consultants and procurement agents",
@@ -83,7 +83,7 @@
         },
         {
           "actor": "civicdataforge/permit-milestone-leads",
-          "title": "Permit Milestone Leads",
+          "title": "US Building Permit Leads — 10 Markets",
           "actorId": "18hyegDfTBICzushC",
           "task": "Watch published NYC construction permit milestones",
           "audience": "NYC trades, suppliers and public-data agents",
@@ -97,7 +97,7 @@
         },
         {
           "actor": "civicdataforge/ai-citation-qa",
-          "title": "AI Citation QA",
+          "title": "AI Citation Checker — Broken Links & Redirects",
           "actorId": "ceUgEEJEbNYYfjfDa",
           "task": "Audit links cited by captured AI answers",
           "audience": "AI-search agencies, SEO teams and AI QA agents",
@@ -117,7 +117,7 @@
       "entries": [
         {
           "actor": "civicdataforge/str-permit-registry",
-          "title": "US Short-Term Rental Permit Lookup",
+          "title": "US Short-Term Rental Permit Lookup by Address",
           "actorId": "NJbyqWXpegfaImequ",
           "task": "Check a U.S. short-term rental address against official municipal permit records",
           "audience": "Property operations and rental compliance",
@@ -131,7 +131,7 @@
         },
         {
           "actor": "civicdataforge/fl-dbpr-vacation-rentals",
-          "title": "Florida DBPR Vacation Rental License Lookup",
+          "title": "Florida Vacation Rental Licenses — DBPR Lookup",
           "actorId": "DcVHAhDzE2eVnmHMg",
           "task": "Look up Florida DBPR vacation rental license records",
           "audience": "Florida rental licensing and property operations",
@@ -159,7 +159,7 @@
         },
         {
           "actor": "civicdataforge/property-violations",
-          "title": "Property Code Violations — Chicago, NYC, SF & Austin",
+          "title": "Property Code Violations Scraper (Chicago, NYC, SF, ATX)",
           "actorId": "5Ne1jNQCukLW4offn",
           "task": "Find published municipal building or property code violation records",
           "audience": "Civic data and property operations",
@@ -185,7 +185,7 @@
         },
         {
           "actor": "civicdataforge/multistate-childcare-licensing",
-          "title": "Child Care License Lookup for NY, NJ, CO, CT & DE",
+          "title": "Child Care License Lookup: NY, NJ, CO, CT, DE, WA, PA & MA",
           "actorId": "DDy9hjKyAsSXiGG8E",
           "task": "Look up published childcare licensing in New York, New Jersey, Colorado, Connecticut or Delaware",
           "audience": "Childcare data and public-records researchers",
@@ -198,7 +198,7 @@
         },
         {
           "actor": "civicdataforge/leie-exclusion-screening",
-          "title": "OIG Exclusion List Lookup by NPI or Name",
+          "title": "OIG LEIE Healthcare Exclusion List Lookup (NPI & Name)",
           "actorId": "tjDCKBrcuGaVcf62A",
           "task": "Retrieve OIG exclusion screening evidence by NPI or name",
           "audience": "Provider credentialing and compliance operations",
@@ -217,7 +217,7 @@
       "entries": [
         {
           "actor": "civicdataforge/india-company-registry",
-          "title": "India Company Lookup by CIN — MCA & GLEIF LEI",
+          "title": "India Company Lookup — CIN to LEI & MCA Records",
           "actorId": "P5CCMgThEnbdVFQ0P",
           "task": "Look up an Indian CIN and its exact GLEIF LEI",
           "audience": "Company verification and procurement",
@@ -231,7 +231,7 @@
         },
         {
           "actor": "civicdataforge/norway-company-evidence",
-          "title": "Norway Company Registry Lookup",
+          "title": "Norway Company Lookup — Brønnøysund Register",
           "actorId": "L9veafufAtLFNgiWP",
           "task": "Find Norwegian company registry evidence by organization number",
           "audience": "Nordic procurement and entity verification",
@@ -245,7 +245,7 @@
         },
         {
           "actor": "civicdataforge/cross-border-restricted-party-evidence",
-          "title": "US Consolidated Screening List Lookup",
+          "title": "US Restricted Party Screening — Consolidated List",
           "actorId": "c8kc65IZxqSTdCrRD",
           "task": "Retrieve candidate matches from the U.S. Consolidated Screening List",
           "audience": "Trade compliance operations",
@@ -357,7 +357,7 @@
         },
         {
           "actor": "civicdataforge/earth-observation-evidence",
-          "title": "NASA HLS & Sentinel Scene Metadata Search",
+          "title": "NASA HLS & Sentinel Satellite Scene Search",
           "actorId": "hLegZU9lt9g5hT2sQ",
           "task": "Find NASA HLS and Copernicus Sentinel scene identifiers and footprints for an area and date window",
           "audience": "GIS and remote sensing developers",
@@ -370,7 +370,7 @@
         },
         {
           "actor": "civicdataforge/civic-telemetry-spine",
-          "title": "US Weather, Earthquakes & Water Data + India Alerts",
+          "title": "US Weather, Earthquakes & Water Data; India Alerts",
           "actorId": "vaZpBQLhRXQUfdUb1",
           "task": "Retrieve timestamped official U.S. weather, earthquake or water feeds, or India public safety alerts",
           "audience": "Civic tech and hazard-feed developers",
@@ -389,7 +389,7 @@
       "entries": [
         {
           "actor": "civicdataforge/job-feed-cleanup",
-          "title": "Job Feed Cleanup",
+          "title": "ATS Job Scraper — Greenhouse, Lever, Ashby & More",
           "actorId": "95X967Pk94kvotSk8",
           "task": "Check imported Greenhouse, Lever or Ashby job listings and flag duplicates or uncertainty",
           "audience": "Job-board operators and feed integration teams",
@@ -402,7 +402,7 @@
         },
         {
           "actor": "civicdataforge/ad-to-offer-tracker",
-          "title": "Ad-to-Offer Tracker",
+          "title": "Ad Landing Page & Competitor Offer Tracker",
           "actorId": "4fPETVbtCCMw702Fp",
           "task": "Compare the offer on landing pages referenced by supplied ad records",
           "audience": "Performance marketing and ecommerce operations",
@@ -415,7 +415,7 @@
         },
         {
           "actor": "civicdataforge/used-equipment-sold-comps",
-          "title": "Used Equipment Sold Comps",
+          "title": "Heavy Equipment Valuation — Comparable Sales",
           "actorId": "v8sg0WacAsFyM0g27",
           "task": "Build a price range from qualifying completed vehicle or equipment sales",
           "audience": "Fleet resale and equipment remarketing",
@@ -428,7 +428,7 @@
         },
         {
           "actor": "civicdataforge/amazon-review-defect-alerts",
-          "title": "Amazon Review Defect Alerts",
+          "title": "Amazon Review Analyzer & Product Defect Alerts",
           "actorId": "QZGMIsAw5xDbN20fn",
           "task": "Flag change in reported product defect topics for an exact variant in authorized review exports",
           "audience": "Seller operations and product quality",
@@ -441,7 +441,7 @@
         },
         {
           "actor": "civicdataforge/retail-price-stock-watch",
-          "title": "Retail Price and Stock Watch",
+          "title": "Shopify, WooCommerce & BigCommerce Price Tracker",
           "actorId": "XxLlAkWcaf4odoJ4x",
           "task": "Compare matching retail SKUs, packs and delivery conditions across price and stock observations",
           "audience": "Retail pricing and inventory operations",
