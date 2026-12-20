@@ -9,7 +9,7 @@ test("publishes a working, credential-safe bilingual ModelScope discovery path",
   const readme = await readFile(readmePath, "utf8");
   assert.match(readme, /## 简体中文：接入与使用边界/);
   assert.match(readme, /政府公开记录/);
-  assert.match(readme, /github:equinoxaifinance-rgb\/civicdataforge-mcp/);
+  assert.match(readme, /github:steel-lantern\/civicdataforge-mcp/);
   assert.match(readme, /APIFY_TOKEN/);
   assert.match(readme, /该 GitHub 安装方式和上方 Apify 托管网关均为当前可用路径/);
   assert.doesNotMatch(readme, /civicdataforge-mcp-gateway@latest/);

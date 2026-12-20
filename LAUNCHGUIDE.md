@@ -51,7 +51,7 @@ Data & Analytics
 Hosted endpoint:
 
 ```text
-https://civicdataforge.pages.dev/mcp
+https://civicdataforge.steellantern.com/mcp
 ```
 
 Local stdio gateway:
@@ -65,7 +65,7 @@ APIFY_TOKEN=YOUR_APIFY_TOKEN npm start
 government-data, public-records, compliance-research, mcp, ai-agents, apify, property-data, short-term-rentals, healthcare, inspections, childcare, environmental-data, company-data, evidence, provenance
 
 ## Documentation URL
-https://github.com/equinoxaifinance-rgb/civicdataforge-mcp#readme
+https://github.com/steel-lantern/civicdataforge-mcp#readme
 
 ## Health Check URL
-https://civicdataforge.pages.dev/source-health.json
+https://civicdataforge.steellantern.com/source-health.json

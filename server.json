@@ -1,11 +1,11 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.equinoxaifinance-rgb/civicdataforge",
+  "name": "io.github.steel-lantern/civicdataforge",
   "title": "CivicDataForge: Permit, License & Inspection Evidence",
   "description": "No-key city STR permit checks. Source-linked Florida licenses, inspections and registry evidence.",
   "version": "1.4.5",
   "repository": {
-    "url": "https://github.com/equinoxaifinance-rgb/civicdataforge-mcp",
+    "url": "https://github.com/steel-lantern/civicdataforge-mcp",
     "source": "github"
   },
   "websiteUrl": "https://civicdataforge.steellantern.com/connect-agent",

@@ -1,13 +1,13 @@
 # Check one government-evidence request before paying
 
-Start here: [interactive request check](https://civicdataforge.pages.dev/connect-agent?utm_source=github&utm_medium=developer&utm_campaign=first_request_20260925#try-request).
+Start here: [interactive request check](https://civicdataforge.steellantern.com/connect-agent?utm_source=github&utm_medium=developer&utm_campaign=first_request_20260925#try-request).
 
 An agent integration has two different questions: **is this valid input?** and **what do the sources actually establish?** Do not pay to discover a malformed request, and do not confuse an accepted request with a finding.
 
 ## 1. Discover current examples — no credential
 
 ```sh
-curl https://civicdataforge.pages.dev/api/quote
+curl https://civicdataforge.steellantern.com/api/quote
 ```
 
 Use `supported_tasks[].example_quote_request` from that response rather than guessing a field name. Examples include U.S. property, India company, and EPA facility evidence. Availability is bounded by the task and issuing sources, not a promise of universal coverage.
@@ -15,7 +15,7 @@ Use `supported_tasks[].example_quote_request` from that response rather than gue
 ## 2. Check an example — no purchase
 
 ```sh
-curl -X POST https://civicdataforge.pages.dev/api/quote \
+curl -X POST https://civicdataforge.steellantern.com/api/quote \
   -H 'Content-Type: application/json' \
   -d '{"task":"us_property_decision","subject":{"address":"400 S Orange Ave","city":"Orlando","state":"FL"}}'
 ```
@@ -31,7 +31,7 @@ The response includes its expiry, nonbinding pricing reference, paid routes, and
 - For the hosted REST/MCP gateway, use the [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-6sjgyotxqa22o), complete account setup, and use the issued CivicDataForge key.
 - For a caller-owned Actor run, inspect the [Apify product](https://apify.com/civicdataforge/civicdataforge-evidence-gateway) and its current terms. Keep an explicit spending limit.
 
-Full [connection instructions](https://civicdataforge.pages.dev/connect-agent#connect) and the [REST contract](https://civicdataforge.pages.dev/openapi/civicdataforge-evidence-api-v1.json) describe credentials and idempotency. Do not send both credential types, and do not send a CivicDataForge key to Apify.
+Full [connection instructions](https://civicdataforge.steellantern.com/connect-agent#connect) and the [REST contract](https://civicdataforge.steellantern.com/openapi/civicdataforge-evidence-api-v1.json) describe credentials and idempotency. Do not send both credential types, and do not send a CivicDataForge key to Apify.
 
 ## 4. Keep the evidence boundary in the result
 

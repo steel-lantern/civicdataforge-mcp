@@ -43,7 +43,7 @@
       "retryOnFail": false,
       "parameters": {
         "method": "POST",
-        "url": "https://civicdataforge.pages.dev/api/quote",
+        "url": "https://civicdataforge.steellantern.com/api/quote",
         "authentication": "none",
         "sendBody": true,
         "contentType": "json",

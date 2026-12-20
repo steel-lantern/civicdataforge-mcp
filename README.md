@@ -16,12 +16,10 @@ Start with the right records: [Florida license vs. city permit, and how to repor
 
 Use a stable identifier when names collide: [reported music publishing shares and Norwegian supplier registry checks](guides/verify-record-identities.md).
 
-n8n: install our n8n-approved community node, `n8n-nodes-civicdataforge-rental-permits` (Settings → Community nodes), to list coverage, check addresses, read rule changes and prepare orders · [node guide](https://github.com/steel-lantern/n8n-nodes-civicdataforge-permits#readme). No install: [download the free-quote workflow file](guides/n8n/civicdataforge-free-quote.workflow.json) and choose Import from File · [setup and result guide](guides/n8n/README.md). Validate one public property request before a separate purchase; no credentials, evidence retrieval or automatic purchase in this bounded client.
+n8n: install our community node, `n8n-nodes-civicdataforge-rental-permits` (Settings → Community nodes), to list coverage, check addresses, read rule changes and prepare orders · [node guide](https://github.com/steel-lantern/n8n-nodes-civicdataforge-permits#readme). No install: [download the free-quote workflow file](guides/n8n/civicdataforge-free-quote.workflow.json) and choose Import from File · [setup and result guide](guides/n8n/README.md). Validate one public property request before a separate purchase; no credentials, evidence retrieval or automatic purchase in this bounded client.
 
-**Start with one request:** [try the no-charge input and purchase-option check](https://civicdataforge.pages.dev/connect-agent?utm_source=github&utm_medium=developer&utm_campaign=first_request_20260925#try-request), or [copy the cURL walkthrough](guides/first-request.md). This validates request syntax and current purchase options; it does not retrieve evidence, establish record coverage, or initiate payment.
+**Start with one request:** [try the no-charge input and purchase-option check](https://civicdataforge.steellantern.com/connect-agent?utm_source=github&utm_medium=developer&utm_campaign=first_request_20260925#try-request), or [copy the cURL walkthrough](guides/first-request.md). This validates request syntax and current purchase options; it does not retrieve evidence, establish record coverage, or initiate payment.
 
-[![CivicDataForge MCP server](https://glama.ai/mcp/servers/equinoxaifinance-rgb/civicdataforge-mcp/badges/card.svg)](https://glama.ai/mcp/servers/equinoxaifinance-rgb/civicdataforge-mcp)
-[![CivicDataForge MCP quality score](https://glama.ai/mcp/servers/equinoxaifinance-rgb/civicdataforge-mcp/badges/score.svg)](https://glama.ai/mcp/servers/equinoxaifinance-rgb/civicdataforge-mcp)
 [![AllMCPs Verified](https://allmcps.com/api/badge/civicdataforge-government-evidence)](https://allmcps.com/mcp/civicdataforge-government-evidence?verify=6641b3ab-b25c-4414-a18a-8dfc47acf45e)
 
 CivicDataForge gives MCP-compatible agents structured access to official government records through a stable
@@ -29,19 +27,19 @@ credential-safe MCP relay backed by Apify. The official bundle exposes ten focus
 integrity, regulated-facility safety, and Norwegian company evidence. Additional research products remain discoverable in the public
 catalog without bloating the default MCP tool set.
 
-Website: <https://civicdataforge.pages.dev>
+Website: <https://civicdataforge.steellantern.com>
 
-Government data catalog: <https://civicdataforge.pages.dev/government-data-api>
+Government data catalog: <https://civicdataforge.steellantern.com/government-data-api>
 
-Machine-readable catalog: <https://civicdataforge.pages.dev/api-catalog.json>
+Machine-readable catalog: <https://civicdataforge.steellantern.com/api-catalog.json>
 
 Apify Store: <https://apify.com/civicdataforge>
 
 Live STR proof: <https://apify.com/civicdataforge/str-permit-registry/examples/check-orlando-str-permits>
 
-**Checking an Austin short-term rental?** [Start with the Austin guide](https://civicdataforge.pages.dev/str-permit-data?ref=github-austin#austin-rentals) for the City's free jurisdiction and licensing tools. The [paid Austin Apify example](https://apify.com/civicdataforge/str-permit-registry/examples/austin-rental-permit-street-block-audit) uses two fictional addresses to show the report. Austin's public feed provides street-block candidates for review; it cannot confirm an exact address, current license status, or expiration. A missing candidate does not establish that a property is unlicensed.
+**Checking an Austin short-term rental?** [Start with the Austin guide](https://civicdataforge.steellantern.com/str-permit-data?ref=github-austin#austin-rentals) for the City's free jurisdiction and licensing tools. The [paid Austin Apify example](https://apify.com/civicdataforge/str-permit-registry/examples/austin-rental-permit-street-block-audit) uses two fictional addresses to show the report. Austin's public feed provides street-block candidates for review; it cannot confirm an exact address, current license status, or expiration. A missing candidate does not establish that a property is unlicensed.
 
-Dated product proof: <https://civicdataforge.pages.dev/proof>
+Dated product proof: <https://civicdataforge.steellantern.com/proof>
 
 ## Pricing at a glance
 
@@ -51,20 +49,20 @@ Tool discovery and the request check are free. Evidence calls are paid per resul
 - AWS Marketplace API/MCP: $0.10 per successful evidence request; failed requests and idempotent retries are not billed.
 - One-off audits and weekly permit monitoring are also available.
 
-Current prices and terms: <https://civicdataforge.pages.dev/pricing>
+Current prices and terms: <https://civicdataforge.steellantern.com/pricing>
 
 ## Add the remote MCP server
 
 Use this Streamable HTTP endpoint:
 
 ```text
-https://civicdataforge.pages.dev/mcp
+https://civicdataforge.steellantern.com/mcp
 ```
 
 In Claude Code:
 
 ```bash
-claude mcp add --transport http civicdataforge https://civicdataforge.pages.dev/mcp
+claude mcp add --transport http civicdataforge https://civicdataforge.steellantern.com/mcp
 ```
 
 Public `initialize` and `tools/list` discovery work without a credential. The hosted gateway supports two explicit caller-owned paths:
@@ -107,7 +105,7 @@ caller supplies `APIFY_TOKEN` for actual Actor runs.
   "mcpServers": {
     "civicdataforge": {
       "command": "npx",
-      "args": ["-y", "github:equinoxaifinance-rgb/civicdataforge-mcp"],
+      "args": ["-y", "github:steel-lantern/civicdataforge-mcp"],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
       }
@@ -117,7 +115,7 @@ caller supplies `APIFY_TOKEN` for actual Actor runs.
 ```
 
 This GitHub install route is the current portable STDIO path. Clients that support remote MCP directly can use
-the hosted endpoint `https://civicdataforge.pages.dev/mcp` described above instead.
+the hosted endpoint `https://civicdataforge.steellantern.com/mcp` described above instead.
 
 ## 简体中文：接入与使用边界
 
@@ -128,10 +126,10 @@ Actor 的数据限制；这些数据用于研究和合规辅助，不替代主�
 当前可用的远程 Streamable HTTP 接入地址为：
 
 ```text
-https://civicdataforge.pages.dev/mcp
+https://civicdataforge.steellantern.com/mcp
 ```
 
-公开的 `initialize` 与 `tools/list` 无需凭证。首次使用可先访问 [免费请求检查](https://civicdataforge.pages.dev/connect-agent#try-request)，它不检索记录，也不发起付款。
+公开的 `initialize` 与 `tools/list` 无需凭证。首次使用可先访问 [免费请求检查](https://civicdataforge.steellantern.com/connect-agent#try-request)，它不检索记录，也不发起付款。
 托管证据网关使用已激活的 CivicDataForge 密钥，通过 `Authorization: Bearer YOUR_CIVICDATAFORGE_KEY` 传递。
 如选择直接运行 Apify Actor，则使用调用方自己的 `X-Apify-Token: YOUR_APIFY_TOKEN`。同一请求不要同时发送两类密钥。
 CivicDataForge 不在仓库、npm 包或返回结果中嵌入发布者 Token。
@@ -140,9 +138,9 @@ CivicDataForge 不在仓库、npm 包或返回结果中嵌入发布者 Token。
 物业地址，以及一个印度公司 CIN。手册明确列出同步 REST 端点、输入、来源字段、新鲜度字段、
 SHA-256 凭证和生产异步运行方式：
 
-<https://civicdataforge.pages.dev/zh-cn-developer>
+<https://civicdataforge.steellantern.com/zh-cn-developer>
 
-机器可读版本：<https://civicdataforge.pages.dev/zh-cn-developer.json>
+机器可读版本：<https://civicdataforge.steellantern.com/zh-cn-developer.json>
 
 印度公司 Actor 不在十工具默认网关中；需要时可通过统一证据路由器调用或单独加载：
 
@@ -160,7 +158,7 @@ ModelScope 与本地 MCP 客户端可直接从官方 GitHub 仓库安装开放�
   "mcpServers": {
     "civicdataforge": {
       "command": "npx",
-      "args": ["-y", "github:equinoxaifinance-rgb/civicdataforge-mcp"],
+      "args": ["-y", "github:steel-lantern/civicdataforge-mcp"],
       "env": {
         "APIFY_TOKEN": "YOUR_APIFY_TOKEN"
       }
@@ -214,7 +212,7 @@ field structure, source links, and integration routes:
 For a downloadable evaluation artifact, the website publishes a 100-row STR sample covering the verified
 29-jurisdiction evaluation release together with a SHA-256 checksum:
 
-<https://civicdataforge.pages.dev/str-permit-sample>
+<https://civicdataforge.steellantern.com/str-permit-sample>
 
 ## Use boundary
 
@@ -227,8 +225,8 @@ official source links and review the source-specific limitations documented by e
 Agents can inspect the public, receipt-bound reliability surfaces before spending compute or treating a
 publisher response as usable:
 
-- Source-level status and component reasons: <https://civicdataforge.pages.dev/source-health.json>
-- Cross-market scope, refresh target, and fail-closed rules: <https://civicdataforge.pages.dev/reliability.json>
+- Source-level status and component reasons: <https://civicdataforge.steellantern.com/source-health.json>
+- Cross-market scope, refresh target, and fail-closed rules: <https://civicdataforge.steellantern.com/reliability.json>
 
 The China-facing route is a Simplified-Chinese integration layer over the named U.S. and India products. It
 does not claim a China-native registry or bulk access to Chinese government records.

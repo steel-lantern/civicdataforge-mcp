@@ -20,7 +20,7 @@ the exact npm archive, and Glama's customer-visible release.
 - Credential-free call: returned the expected `APIFY_TOKEN_REQUIRED` refusal.
 - Installed command shim: present.
 - Mocked authenticated dispatch: called the bound Actor and returned a dataset row through the normal response path.
-- Official MCP `server.json`: accepted by `mcp-publisher` v1.7.9; the public registry reports `io.github.equinoxaifinance-rgb/civicdataforge` 1.1.0 active/latest.
+- Official MCP `server.json`: accepted by `mcp-publisher` v1.7.9; the public registry reports the original CivicDataForge listing at 1.1.0 active/latest at the time of release.
 - Glama metadata: valid against Glama's server schema.
 
 ## Public readbacks

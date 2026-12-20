@@ -10,7 +10,7 @@ The [machine-readable catalog](apify-agent-catalog.json) covers 30 public Actors
 2. If you have authorization to run it, use your own Apify connection and pass limits in `callOptions`, not the Actor input. Use `maxTotalChargeUsd` for applicable pay-per-event runs; use `maxItems` to limit billable results on pay-per-result Actors. Read live price and schema rather than inferring them from the catalog.
 3. `call-actor` can return a run ID before the result is ready. Use `get-actor-run` on that same ID, then `get-dataset-items` for its returned dataset, or `get-key-value-store-record` for an output record specified by that Actor. A client timeout is not proof that no run started. Check for the original run before retrying, and do not treat an empty result or source error as a clearance.
 
-[Apify discovery MCP endpoint](https://mcp.apify.com?tools=search-actors,fetch-actor-details) · [Apify MCP setup and tools](https://docs.apify.com/mcp) · [Machine-readable product catalog](https://github.com/equinoxaifinance-rgb/civicdataforge-mcp/blob/main/guides/apify-agent-catalog.json)
+[Apify discovery MCP endpoint](https://mcp.apify.com?tools=search-actors,fetch-actor-details) · [Apify MCP setup and tools](https://docs.apify.com/mcp) · [Machine-readable product catalog](https://github.com/steel-lantern/civicdataforge-mcp/blob/main/guides/apify-agent-catalog.json)
 
 For a local, no-charge routing check, clone this repository and run:
 

@@ -1,6 +1,6 @@
 # Check one property request in n8n before paying
 
-For the full set of actions (coverage, address checks, rule changes, orders), install our n8n-approved community node `n8n-nodes-civicdataforge-rental-permits` under Settings → Community nodes: [node guide](https://github.com/equinoxaifinance-rgb/n8n-nodes-civicdataforge-permits#readme). This page covers the smaller workflow file, which needs no install.
+For the full set of actions (coverage, address checks, rule changes, orders), install our community node `n8n-nodes-civicdataforge-rental-permits` under Settings → Community nodes: [node guide](https://github.com/steel-lantern/n8n-nodes-civicdataforge-permits#readme). This page covers the smaller workflow file, which needs no install.
 
 **Start with [the workflow file](civicdataforge-free-quote.workflow.json).** In n8n, create an empty workflow and choose **Import from File**. It makes one no-charge request to CivicDataForge's quote endpoint, checks the response, and stops with a separate purchase-route link. No CivicDataForge API key is needed for this check; n8n hosting may have its own costs.
 
@@ -14,7 +14,7 @@ For the full set of actions (coverage, address checks, rule changes, orders), in
 4. Inspect the final node's JSON, not only n8n's green execution indicator. `scope_ready_not_evidence` means the free quote was accepted; `paymentAttempted` and `evidenceRetrieved` remain false.
 5. If you want an evidence packet, open the returned [Apify product route](https://apify.com/civicdataforge/civicdataforge-evidence-gateway), review its current input, price and terms, and authorize that separate purchase explicitly. This workflow never initiates it.
 
-The [connection guide](https://civicdataforge.pages.dev/connect-agent) describes other purchase and integration options. The [cURL walkthrough](../first-request.md) offers the same input-check boundary without n8n. Current examples are available from [the no-charge quote contract](https://civicdataforge.pages.dev/api/quote).
+The [connection guide](https://civicdataforge.steellantern.com/connect-agent) describes other purchase and integration options. The [cURL walkthrough](../first-request.md) offers the same input-check boundary without n8n. Current examples are available from [the no-charge quote contract](https://civicdataforge.steellantern.com/api/quote).
 
 ## What the result means
 
