@@ -1,0 +1,82 @@
+{
+  "title": "Used Equipment Sold Comps",
+  "description": "Compare your equipment against completed sales on one price basis and currency. Supply authorized data or select the public Canadian surplus archive.",
+  "type": "object",
+  "schemaVersion": 1,
+  "required": [
+    "targets"
+  ],
+  "properties": {
+    "targets": {
+      "title": "Equipment to value",
+      "type": "array",
+      "editor": "json",
+      "description": "Replace the sample with your targets. Each has targetId, make, model, currency and priceBasis. Optional filters include year, hours, condition and region.",
+      "prefill": [
+        { "targetId": "archive-fleet-example", "make": "Ford", "model": "F-150", "currency": "CAD", "priceBasis": "reported_sale" },
+        { "targetId": "coverage-example", "make": "Example", "model": "Missing", "currency": "CAD", "priceBasis": "reported_sale" }
+      ],
+      "example": [
+        { "targetId": "archive-fleet-example", "make": "Ford", "model": "F-150", "currency": "CAD", "priceBasis": "reported_sale" },
+        { "targetId": "coverage-example", "make": "Example", "model": "Missing", "currency": "CAD", "priceBasis": "reported_sale" }
+      ]
+    },
+    "sales": {
+      "title": "Authorized completed-sale rows",
+      "type": "array",
+      "editor": "json",
+      "description": "Optional sale rows on the documented schema. Use sales, csvText or saleDatasetId for customer data."
+    },
+    "csvText": {
+      "title": "Authorized sale CSV",
+      "type": "string",
+      "editor": "textarea",
+      "description": "Optional CSV using the documented sale field names as headers."
+    },
+    "saleDatasetId": {
+      "title": "Existing dataset ID",
+      "type": "string",
+      "editor": "resourcePicker",
+      "description": "Dataset with your authorized sale records.",
+      "resourceType": "dataset",
+      "resourcePermissions": [
+        "READ"
+      ]
+    },
+    "includeCanadianSurplus": {
+      "title": "Include the public Canadian sold archive",
+      "type": "boolean",
+      "editor": "checkbox",
+      "description": "Include government-reported vehicle sales from January–December 2025. Applies to CAD targets on the reported_sale basis.",
+      "default": false,
+      "prefill": true,
+      "example": true
+    },
+    "asOfDate": {
+      "title": "Valuation cutoff",
+      "type": "string",
+      "editor": "textfield",
+      "description": "Optional YYYY-MM-DD. Only sales strictly before this day are used. The archive example uses an early-2026 cutoff. Clear this field to use today's UTC date.",
+      "prefill": "2026-01-01",
+      "example": "2026-01-01"
+    },
+    "lookbackDays": {
+      "title": "Lookback days",
+      "type": "integer",
+      "editor": "number",
+      "description": "Maximum age of comparable sales before the cutoff.",
+      "minimum": 30,
+      "maximum": 1500,
+      "default": 550
+    },
+    "minimumComps": {
+      "title": "Minimum comparable sales",
+      "type": "integer",
+      "editor": "number",
+      "description": "No pricing estimate is returned until this many comparables qualify.",
+      "minimum": 3,
+      "maximum": 25,
+      "default": 5
+    }
+  }
+}

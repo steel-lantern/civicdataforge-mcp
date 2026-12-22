@@ -15,10 +15,13 @@ test("real stdio initialize, tools/list, and credential failure path", async () 
   try {
     await client.connect(transport);
     const listed = await client.listTools();
-    assert.equal(listed.tools.length, 10);
+    assert.equal(listed.tools.length, 16);
     assert.ok(listed.tools.some((tool) => tool.name === "civicdataforge-evidence-gateway"));
     assert.ok(listed.tools.some((tool) => tool.name === "epa-echo-facility-compliance"));
     assert.ok(listed.tools.some((tool) => tool.name === "norway-company-evidence"));
+    assert.ok(listed.tools.some((tool) => tool.name === "india-company-registry"));
+    assert.ok(listed.tools.some((tool) => tool.name === "cross-border-restricted-party-evidence"));
+    assert.ok(listed.tools.some((tool) => tool.name === "bulk-email-verifier-deliverability"));
     const called = await client.callTool({
       name: "str-permit-registry",
       arguments: { jurisdiction: "orlando" },
@@ -47,7 +50,7 @@ test("the server starts when launched through a symlink, as npx and npm bins do"
   const client = new Client({ name: "civicdataforge-bin-test", version: "1.0.0" });
   try {
     await client.connect(transport);
-    assert.equal((await client.listTools()).tools.length, 10);
+    assert.equal((await client.listTools()).tools.length, 16);
   } finally {
     await client.close();
     rmSync(dir, { recursive: true, force: true });

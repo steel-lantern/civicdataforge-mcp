@@ -4,8 +4,8 @@ import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { TOOL_DEFINITIONS, callActorTool } from "../server.mjs";
 
-test("publishes exactly the ten CivicDataForge tools with bounded schemas", () => {
-  assert.equal(TOOL_DEFINITIONS.length, 10);
+test("publishes exactly the sixteen CivicDataForge tools with bounded schemas", () => {
+  assert.equal(TOOL_DEFINITIONS.length, 16);
   assert.deepEqual(
     TOOL_DEFINITIONS.map((tool) => tool.name),
     [
@@ -19,6 +19,12 @@ test("publishes exactly the ten CivicDataForge tools with bounded schemas", () =
       "texas-childcare-licensing",
       "epa-echo-facility-compliance",
       "norway-company-evidence",
+      "india-company-registry",
+      "cross-border-restricted-party-evidence",
+      "used-equipment-sold-comps",
+      "bulk-email-verifier-deliverability",
+      "commercial-lease-change-watch",
+      "mobile-release-incident-feed",
     ],
   );
   for (const tool of TOOL_DEFINITIONS) {
@@ -144,4 +150,37 @@ test("Norway negative paths fail closed before or at the Actor boundary", async 
   const unfinished = await callActorTool("norway-company-evidence", { queries: [] }, { token: "test-token", clientFactory: () => unfinishedClient });
   assert.equal(unfinished.isError, false);
   assert.match(unfinished.content[0].text, /did not finish successfully within the bounded wait/);
+});
+
+test("dispatches india-company-registry and surfaces REPORT.html and LEADS-READY.csv KV store URLs", async () => {
+  let calledActor;
+  const mockClient = {
+    actor(actorId) {
+      calledActor = actorId;
+      return {
+        async call() {
+          return {
+            id: "run-in-1",
+            status: "SUCCEEDED",
+            defaultDatasetId: "ds-in-1",
+            defaultKeyValueStoreId: "kv-in-1",
+          };
+        },
+      };
+    },
+    dataset(id) {
+      assert.equal(id, "ds-in-1");
+      return { async listItems() { return { items: [{ companyName: "RAZORPAY PAYMENTS PRIVATE LIMITED", cin: "U72200KA2013PTC097389" }] }; } };
+    },
+  };
+  const result = await callActorTool("india-company-registry", { snapshotNameContains: "RAZORPAY" }, {
+    token: "test-token",
+    clientFactory: () => mockClient,
+  });
+  assert.equal(result.isError, false);
+  assert.equal(calledActor, "civicdataforge/india-company-registry");
+  const parsed = JSON.parse(result.content[0].text);
+  assert.equal(parsed.reportUrl, "https://api.apify.com/v2/key-value-stores/kv-in-1/records/REPORT.html");
+  assert.equal(parsed.csvUrl, "https://api.apify.com/v2/key-value-stores/kv-in-1/records/LEADS-READY.csv");
+  assert.equal(parsed.itemCount, 1);
 });

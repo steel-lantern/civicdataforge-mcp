@@ -1,0 +1,62 @@
+{
+  "title": "Bulk Email Verifier & Deliverability Scorer Input",
+  "description": "Provide a list of email addresses OR an existing Apify Dataset ID (e.g. from Google Maps or LinkedIn scrapers) to verify in bulk. Duplicates and syntax-invalid entries are never charged.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "emails": {
+      "title": "Email addresses",
+      "type": "array",
+      "description": "List of email addresses to verify (e.g. [\"info@example.com\", \"founder@acme.io\"]).",
+      "editor": "stringList",
+      "prefill": ["support@apify.com", "invalid-email", "test@mailinator.com"]
+    },
+    "sourceDatasetId": {
+      "title": "Source Apify Dataset ID (Optional Chaining)",
+      "type": "string",
+      "description": "Optional Apify Dataset ID from an upstream scraper (e.g. Google Maps, LinkedIn). The Actor automatically extracts emails from the specified field and preserves original record fields.",
+      "editor": "textfield"
+    },
+    "datasetEmailField": {
+      "title": "Email field name in Source Dataset",
+      "type": "string",
+      "description": "Field name (or dot-path, e.g. 'email' or 'contact.email') containing the email address in the source dataset. Supports string or array of strings.",
+      "default": "email",
+      "editor": "textfield"
+    },
+    "checkSmtp": {
+      "title": "Enable live SMTP mailbox handshake",
+      "type": "boolean",
+      "description": "Connect to each domain's MX server (port 25) to verify mailbox existence and detect catch-all domains. Falls back cleanly to MX-only if port 25 is blocked.",
+      "default": false
+    },
+    "checkCatchAll": {
+      "title": "Detect catch-all (accept-all) domains",
+      "type": "boolean",
+      "description": "Probes a random nonexistent mailbox on the domain during SMTP verification to identify catch-all servers.",
+      "default": false
+    },
+    "deduplicate": {
+      "title": "Deduplicate emails (zero charge for duplicates)",
+      "type": "boolean",
+      "description": "Skip duplicate email addresses automatically so you never pay twice for the same contact.",
+      "default": true
+    },
+    "concurrency": {
+      "title": "Concurrency",
+      "type": "integer",
+      "description": "Number of concurrent domain/mailbox verifications (1-50).",
+      "default": 15,
+      "minimum": 1,
+      "maximum": 50
+    },
+    "smtpTimeoutMs": {
+      "title": "SMTP timeout (ms)",
+      "type": "integer",
+      "description": "Per-host SMTP connection timeout in milliseconds.",
+      "default": 6000,
+      "minimum": 1500,
+      "maximum": 20000
+    }
+  }
+}

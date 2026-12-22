@@ -81,6 +81,48 @@ const TOOL_SPECS = [
     schema: "norway-company-evidence.json",
     description: "Use for exact nine-digit Norwegian organisation-number evidence or bounded company-name research from Brønnøysundregistrene. NLOD 2.0 permits commercial reuse with attribution and change disclosure, but buyer-specific privacy and lawful-basis review may still be required for personal-data-bearing records; this Actor omits roles, contacts, and street address lines and never issues a KYC, procurement, sanctions, or eligibility verdict. Starts the bound Apify Actor with the caller's APIFY_TOKEN, may consume Apify usage, waits up to 60 seconds, and returns at most 1,000 source-linked rows without modifying government records.",
   },
+  {
+    name: "india-company-registry",
+    title: "India Company Registry (3.73M MCA + GLEIF + NSE)",
+    actorId: "civicdataforge/india-company-registry",
+    schema: "india-company-registry.json",
+    description: "Use for Indian private or public company verification across 3.73M MCA companies, 421k+ live daily GLEIF entities, and 2,650+ live NSE Equity and SME listings with zero third-party API key required. Starts the bound Apify Actor with the caller's APIFY_TOKEN, may consume Apify usage, waits up to 60 seconds, and returns at most 1,000 source-linked rows without modifying government records.",
+  },
+  {
+    name: "cross-border-restricted-party-evidence",
+    title: "US Restricted Party & Sanctions Screening",
+    actorId: "civicdataforge/cross-border-restricted-party-evidence",
+    schema: "cross-border-restricted-party-evidence.json",
+    description: "Use for screening companies or individuals against the live U.S. ITA Consolidated Screening List (OFAC SDN, BIS Entity List, State DDTC, and related federal lists) with deterministic match scoring and source citations. Never treat output as legal clearance. Starts the bound Apify Actor with the caller's APIFY_TOKEN, may consume Apify usage, waits up to 60 seconds, and returns at most 1,000 source-linked rows without modifying government records.",
+  },
+  {
+    name: "used-equipment-sold-comps",
+    title: "Used Heavy Equipment & Fleet Sold Comps",
+    actorId: "civicdataforge/used-equipment-sold-comps",
+    schema: "used-equipment-sold-comps.json",
+    description: "Use for realized government auction sold comparables and P25, median, and P75 market valuation ranges for heavy machinery, trucks, and fleet equipment. Starts the bound Apify Actor with the caller's APIFY_TOKEN, may consume Apify usage, waits up to 60 seconds, and returns at most 1,000 source-linked rows without modifying government records.",
+  },
+  {
+    name: "bulk-email-verifier-deliverability",
+    title: "Bulk Email Verifier (DNS, MX, SPF & DMARC)",
+    actorId: "civicdataforge/bulk-email-verifier-deliverability",
+    schema: "bulk-email-verifier-deliverability.json",
+    description: "Use for bulk email list hygiene with live DNS MX, SPF policy, DMARC enforcement, mail-provider fingerprinting, disposable domain detection, and zero charge for duplicates or syntax errors. Starts the bound Apify Actor with the caller's APIFY_TOKEN, may consume Apify usage, waits up to 60 seconds, and returns at most 1,000 source-linked rows without modifying external mail servers.",
+  },
+  {
+    name: "commercial-lease-change-watch",
+    title: "Commercial Real Estate Lease & Inventory Watch",
+    actorId: "civicdataforge/commercial-lease-change-watch",
+    schema: "commercial-lease-change-watch.json",
+    description: "Use for tracking asking-rent changes on supplied commercial listing URLs or exploring NYC commercial office, retail, and warehouse inventory. Starts the bound Apify Actor with the caller's APIFY_TOKEN, may consume Apify usage, waits up to 60 seconds, and returns at most 1,000 source-linked rows without modifying external records.",
+  },
+  {
+    name: "mobile-release-incident-feed",
+    title: "Mobile App Release Defect & Review Telemetry",
+    actorId: "civicdataforge/mobile-release-incident-feed",
+    schema: "mobile-release-incident-feed.json",
+    description: "Use for clustering Google Play live reviews or authorized iOS exports by app release version to surface crash, login, billing, and performance defect spikes. Starts the bound Apify Actor with the caller's APIFY_TOKEN, may consume Apify usage, waits up to 60 seconds, and returns at most 1,000 source-linked rows without modifying store listings.",
+  },
 ];
 
 const byName = new Map(TOOL_SPECS.map((tool) => [tool.name, tool]));
@@ -140,6 +182,9 @@ export async function callActorTool(name, input, {
       runId: run.id,
       status: run.status,
       datasetId: run.defaultDatasetId ?? null,
+      keyValueStoreId: run.defaultKeyValueStoreId ?? null,
+      reportUrl: run.defaultKeyValueStoreId ? `https://api.apify.com/v2/key-value-stores/${run.defaultKeyValueStoreId}/records/REPORT.html` : null,
+      csvUrl: run.defaultKeyValueStoreId ? `https://api.apify.com/v2/key-value-stores/${run.defaultKeyValueStoreId}/records/LEADS-READY.csv` : null,
     };
 
     if (run.status === "SUCCEEDED" && run.defaultDatasetId) {
@@ -162,7 +207,7 @@ export async function callActorTool(name, input, {
 
 export function createServer(options = {}) {
   const server = new Server(
-    { name: "civicdataforge", version: "1.4.1" },
+    { name: "civicdataforge", version: "1.5.0" },
     { capabilities: { tools: {} } },
   );
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: TOOL_DEFINITIONS }));

@@ -1,5 +1,9 @@
 # CivicDataForge — Official Public-Records Data for AI Agents
 
+**Inspect live 5-row outputs before running an Actor:** Browse all 30 commercial products and open capped live `REPORT.html` briefs and `LEADS-READY.csv` previews at the **[CivicDataForge Data Shop](https://civicdataforge.steellantern.com/data-shop)**. Every Actor run now saves a printable `REPORT.html` executive sheet and `LEADS-READY.csv` flat export in the run's Key-Value Store, and `civicdataforge-mcp` v1.5.0 returns both `reportUrl` and `csvUrl` directly in the MCP response.
+
+**v1.5.0 stdio gateway (16 tools):** Now includes direct MCP tools for `india-company-registry` (3.73M MCA + 421k live GLEIF + 2,650+ live NSE with zero third-party API key), `cross-border-restricted-party-evidence` (live 26k+ row U.S. ITA CSL / OFAC / BIS screening), `used-equipment-sold-comps`, `bulk-email-verifier-deliverability` (live MX + SPF + DMARC), `commercial-lease-change-watch`, and `mobile-release-incident-feed`, alongside the original 10 government-record tools.
+
 **Start with a free permit check.** Search the issuing agency's published list for one public address and keep the source link with your result. [Run the hosted MCP example](agents.md) · [Agent discovery index](llms.txt).
 
 Developer guides: [discover tools before billing](https://github.com/steel-lantern/civicdataforge-mcp/blob/main/guides/discovery-before-billing.md) · [inspect the Bengaluru sample](https://github.com/steel-lantern/civicdataforge-mcp/blob/main/guides/bengaluru-sample.md).

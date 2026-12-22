@@ -1,12 +1,16 @@
 {
   "title": "CivicDataForge public Apify tools",
-  "publicActorReadbackAt": "2026-12-20T10:09:39.411Z",
-  "actorCount": 30,
+  "publicActorReadbackAt": "2026-12-21T23:55:00.000Z",
+  "actorCount": 29,
   "publicDiscovery": {
     "endpoint": "https://mcp.apify.com?tools=search-actors,fetch-actor-details",
     "exactDetailsTool": "fetch-actor-details",
     "detailInputKey": "actor",
-    "detailsOptions": {"output": {"outputSchema": true}},
+    "detailsOptions": {
+      "output": {
+        "outputSchema": true
+      }
+    },
     "scope": "This catalog and public discovery do not authorize or start a paid run."
   },
   "execution": {
@@ -108,6 +112,58 @@
           "pricingPage": "https://apify.com/civicdataforge/ai-citation-qa/pricing",
           "detectedPricingModel": "PAY_PER_EVENT",
           "mcpToolName": "civicdataforge--ai-citation-qa"
+        },
+        {
+          "actor": "civicdataforge/bulk-email-verifier-deliverability",
+          "title": "Bulk Email Verifier — DNS, MX & Catch-All Checks",
+          "actorId": "mnD0zjYd8jrwVg2RS",
+          "task": "Verify bulk email lists with live DNS MX, SPF, DMARC, mail-provider fingerprinting, and disposable domain checks",
+          "audience": "RevOps, outbound sales, and growth engineers",
+          "firstRun": "Verify a 5-address test list including a valid domain, disposable domain, and syntax typo. Duplicates and syntax junk are charged $0.",
+          "apifyStorePage": "https://apify.com/civicdataforge/bulk-email-verifier-deliverability",
+          "apiReference": "https://apify.com/civicdataforge/bulk-email-verifier-deliverability/api",
+          "pricingPage": "https://apify.com/civicdataforge/bulk-email-verifier-deliverability/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--bulk-email-verifier-deliverability"
+        },
+        {
+          "actor": "civicdataforge/google-ads-transparency-all-in",
+          "title": "Google Ads Transparency Center Scraper — All-In ($1.50/1k)",
+          "actorId": "xBhjrsYbGgRZwFAzp",
+          "task": "Extract competitor ad creatives and optional landing-page audits from Google Ads Transparency Center",
+          "audience": "Paid media agencies and competitive intelligence teams",
+          "firstRun": "Run a single advertiser domain with a small maxAds cap and inspect the returned creative metadata and REPORT.html brief.",
+          "apifyStorePage": "https://apify.com/civicdataforge/google-ads-transparency-all-in",
+          "apiReference": "https://apify.com/civicdataforge/google-ads-transparency-all-in/api",
+          "pricingPage": "https://apify.com/civicdataforge/google-ads-transparency-all-in/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--google-ads-transparency-all-in"
+        },
+        {
+          "actor": "civicdataforge/shortform-video-transcript-extractor",
+          "title": "Reels, TikTok & YouTube Shorts Transcript Extractor",
+          "actorId": "YZHwyCiOmHAuCVXjB",
+          "task": "Extract transcripts, hooks, and content metadata from YouTube Shorts, TikTok, and Instagram Reels URLs",
+          "audience": "Creator research, media analytics, and AI content pipelines",
+          "firstRun": "Pass one public YouTube Shorts URL and inspect the returned transcript segments and REPORT.html summary.",
+          "apifyStorePage": "https://apify.com/civicdataforge/shortform-video-transcript-extractor",
+          "apiReference": "https://apify.com/civicdataforge/shortform-video-transcript-extractor/api",
+          "pricingPage": "https://apify.com/civicdataforge/shortform-video-transcript-extractor/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--shortform-video-transcript-extractor"
+        },
+        {
+          "actor": "civicdataforge/github-repo-discovery-watch",
+          "title": "GitHub Repository Discovery & License Tracker",
+          "actorId": "fbBGhyXGqT5EKXZCw",
+          "task": "Discover trending public GitHub repositories by topic, language, star velocity, and SPDX license",
+          "audience": "Developer relations, open-source compliance, and AI tooling scouts",
+          "firstRun": "Query one topic or language with a small limit and keep the repository IDs for repeat watchlist tracking.",
+          "apifyStorePage": "https://apify.com/civicdataforge/github-repo-discovery-watch",
+          "apiReference": "https://apify.com/civicdataforge/github-repo-discovery-watch/api",
+          "pricingPage": "https://apify.com/civicdataforge/github-repo-discovery-watch/pricing",
+          "detectedPricingModel": "PAY_PER_EVENT",
+          "mcpToolName": "civicdataforge--github-repo-discovery-watch"
         }
       ]
     },
@@ -270,19 +326,6 @@
           "mcpToolName": "civicdataforge--epa-echo-facility-compliance"
         },
         {
-          "actor": "civicdataforge/evidence-review-workflow",
-          "title": "Government Records Review Queue API",
-          "actorId": "FcGODT92pjDfNSKLc",
-          "task": "Turn a source-linked government record receipt into a human review case",
-          "audience": "Data operations and compliance workflow builders",
-          "firstRun": "Start with one authorized evidence receipt and a caller-owned review decision.",
-          "apifyStorePage": "https://apify.com/civicdataforge/evidence-review-workflow",
-          "apiReference": "https://apify.com/civicdataforge/evidence-review-workflow/api",
-          "pricingPage": "https://apify.com/civicdataforge/evidence-review-workflow/pricing",
-          "detectedPricingModel": "FREE",
-          "mcpToolName": "civicdataforge--evidence-review-workflow"
-        },
-        {
           "actor": "civicdataforge/civicdataforge-evidence-gateway",
           "title": "Government Records API & MCP Connector",
           "actorId": "y1xw8kPgXj1xIsJO1",
@@ -341,45 +384,6 @@
           "detectedPricingModel": "PAY_PER_EVENT",
           "mcpToolName": "civicdataforge--music-publishing-splits",
           "example": "https://apify.com/civicdataforge/music-publishing-splits/examples/find-songwriter-ownership-by-song-title"
-        },
-        {
-          "actor": "civicdataforge/devto-publication-evidence",
-          "title": "DEV.to Article Publication Status Checker",
-          "actorId": "ES7hLewF7v9amqu1r",
-          "task": "Check the public publication state of a DEV article",
-          "audience": "Developer publishing and feed automation",
-          "firstRun": "Use one article URL and retain the observed endpoint fields and status.",
-          "apifyStorePage": "https://apify.com/civicdataforge/devto-publication-evidence",
-          "apiReference": "https://apify.com/civicdataforge/devto-publication-evidence/api",
-          "pricingPage": "https://apify.com/civicdataforge/devto-publication-evidence/pricing",
-          "detectedPricingModel": "FREE",
-          "mcpToolName": "civicdataforge--devto-publication-evidence"
-        },
-        {
-          "actor": "civicdataforge/earth-observation-evidence",
-          "title": "NASA HLS & Sentinel Satellite Scene Search",
-          "actorId": "hLegZU9lt9g5hT2sQ",
-          "task": "Find NASA HLS and Copernicus Sentinel scene identifiers and footprints for an area and date window",
-          "audience": "GIS and remote sensing developers",
-          "firstRun": "Use a small bounding box and date range and inspect source scene metadata.",
-          "apifyStorePage": "https://apify.com/civicdataforge/earth-observation-evidence",
-          "apiReference": "https://apify.com/civicdataforge/earth-observation-evidence/api",
-          "pricingPage": "https://apify.com/civicdataforge/earth-observation-evidence/pricing",
-          "detectedPricingModel": "FREE",
-          "mcpToolName": "civicdataforge--earth-observation-evidence"
-        },
-        {
-          "actor": "civicdataforge/civic-telemetry-spine",
-          "title": "US Weather, Earthquakes & Water Data; India Alerts",
-          "actorId": "vaZpBQLhRXQUfdUb1",
-          "task": "Retrieve timestamped official U.S. weather, earthquake or water feeds, or India public safety alerts",
-          "audience": "Civic tech and hazard-feed developers",
-          "firstRun": "Select one publisher and record its timestamp and freshness.",
-          "apifyStorePage": "https://apify.com/civicdataforge/civic-telemetry-spine",
-          "apiReference": "https://apify.com/civicdataforge/civic-telemetry-spine/api",
-          "pricingPage": "https://apify.com/civicdataforge/civic-telemetry-spine/pricing",
-          "detectedPricingModel": "FREE",
-          "mcpToolName": "civicdataforge--civic-telemetry-spine"
         }
       ]
     },
@@ -425,19 +429,6 @@
           "pricingPage": "https://apify.com/civicdataforge/used-equipment-sold-comps/pricing",
           "detectedPricingModel": "PAY_PER_EVENT",
           "mcpToolName": "civicdataforge--used-equipment-sold-comps"
-        },
-        {
-          "actor": "civicdataforge/amazon-review-defect-alerts",
-          "title": "Amazon Review Analyzer & Product Defect Alerts",
-          "actorId": "QZGMIsAw5xDbN20fn",
-          "task": "Flag change in reported product defect topics for an exact variant in authorized review exports",
-          "audience": "Seller operations and product quality",
-          "firstRun": "Start with a clearly labeled review export and verify exact-variant scope and minimum sample conditions.",
-          "apifyStorePage": "https://apify.com/civicdataforge/amazon-review-defect-alerts",
-          "apiReference": "https://apify.com/civicdataforge/amazon-review-defect-alerts/api",
-          "pricingPage": "https://apify.com/civicdataforge/amazon-review-defect-alerts/pricing",
-          "detectedPricingModel": "PAY_PER_EVENT",
-          "mcpToolName": "civicdataforge--amazon-review-defect-alerts"
         },
         {
           "actor": "civicdataforge/retail-price-stock-watch",
