@@ -1,0 +1,101 @@
+{
+  "title": "NYC film permits",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "boroughs": {
+      "title": "Boroughs",
+      "type": "array",
+      "description": "Choose one or more. Leave empty for the whole city.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Manhattan",
+          "Brooklyn",
+          "Queens",
+          "Bronx",
+          "Staten Island"
+        ]
+      },
+      "uniqueItems": true,
+      "nullable": true
+    },
+    "categories": {
+      "title": "Categories",
+      "type": "array",
+      "description": "Choose one or more kinds of production. Leave empty for all.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Television",
+          "Film",
+          "Theater",
+          "Commercial",
+          "Still Photography",
+          "WEB",
+          "Documentary",
+          "Student",
+          "Music Video"
+        ],
+        "enumTitles": [
+          "Television",
+          "Film",
+          "Theater",
+          "Commercial",
+          "Still photography",
+          "Web",
+          "Documentary",
+          "Student",
+          "Music video"
+        ]
+      },
+      "uniqueItems": true,
+      "nullable": true
+    },
+    "zipCodes": {
+      "title": "ZIP codes",
+      "type": "array",
+      "description": "Five digits each, like 11222. A permit counts if any of its streets is in one of these ZIP codes.",
+      "items": {
+        "type": "string"
+      },
+      "nullable": true
+    },
+    "streets": {
+      "title": "Streets",
+      "type": "array",
+      "description": "Street names, like Broadway, Bedford Ave or West 47th St. A permit counts if it names any of them.",
+      "items": {
+        "type": "string"
+      },
+      "nullable": true
+    },
+    "since": {
+      "title": "Shoots from",
+      "type": "string",
+      "description": "First day to include, like 2026-03-01. Leave empty to get the newest first. The City releases shoots about three months late.",
+      "nullable": true
+    },
+    "until": {
+      "title": "Shoots to",
+      "type": "string",
+      "description": "Last day to include, like 2026-03-31. Leave empty for no end date.",
+      "nullable": true
+    },
+    "eventType": {
+      "title": "Permit type",
+      "type": "string",
+      "description": "Shooting Permit, Theater Load in, Rigging Permit or DCAS. Leave empty for all.",
+      "nullable": true
+    },
+    "maxRecords": {
+      "title": "How many permits",
+      "type": "integer",
+      "description": "The most permits to return, newest first. Clear the box to get every match.",
+      "minimum": 1,
+      "nullable": true,
+      "default": 100,
+      "maximum": 100000
+    }
+  }
+}

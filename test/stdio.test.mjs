@@ -18,22 +18,15 @@ test("real stdio initialize, tools/list, and credential failure path", async () 
     assert.equal(listed.tools.length, 16);
     assert.ok(listed.tools.some((tool) => tool.name === "civicdataforge-evidence-gateway"));
     assert.ok(listed.tools.some((tool) => tool.name === "epa-echo-facility-compliance"));
-    assert.ok(listed.tools.some((tool) => tool.name === "norway-company-evidence"));
-    assert.ok(listed.tools.some((tool) => tool.name === "india-company-registry"));
+    for (const gone of ["norway-company-evidence", "india-company-registry", "used-equipment-sold-comps"]) assert.ok(!listed.tools.some((tool) => tool.name === gone), gone);
     assert.ok(listed.tools.some((tool) => tool.name === "cross-border-restricted-party-evidence"));
-    assert.ok(listed.tools.some((tool) => tool.name === "bulk-email-verifier-deliverability"));
+    assert.ok(listed.tools.some((tool) => tool.name === "fmcsa-carrier-authority-leads"));
     const called = await client.callTool({
       name: "str-permit-registry",
       arguments: { jurisdiction: "orlando" },
     });
     assert.equal(called.isError, true);
     assert.match(called.content[0].text, /APIFY_TOKEN_REQUIRED/);
-    const norwayCalled = await client.callTool({
-      name: "norway-company-evidence",
-      arguments: { queries: [{ organisationNumber: "974760673", purpose: "ENTITY_VERIFICATION" }] },
-    });
-    assert.equal(norwayCalled.isError, true);
-    assert.match(norwayCalled.content[0].text, /APIFY_TOKEN_REQUIRED/);
   } finally {
     await client.close();
   }

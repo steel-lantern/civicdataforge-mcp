@@ -1,59 +1,257 @@
 {
-  "title": "Property Violations Registry input",
+  "title": "Distressed property list and code violation leads",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "list": {
+      "title": "Which list",
+      "type": "string",
+      "description": "Distressed properties: one row per property with all its signals, reasons and score. Code violations: one row per violation, as before.",
+      "enum": [
+        "distressed",
+        "violations"
+      ],
+      "enumTitles": [
+        "Distressed properties, one row each",
+        "Code violations"
+      ]
+    },
     "cities": {
       "title": "Cities",
       "type": "array",
-      "description": "Which city building code-enforcement / property-violation registries to pull.",
-      "editor": "select",
+      "description": "Which places to search. The first 12 have the distressed property list. The violation list covers Philadelphia, Detroit, New York, Chicago, Nashville and Cincinnati with owners, and the last five cities without owners.",
       "items": {
         "type": "string",
         "enum": [
-          "chicago",
+          "cleveland",
+          "philadelphia",
+          "pittsburgh",
+          "detroit",
           "nyc",
+          "chicago",
+          "cincinnati",
+          "washington_dc",
+          "greensboro",
+          "norfolk",
+          "baltimore",
+          "nashville",
           "san_francisco",
-          "austin"
+          "austin",
+          "new_orleans",
+          "los_angeles",
+          "seattle"
         ],
         "enumTitles": [
-          "Chicago, IL",
-          "New York City, NY",
-          "San Francisco, CA",
-          "Austin, TX"
+          "Cleveland, OH (tax, foreclosure, condemned, violations)",
+          "Philadelphia, PA (vacant, unsafe, violations)",
+          "Pittsburgh, PA (tax, foreclosure, condemned, violations)",
+          "Detroit, MI (vacant, demolition, blight tickets)",
+          "New York City, NY (tax, vacate orders, class C violations)",
+          "Chicago, IL (violations, some vacant)",
+          "Cincinnati, OH (tax, foreclosure, vacant, violations)",
+          "Washington, DC (tax, vacant and blighted)",
+          "Greensboro and Guilford County, NC (tax, foreclosure, auction)",
+          "Norfolk, VA (tax, violations)",
+          "Baltimore, MD (vacant building notices)",
+          "Nashville, TN (violations, some vacant)",
+          "San Francisco, CA (violation list only)",
+          "Austin, TX (violation list only)",
+          "New Orleans, LA (violation list only)",
+          "Los Angeles, CA (violation list only)",
+          "Seattle, WA (violation list only)"
         ]
       },
       "default": [
-        "austin"
-      ],
-      "prefill": [
-        "austin"
+        "philadelphia"
       ]
     },
-    "status": {
-      "title": "Violation status filter",
+    "signals": {
+      "title": "Distress signals",
+      "type": "array",
+      "description": "Distressed list: keep properties with at least one of these signals. Leave empty for all. In New York only class C violations count, the ones the city calls immediately hazardous.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "unpaid_tax",
+          "tax_sale",
+          "foreclosure",
+          "vacant",
+          "unsafe",
+          "code_violation"
+        ],
+        "enumTitles": [
+          "Unpaid property tax (tax delinquent)",
+          "Tax sale or auction",
+          "Foreclosure",
+          "Vacant property",
+          "Condemned or dangerous",
+          "Open code violations"
+        ]
+      }
+    },
+    "minSignals": {
+      "title": "At least this many signals",
+      "type": "integer",
+      "description": "Distressed list: keep properties with this many different signals or more.",
+      "minimum": 1,
+      "maximum": 6,
+      "nullable": true
+    },
+    "minTaxOwed": {
+      "title": "Minimum tax owed ($)",
+      "type": "integer",
+      "description": "Distressed list: keep properties that owe at least this much property tax. Empty means any amount.",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "nullable": true
+    },
+    "onlyWithOwner": {
+      "title": "Only with owner and mailing address",
+      "type": "boolean",
+      "description": "Leave out rows that have no owner name or no mailing address.",
+      "default": false
+    },
+    "absenteeOnly": {
+      "title": "Only absentee owners",
+      "type": "boolean",
+      "description": "Only owners whose mailing address differs from the property's address.",
+      "default": false
+    },
+    "outOfStateOnly": {
+      "title": "Only out-of-state owners",
+      "type": "boolean",
+      "description": "Only owners whose mail goes to another state.",
+      "default": false
+    },
+    "excludeGovernmentOwners": {
+      "title": "Leave out government owners",
+      "type": "boolean",
+      "description": "Leave out property owned by a city, county, state, housing authority, land bank or school district. The distressed list also leaves out properties whose owner is not known, and says how many.",
+      "default": false
+    },
+    "minPropertyValue": {
+      "title": "Lowest property value ($)",
+      "type": "integer",
+      "description": "Only properties the assessor values at this much or more. A property without a published value is left out.",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "nullable": true
+    },
+    "maxPropertyValue": {
+      "title": "Highest property value ($)",
+      "type": "integer",
+      "description": "Only properties the assessor values at this much or less. A property without a published value is left out.",
+      "minimum": 0,
+      "maximum": 1000000000,
+      "nullable": true
+    },
+    "zipCodes": {
+      "title": "ZIP codes",
+      "type": "array",
+      "description": "Only properties in these five-digit ZIP codes. Cincinnati and Norfolk publish no ZIP codes."
+    },
+    "maxRows": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "description": "The most rows for the whole order, shared evenly between your cities, best score or newest first. Empty means 100.",
+      "minimum": 1,
+      "maximum": 100000,
+      "nullable": true
+    },
+    "issuedWithinDays": {
+      "title": "Dated in the last N days",
+      "type": "integer",
+      "description": "Violation list: issued in this many days. Distressed list: at least one signal dated in this many days; tax debts carry no filing date. Empty means any date.",
+      "minimum": 1,
+      "maximum": 36500,
+      "nullable": true
+    },
+    "dateFrom": {
+      "title": "Dated from",
       "type": "string",
-      "description": "Return all violations, or only currently OPEN/active ones (the distress signal buyers usually want).",
-      "editor": "select",
+      "description": "First date, like 2026-01-31. When you fill in a date, the number of days above is not used."
+    },
+    "dateTo": {
+      "title": "Dated to",
+      "type": "string",
+      "description": "Last date, like 2026-03-31."
+    },
+    "violationTypes": {
+      "title": "Violation types (violation list)",
+      "type": "array",
+      "description": "Violation list: only these kinds of violation. Leave empty for every kind.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "vacant",
+          "unsafe",
+          "trash",
+          "weeds",
+          "structural",
+          "electrical",
+          "plumbing",
+          "heat",
+          "fire",
+          "pests",
+          "mold_lead",
+          "interior",
+          "windows_doors",
+          "elevator",
+          "permits",
+          "rental",
+          "vehicles",
+          "exterior",
+          "building",
+          "zoning"
+        ],
+        "enumTitles": [
+          "Vacant or abandoned",
+          "Unsafe or dangerous",
+          "Trash and debris",
+          "Weeds and overgrowth",
+          "Roof, walls, porch, stairs or foundation",
+          "Electrical",
+          "Plumbing and leaks",
+          "Heat, hot water or cooling",
+          "Fire safety",
+          "Rats, mice, roaches or other pests",
+          "Mold, lead paint or asbestos",
+          "Interior walls, ceilings, floors or paint",
+          "Windows and doors",
+          "Elevators and lifts",
+          "Work without a permit",
+          "Rental licence or registration",
+          "Vehicles and parking",
+          "Fences, sidewalks, yards and outside upkeep",
+          "General building code case",
+          "Zoning, land use or signs"
+        ]
+      }
+    },
+    "keyword": {
+      "title": "Keyword (violation list)",
+      "type": "string",
+      "description": "Violation list: only violations with this word in the city's own text. Separate several words with commas; any of them counts."
+    },
+    "status": {
+      "title": "Open or all (violation list)",
+      "type": "string",
+      "description": "Violation list: open violations only, or closed ones too. The distressed list uses open cases only.",
       "enum": [
-        "all",
-        "open"
+        "open",
+        "all"
       ],
       "enumTitles": [
-        "All violations",
-        "Open / active only"
+        "Open only",
+        "Open and closed"
       ],
-      "default": "all",
-      "prefill": "open"
+      "default": "all"
     },
-    "maxRecordsPerCity": {
-      "title": "Max records per city",
-      "type": "integer",
-      "description": "Cap records per city, newest first (leave empty to pull the full registry).",
-      "minimum": 1,
-      "nullable": true,
-      "default": 100,
-      "prefill": 25
+    "onePerProperty": {
+      "title": "One row per property (violation list)",
+      "type": "boolean",
+      "description": "Violation list: one row for each property, showing its newest matching violation. The distressed list always has one row per property.",
+      "default": false
     }
   }
 }

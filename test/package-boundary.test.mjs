@@ -10,6 +10,7 @@ const exactAllowedEntries = new Set([
   'server.mjs',
   'server.json',
   'glama.json',
+  'tools.json',
   'schemas/',
   'README.md',
   'LICENSE',
@@ -22,7 +23,7 @@ test('npm publication remains an explicit public-bridge allowlist', () => {
   assert.equal(packageJson.publishConfig?.access, 'public');
 });
 test('public bridge source contains no core implementation markers or embedded credentials', async () => {
-  const publicFiles = ['server.mjs', 'server.json', 'glama.json', 'README.md', 'SECURITY.md'];
+  const publicFiles = ['server.mjs', 'tools.json', 'server.json', 'glama.json', 'README.md', 'SECURITY.md'];
   const schemaFiles = (await readdir(path.join(root, 'schemas')))
     .filter((name) => name.endsWith('.json'))
     .map((name) => path.join('schemas', name));

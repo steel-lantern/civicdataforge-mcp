@@ -1,38 +1,144 @@
 {
-  "title": "Texas Childcare Licensing input",
+  "title": "Texas daycare leads",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "county": {
       "title": "County",
       "type": "string",
-      "description": "Filter to one Texas county (e.g. HARRIS, DALLAS, TRAVIS). Leave empty for statewide.",
-      "editor": "textfield",
       "nullable": true,
-      "prefill": "Travis"
+      "description": "One or more Texas counties, separated by commas: Harris, Dallas, Travis. Leave empty for the whole state."
+    },
+    "city": {
+      "title": "City",
+      "type": "string",
+      "nullable": true,
+      "description": "One or more cities, separated by commas: Houston, Austin, Plano."
+    },
+    "zip": {
+      "title": "ZIP codes",
+      "type": "string",
+      "nullable": true,
+      "description": "Separated by commas. The first 3 digits take a whole area: 770."
     },
     "operationType": {
-      "title": "Operation type",
+      "title": "Type of care",
       "type": "string",
-      "description": "e.g. 'Licensed Center', 'Licensed Child-Care Home', 'Listed Family Home'. Leave empty for all.",
-      "editor": "textfield",
-      "nullable": true
+      "description": "Centers are licensed child care centers. Homes are licensed, registered and listed home daycares. Everything adds residential care and child placing agencies.",
+      "enumTitles": [
+        "All daycares: centers and homes",
+        "Centers only",
+        "Home daycares only",
+        "Everything the State licenses"
+      ],
+      "default": "daycares"
+    },
+    "permittedSince": {
+      "title": "Newly permitted since",
+      "type": "string",
+      "nullable": true,
+      "description": "Only daycares that got their first permit on or after this date. Pick a date, or a span such as 30 days."
+    },
+    "contact": {
+      "title": "Must have",
+      "type": "string",
+      "description": "Only daycares with this contact detail.",
+      "enum": [
+        "any",
+        "phone",
+        "email",
+        "director",
+        "website"
+      ],
+      "enumTitles": [
+        "Anything",
+        "A phone number",
+        "An email",
+        "A named director",
+        "A website"
+      ],
+      "default": "any"
+    },
+    "oneRowPerGroup": {
+      "title": "One row per owner or chain",
+      "type": "boolean",
+      "default": false,
+      "description": "Daycares that share a website, a company email or an owner's email become one row, with the number of locations. The row with the best contact details is kept."
+    },
+    "minLocations": {
+      "title": "Runs at least this many locations",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "description": "For example 3 for chains and multi-site owners."
+    },
+    "maxLocations": {
+      "title": "Runs at most this many locations",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "description": "1 leaves only independent daycares."
+    },
+    "minCapacity": {
+      "title": "Licensed for at least this many children",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "description": "For example 100 for large centers."
+    },
+    "minRisingStar": {
+      "title": "Texas Rising Star rating at least",
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 4,
+      "nullable": true,
+      "description": "The State's quality rating: 2, 3 or 4 stars."
+    },
+    "acceptsSubsidies": {
+      "title": "Accepts child care subsidies",
+      "type": "boolean",
+      "default": false,
+      "description": "Only daycares that accept State-paid child care."
     },
     "minHighDeficiencies": {
-      "title": "Min high-severity deficiencies",
+      "title": "High-risk deficiencies at least",
       "type": "integer",
-      "description": "Only return operations with at least this many high-severity deficiencies (compliance screening).",
       "minimum": 0,
-      "nullable": true
+      "nullable": true,
+      "description": "Only daycares cited at least this many times for a high-risk standard."
     },
     "maxRecords": {
       "title": "Max records",
       "type": "integer",
-      "description": "Cap total records (leave empty for the full registry, ~100k).",
       "minimum": 1,
       "nullable": true,
       "default": 100,
-      "prefill": 25
+      "description": "The most rows to deliver. Leave empty for every match."
+    },
+    "operationIds": {
+      "title": "Exact operation IDs",
+      "type": "array",
+      "description": "1 to 50 official operation IDs. Gives those records as the State wrote them; the other options are for lists.",
+      "items": {
+        "type": "string",
+        "pattern": "^[0-9]{1,18}$"
+      },
+      "minItems": 1,
+      "maxItems": 50
+    },
+    "includeActivityEvidence": {
+      "title": "Add inspection history",
+      "type": "boolean",
+      "default": false,
+      "description": "For exact operation IDs: every inspection, the sections checked, and each citation with its correction date."
+    },
+    "maxActivityRowsPerSource": {
+      "title": "Most history rows",
+      "type": "integer",
+      "default": 5000,
+      "minimum": 1,
+      "maximum": 10000,
+      "description": "The most inspection rows to read for these IDs."
     }
   }
 }

@@ -1,0 +1,204 @@
+{
+  "title": "Contractor license lookup and contractor leads",
+  "description": "Check a list: paste license numbers and business names, states mixed, and see which are good today. Or get leads: pick boards and a trade, or licenses and insurance that end soon.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "licenses": {
+      "title": "Check these licenses",
+      "type": "string",
+      "nullable": true,
+      "description": "Paste up to 5,000 lines: a license number or a business name on each. You get one answer for every line: active, expired, suspended or not found, and whether it is good today, with the reason. Mix states in one list by adding the state at the end of a line, for example Ace Roofing, WA. When this box is filled, the list options are not used."
+    },
+    "licenseState": {
+      "title": "State for the check",
+      "type": "string",
+      "description": "Which state to ask for lines that name none. All boards takes longer.",
+      "enum": [
+        "CA",
+        "FL",
+        "TX",
+        "WA",
+        "OR",
+        "VA",
+        "MN",
+        "CT",
+        "NYC",
+        "NY",
+        "CO",
+        "IL",
+        "IA",
+        "AL",
+        "DE",
+        "ALL"
+      ],
+      "enumTitles": [
+        "California",
+        "Florida",
+        "Texas",
+        "Washington",
+        "Oregon",
+        "Virginia",
+        "Minnesota",
+        "Connecticut",
+        "New York City",
+        "New York: state and city",
+        "Colorado (electrical, plumbing)",
+        "Illinois (roofing, alarm)",
+        "Iowa",
+        "Alabama",
+        "Delaware (electrical, plumbing, HVAC)",
+        "All boards"
+      ]
+    },
+    "warnWithinDays": {
+      "title": "Warn me this many days ahead",
+      "type": "integer",
+      "nullable": true,
+      "minimum": 1,
+      "maximum": 365,
+      "description": "Marks each license that ends, or whose bond, liability insurance or workers' compensation ends, within this many days. Empty means 30."
+    },
+    "onlyChanges": {
+      "title": "Only what changed since my last check",
+      "type": "boolean",
+      "description": "For a pasted list. Needs a watchlist name. The first run gives every line; each later run gives only lines whose status, dates, bond, insurance or discipline changed. You pay only for those.",
+      "default": false
+    },
+    "jurisdictions": {
+      "title": "License boards",
+      "type": "array",
+      "description": "Empty: all licensed contractors. With \"Insurance ends within\", empty means California, Washington and Oregon; with \"Licensed in the last\", also Florida; with a county, California, Oregon and Texas. Tick others to add them.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ca_cslb",
+          "fl_dbpr",
+          "tx_tdlr",
+          "tx_tsbpe",
+          "wa_li",
+          "or_ccb",
+          "va_dpor",
+          "mn_dli",
+          "ct_dcp",
+          "nyc_dob",
+          "nyc_dcwp",
+          "ny_dol",
+          "co_dora",
+          "il_idfpr",
+          "ia_dial",
+          "al_lbgc",
+          "de_dpr",
+          "or_bcd",
+          "fl_dbpr_applicants",
+          "mn_dli_registered"
+        ],
+        "enumTitles": [
+          "California",
+          "Florida",
+          "Texas: HVAC, electrical, sign, elevator, well",
+          "Texas plumbers, with insurance end date",
+          "Washington",
+          "Oregon",
+          "Virginia, with emails",
+          "Minnesota",
+          "Connecticut (no phone or email)",
+          "New York City: general, plumbing, electrical",
+          "New York City home improvement",
+          "New York State: public work contractors, elevator",
+          "Colorado: electrical and plumbing",
+          "Illinois: roofing and alarm",
+          "Iowa",
+          "Alabama, with phones",
+          "Delaware: electrical, plumbing, HVAC",
+          "Oregon trades: electrical, plumbing, boiler, elevator",
+          "Florida applicants (asked for a license)",
+          "Minnesota registered contractors (no license)"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "tradeKeyword": {
+      "title": "Trade",
+      "type": "string",
+      "description": "One word: roofing, electrical, plumbing, HVAC, pool, solar, painting, landscaping, general. Also looks in the business name. Leave empty for every trade."
+    },
+    "coverageEndsWithinDays": {
+      "title": "Insurance ends within (days)",
+      "type": "integer",
+      "nullable": true,
+      "minimum": 1,
+      "maximum": 365,
+      "description": "For insurance agents. California: workers' compensation. Washington, Oregon and Texas plumbers: general liability. For example 30."
+    },
+    "endsWithinDays": {
+      "title": "License, bond or insurance ends within (days)",
+      "type": "integer",
+      "nullable": true,
+      "minimum": 1,
+      "maximum": 365,
+      "description": "For leads. Contractors with any end date coming up: the license itself, the bond, liability insurance or workers' compensation. All boards except New York City general, plumbing and electrical."
+    },
+    "licensedWithinDays": {
+      "title": "Licensed in the last (days)",
+      "type": "integer",
+      "nullable": true,
+      "minimum": 1,
+      "maximum": 365,
+      "description": "Only new licenses. Not for Texas HVAC and electrical, New York City general, plumbing and electrical, Alabama and Oregon trades: they print no start date."
+    },
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "Exact city name as printed on the license, for example Tampa."
+    },
+    "county": {
+      "title": "County",
+      "type": "string",
+      "nullable": true,
+      "description": "California, Oregon, Texas, Illinois and Iowa. For example Los Angeles."
+    },
+    "maxResults": {
+      "title": "How many contractors",
+      "type": "integer",
+      "description": "Up to 1,000,000 in one run. You pay only for rows delivered.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 1000000
+    },
+    "activeOnly": {
+      "title": "Only current licenses",
+      "type": "boolean",
+      "description": "Leaves out expired and inactive licenses.",
+      "default": true
+    },
+    "requirePhoneOrEmail": {
+      "title": "Only contractors with a phone or email",
+      "type": "boolean",
+      "description": "Skip contractors with neither, so you do not pay for them.",
+      "default": false
+    },
+    "enrichWaInsurance": {
+      "title": "Add insurance and bond",
+      "type": "boolean",
+      "description": "Washington and Oregon: liability insurer, amount, end date and bond. Texas plumbers: liability insurance. California: workers' compensation insurer, policy number, dates and bond. New York State: workers' compensation as it was when the company registered. Needed to say if a license is good today.",
+      "default": true
+    },
+    "watchlist": {
+      "title": "Watchlist name (for scheduled runs)",
+      "type": "string",
+      "description": "Remembers the licenses you received and the last answers of your pasted list."
+    },
+    "onlyNewLeads": {
+      "title": "Only licenses I have not received yet",
+      "type": "boolean",
+      "description": "For leads. Needs a watchlist name.",
+      "default": false
+    },
+    "proxyConfiguration": {
+      "title": "Proxy (rarely needed)",
+      "type": "object",
+      "description": "Used only if Florida's file cannot be read directly."
+    }
+  }
+}

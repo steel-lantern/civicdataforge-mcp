@@ -1,0 +1,183 @@
+{
+  "title": "FMCSA trucking leads",
+  "description": "Pick a list and set how many, or paste companies to check. License, insurance, out-of-service orders and contacts are read from FMCSA on every run.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "mode": {
+      "title": "Which list",
+      "type": "string",
+      "description": "Pick one. The list My own companies answers the lines you paste below. Out-of-service orders: companies FMCSA ordered off the road, newest first. License pending: asked FMCSA for a license and are still waiting.",
+      "enum": [
+        "insurance_lost",
+        "insurance_renewals",
+        "newly_approved",
+        "license_pending",
+        "out_of_service",
+        "usdot_list",
+        "freight_brokers",
+        "newest_carriers",
+        "state_fleet_search",
+        "pending_revocations"
+      ],
+      "enumTitles": [
+        "Insurance cancelled, no new policy yet",
+        "Insurance renewals coming up",
+        "Newly approved by FMCSA",
+        "License pending",
+        "Out-of-service orders, newest first",
+        "My own companies (USDOT, MC or name)",
+        "Freight brokers",
+        "Newest companies",
+        "Largest fleets",
+        "Suspension notices"
+      ],
+      "default": "newest_carriers"
+    },
+    "states": {
+      "title": "States",
+      "type": "array",
+      "description": "Two-letter codes or full names, for example TX or Texas. Leave empty for the whole country."
+    },
+    "withinDays": {
+      "title": "Time window (days)",
+      "type": "integer",
+      "description": "For three lists. Renewals: the next days. Insurance cancelled and Newly approved: the last days.",
+      "default": 30,
+      "minimum": 1,
+      "maximum": 120
+    },
+    "maxResults": {
+      "title": "How many companies",
+      "type": "integer",
+      "description": "Up to 250,000 in one run. You pay only for rows delivered.",
+      "default": 50,
+      "minimum": 1,
+      "maximum": 250000
+    },
+    "minPowerUnits": {
+      "title": "Smallest fleet (trucks)",
+      "type": "integer",
+      "description": "0 means any size.",
+      "default": 0,
+      "minimum": 0
+    },
+    "maxPowerUnits": {
+      "title": "Largest fleet (trucks)",
+      "type": "integer",
+      "description": "0 means no upper limit.",
+      "default": 0,
+      "minimum": 0
+    },
+    "truckMakes": {
+      "title": "Runs these truck makes",
+      "type": "array",
+      "description": "For example Freightliner, Volvo, Kenworth. From trucks seen in roadside inspections in the last 24 months."
+    },
+    "truckYearUpTo": {
+      "title": "Trucks from this year or older",
+      "type": "integer",
+      "description": "For example 2015: the middle truck of the fleet is a 2015 or older. For truck sales, leasing and repair.",
+      "minimum": 1980,
+      "maximum": 2100,
+      "nullable": true
+    },
+    "registeredSince": {
+      "title": "Registered on or after",
+      "type": "string",
+      "description": "Only companies FMCSA registered on or after this date."
+    },
+    "requireOperatingAuthority": {
+      "title": "Only licensed (for-hire) companies",
+      "type": "boolean",
+      "description": "On: companies with an active FMCSA license today to haul for others, or to broker. Off: private fleets too, about 2.2 million companies in all. Not used for Insurance cancelled, License pending and Out-of-service orders.",
+      "default": true
+    },
+    "requirePhoneOrEmail": {
+      "title": "Only companies with a phone or email",
+      "type": "boolean",
+      "description": "Skip companies with neither, so you do not pay for them.",
+      "default": true
+    },
+    "requireEmail": {
+      "title": "Only companies with an email",
+      "type": "boolean",
+      "description": "Skip companies with no email, so you do not pay for them.",
+      "default": false
+    },
+    "enrichInsuranceAndRevocations": {
+      "title": "Add insurance, bond and notices",
+      "type": "boolean",
+      "description": "Adds the insurer, policy number, coverage, broker bond, license status and FMCSA notices to each company.",
+      "default": true
+    },
+    "includeContactDetails": {
+      "title": "Add contact details",
+      "type": "boolean",
+      "description": "Officer name, phone, mobile phone and email from the FMCSA record. Switch off for checks that need no contact details.",
+      "default": true
+    },
+    "watchlist": {
+      "title": "Watchlist name (for scheduled runs)",
+      "type": "string",
+      "description": "Remembers which companies you already received."
+    },
+    "onlyNewLeads": {
+      "title": "Only companies I have not received yet",
+      "type": "boolean",
+      "description": "Needs a watchlist name. With a pasted list: only the lines that were not answered yet.",
+      "default": false
+    },
+    "companies": {
+      "title": "Check these companies",
+      "type": "string",
+      "description": "Paste up to 5,000 lines: USDOT 264184, MC133655, MX or FF numbers, or a company name such as Landstar Ranger Inc, FL. A number with no letters is read as a USDOT number. You get an answer for every line. When this box is filled, the list above and the options below are not used.",
+      "nullable": true
+    },
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "One city or several, separated by commas. For example Houston, Dallas.",
+      "nullable": true
+    },
+    "cargo": {
+      "title": "Hauls this cargo",
+      "type": "array",
+      "description": "Companies that told FMCSA they carry at least one of these.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "General freight",
+          "Household goods",
+          "Metal",
+          "Motor vehicles",
+          "Drive or tow away",
+          "Logs and lumber",
+          "Building or construction materials",
+          "Mobile homes",
+          "Machinery",
+          "Fresh produce",
+          "Liquids and gases",
+          "Intermodal containers",
+          "Passengers",
+          "Oilfield equipment",
+          "Livestock",
+          "Grain and feed",
+          "Coal",
+          "Meat or refrigerated food",
+          "Garbage",
+          "US Mail",
+          "Chemicals",
+          "Dry bulk",
+          "Beverages",
+          "Paper products",
+          "Utilities",
+          "Farm supplies",
+          "Water well",
+          "Other"
+        ]
+      },
+      "uniqueItems": true
+    }
+  }
+}

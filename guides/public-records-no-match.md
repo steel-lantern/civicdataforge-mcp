@@ -16,7 +16,7 @@ For repeat checks, keep the source URL, extract date, observed time, jurisdictio
 
 ## Start with the question you actually need answered
 
-- **Florida state license:** [Florida DBPR lookup](https://apify.com/civicdataforge/fl-dbpr-vacation-rentals) and [exact CND/DWE example](https://apify.com/civicdataforge/fl-dbpr-vacation-rentals/examples/check-two-florida-dbpr-license-ids). A qualifying prior exact export can support a change check; read current pricing and eligibility on the listing.
+- **Florida state license:** [Florida DBPR lookup](https://apify.com/civicdataforge/fl-dbpr-vacation-rentals), with the exact CND or DWE number in the License numbers field. A qualifying prior exact export can support a change check; read current pricing and eligibility on the listing.
 - **City permit:** [U.S. municipal short-term rental lookup](https://apify.com/civicdataforge/str-permit-registry) and [Orlando address example](https://apify.com/civicdataforge/str-permit-registry/examples/check-orlando-str-address-evidence). Not every jurisdiction or record type is covered.
 - **AI agent:** use the [discovery guide](apify-agent-catalog.md) to choose the exact Actor and inspect pricing and inputs before authorizing any run. Keep the source and evidence state in the final answer.
 

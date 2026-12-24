@@ -30,7 +30,7 @@ const firstChecks = {
     sample: {outputMode:'address_evidence', addresses:['400 S Orange Ave'], cities:['orlando']},
     whenNoPaidAuthorization: 'https://civicdataforge.steellantern.com/connect-agent' },
   'fl-dbpr-vacation-rentals': { event: 'apify-default-dataset-item',
-    sample: {exactLicenseIds:'CND1600060'}, whenNoPaidAuthorization: 'https://apify.com/civicdataforge/fl-dbpr-vacation-rentals/examples/check-two-florida-dbpr-license-ids' },
+    sample: {exactLicenseIds:'CND1600060'}, whenNoPaidAuthorization: 'https://apify.com/civicdataforge/fl-dbpr-vacation-rentals' },
   'civicdataforge-evidence-gateway': { event: 'evidence-packet', field: 'task', value: 'us_property_decision',
     sample: {task:'us_property_decision', subject:{address:'400 S Orange Ave',city:'Orlando',state:'FL'}},
     whenNoPaidAuthorization: 'https://civicdataforge.steellantern.com/connect-agent' }

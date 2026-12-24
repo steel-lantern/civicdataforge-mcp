@@ -1,66 +1,170 @@
 {
-  "title": "Multi-State Childcare Licensing input",
+  "title": "Daycare leads",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "states": {
       "title": "States",
       "type": "array",
-      "description": "Which states to pull. Available: NY (16.8k facilities), NJ (4.2k), CO (4.5k), CT (16.2k + inspections), DE (1.2k + inspections & deficiencies). Leave empty for all five.",
-      "editor": "stringList",
-      "prefill": [
-        "CT"
-      ],
       "nullable": true,
-      "default": [
-        "CT"
-      ]
+      "description": "State names or codes: CA, CO, CT, DE, IL, KY, MA, NE, NJ, NY, PA, TX, VT, WA, WI, or New York City. Leave empty for all. Emails come from NJ, PA, TX, VT and WA."
+    },
+    "careType": {
+      "title": "Type of daycare",
+      "type": "string",
+      "enum": [
+        "daycares",
+        "centers",
+        "homes",
+        "everything"
+      ],
+      "enumTitles": [
+        "All daycares: centers and homes",
+        "Centers only",
+        "Home daycares only",
+        "Everything, with camps and residential care"
+      ],
+      "default": "daycares",
+      "description": "Centers include preschools and after-school programs. Homes are daycares run in the owner's home."
+    },
+    "contact": {
+      "title": "Must have",
+      "type": "string",
+      "enum": [
+        "any",
+        "phone",
+        "email",
+        "both",
+        "contact",
+        "website"
+      ],
+      "enumTitles": [
+        "Anything",
+        "A phone number",
+        "An email",
+        "A phone and an email",
+        "A director or contact name",
+        "A website"
+      ],
+      "default": "any",
+      "description": "Only daycares with this contact detail. States that do not publish it are left out and named."
+    },
+    "licensedSince": {
+      "title": "New daycares: first licensed since",
+      "type": "string",
+      "nullable": true,
+      "description": "Only daycares first licensed on or after this date. Pick a date, or a span such as 30 days. For CA, CT, MA, NY, TX, WA and WI."
     },
     "county": {
       "title": "County",
       "type": "string",
-      "description": "Filter to one county (e.g. 'Sussex', 'Oneida', 'Boulder'). Applied server-side where the state feed carries a county column; CT publishes no county so a county filter returns no CT rows. Leave empty for statewide.",
-      "editor": "textfield",
-      "nullable": true
+      "nullable": true,
+      "description": "One or more, separated by commas: Los Angeles, Cook. Not published by CT and MA. New York City boroughs count as counties."
     },
-    "licenseStatus": {
-      "title": "License status",
+    "city": {
+      "title": "City",
       "type": "string",
-      "description": "Case-insensitive substring match on the facility's license status (e.g. 'ACTIVE', 'License', 'Licensed'). Leave empty for all statuses.",
-      "editor": "textfield",
-      "nullable": true
+      "nullable": true,
+      "description": "One or more, separated by commas: Chicago, Houston, Boston."
     },
-    "includeInspections": {
-      "title": "Include inspection / deficiency data",
-      "type": "boolean",
-      "description": "When on, fetch each state's inspection/deficiency feed and merge per-facility inspection_count and (DE) deficiency_count + top cited regulations. Turn off for a faster, licensing-only pull. Only affects CT and DE.",
-      "default": false,
-      "prefill": false
+    "zip": {
+      "title": "ZIP codes",
+      "type": "string",
+      "nullable": true,
+      "description": "Separated by commas. The first 3 digits take a whole area: 606."
     },
-    "minDeficiencies": {
-      "title": "Min cited deficiencies",
+    "name": {
+      "title": "Daycare name contains",
+      "type": "string",
+      "nullable": true,
+      "description": "Part of the name, for example Montessori or Head Start. Several, separated by commas, find any of them."
+    },
+    "minCapacity": {
+      "title": "Licensed for at least this many children",
       "type": "integer",
-      "description": "Only return facilities with at least this many cited deficiencies (compliance screening). Deficiency counts are published only by Delaware; other states have none, so this filter excludes them.",
-      "minimum": 0,
-      "nullable": true
+      "minimum": 1,
+      "nullable": true,
+      "description": "For example 100 for large centers."
+    },
+    "minRating": {
+      "title": "Quality rating at least",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5,
+      "nullable": true,
+      "description": "The state's own stars or levels: up to 4 in PA and TX, up to 5 in CO, KY, VT, WA and WI. Other states publish none."
+    },
+    "oneRowPerOwner": {
+      "title": "One row per owner or chain",
+      "type": "boolean",
+      "default": false,
+      "description": "Daycares of one owner in a state become one row, with the number of locations. The row with the best contact details is kept."
+    },
+    "minLocations": {
+      "title": "Owner has at least this many locations",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "description": "For example 3 for chains and owners with several daycares. Counted inside one state."
+    },
+    "maxLocations": {
+      "title": "Owner has at most this many locations",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "description": "1 leaves only independent daycares."
+    },
+    "maxRecords": {
+      "title": "Max records",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "description": "The most rows for the whole order, shared fairly between the states. Leave empty for every match. An API call without any limit gets 100."
     },
     "maxRecordsPerState": {
       "title": "Max records per state",
       "type": "integer",
-      "description": "Cap the number of facility records pulled from each state (leave empty for the full registry).",
       "minimum": 1,
       "nullable": true,
-      "default": 50,
-      "prefill": 25
+      "description": "Also stop at this many rows in each state."
+    },
+    "licenseStatus": {
+      "title": "License status",
+      "type": "string",
+      "nullable": true,
+      "description": "The state's own word, such as Current in MA or Closed in CA. Empty: daycares that are open now."
+    },
+    "includeInactive": {
+      "title": "Include closed licences",
+      "type": "boolean",
+      "default": false,
+      "description": "Adds the closed licences some states still list, and those more than 60 days past their expiry date."
+    },
+    "includeInspections": {
+      "title": "Add inspection counts",
+      "type": "boolean",
+      "default": false,
+      "description": "Inspections in CT and DE, and the rules cited in DE. Every licence is then its own row."
+    },
+    "minDeficiencies": {
+      "title": "Cited deficiencies at least",
+      "type": "integer",
+      "minimum": 0,
+      "nullable": true,
+      "description": "Only daycares cited at least this many times. Delaware only."
     },
     "maxInspectionRows": {
-      "title": "Max inspection rows per state",
+      "title": "Most inspection rows to read",
       "type": "integer",
-      "description": "Cap the inspection/deficiency rows fetched per state before building the per-facility compliance lookup (leave empty to read the full feed; CT ships ~97k inspection rows).",
       "minimum": 1,
       "nullable": true,
-      "default": 200,
-      "prefill": 50
+      "description": "Leave empty to read them all. With a limit the totals stay empty, and inspection_evidence shows what was seen."
+    },
+    "connecticutCitations": {
+      "title": "Add Connecticut citations",
+      "type": "boolean",
+      "default": false,
+      "description": "Choose CT alone and at most 100 records. Adds the statutes cited at each inspection visit."
     }
   }
 }

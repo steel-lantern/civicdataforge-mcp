@@ -1,10 +1,10 @@
 # CivicDataForge Government Evidence
 
 ## Tagline
-Receipt-bound official public-record evidence for AI agents.
+Official public records for AI agents, with a source link in every row.
 
 ## Description
-CivicDataForge gives MCP-compatible agents structured access to official public records through a credential-safe remote relay and installable stdio gateway. The default bundle exposes ten focused tools for U.S. property compliance, healthcare exclusions, restaurant and childcare oversight, EPA facility evidence, Norway company evidence, and cross-market routing. Results preserve source links, evidence boundaries, and receipt metadata rather than turning public records into unsupported eligibility or legal conclusions.
+CivicDataForge gives MCP-compatible agents structured access to official public records through a credential-safe remote relay and installable stdio gateway. The connector has 16 tools for property and permits, contractors, sanctions and exclusion checks, trucking, government bids, restaurants, child care and film permits. Results preserve source links, evidence boundaries, and receipt metadata rather than turning public records into unsupported eligibility or legal conclusions.
 
 The hosted MCP endpoint supports public `initialize` and `tools/list` discovery. Tool execution uses the caller's own Apify account and API token; CivicDataForge does not embed a publisher token in this repository, the gateway, or returned evidence.
 
@@ -19,7 +19,7 @@ Public tool discovery does not require a token. Actor execution may consume Apif
 Data & Analytics
 
 ## Features
-- Ten focused MCP tools backed by official public-record sources
+- 16 focused MCP tools backed by official public-record sources
 - Public, credential-free MCP initialization and tool discovery
 - Credential-safe execution with the caller's own Apify token
 - Receipt-bound evidence packets with source links and bounded uncertainty
@@ -28,8 +28,11 @@ Data & Analytics
 - HHS-OIG healthcare exclusion candidate research
 - Restaurant inspection and childcare licensing evidence
 - EPA ECHO facility identity, inspection, compliance, and enforcement evidence
-- Norwegian company evidence with NLOD 2.0 attribution boundaries
-- Unified routing for supported U.S., India, global-screening, EPA, and China-facing intake tasks
+- Building permits and contractor license checks
+- Trucking company checks and lists from FMCSA records
+- Sanctions screening against US, UK, EU and UN lists
+- Government bids from SAM.gov and state and local sources
+- One tool for a U.S. rental permit, a sanctions name or an EPA facility
 - Explicit research-only boundaries for regulated and eligibility-sensitive uses
 
 ## Getting Started
@@ -41,12 +44,18 @@ Data & Analytics
 - Tool: `str-permit-registry` — Returns supported U.S. STR permit and license evidence.
 - Tool: `fl-dbpr-vacation-rentals` — Returns Florida DBPR lodging-license evidence.
 - Tool: `property-violations` — Returns supported municipal code and building-violation evidence.
-- Tool: `leie-exclusion-screening` — Finds HHS-OIG LEIE review candidates without adjudicating identity.
+- Tool: `leie-exclusion-screening` — Checks the OIG and New York Medicaid exclusion lists without deciding identity.
 - Tool: `restaurant-inspection-scores` — Returns supported official restaurant inspection evidence.
 - Tool: `multistate-childcare-licensing` — Returns licensing, inspection, and deficiency evidence across supported states.
 - Tool: `texas-childcare-licensing` — Returns Texas childcare operation and inspection evidence.
 - Tool: `epa-echo-facility-compliance` — Returns bounded EPA ECHO facility evidence.
-- Tool: `norway-company-evidence` — Returns exact-identifier or bounded-name Norwegian company evidence.
+- Tool: `building-permits-scraper` — Returns issued building permits with contractor, value, trade and address.
+- Tool: `contractor-license-lookup` — Checks contractor licenses by number or name, or lists licensed contractors.
+- Tool: `fmcsa-carrier-authority-leads` — Checks trucking companies by USDOT, MC number or name, or lists carriers.
+- Tool: `cross-border-restricted-party-evidence` — Checks names against US, UK, EU and UN sanctions lists for human review.
+- Tool: `sam-gov-bids-scraper` — Returns government bids, contracts, grants and awards.
+- Tool: `nyc-film-permits` — Returns New York City film and TV permits.
+- Tool: `la-film-permits` — Returns West Hollywood film permits.
 
 Hosted endpoint:
 
@@ -62,7 +71,7 @@ APIFY_TOKEN=YOUR_APIFY_TOKEN npm start
 ```
 
 ## Tags
-government-data, public-records, compliance-research, mcp, ai-agents, apify, property-data, short-term-rentals, healthcare, inspections, childcare, environmental-data, company-data, evidence, provenance
+government-data, public-records, compliance-research, mcp, ai-agents, apify, property-data, building-permits, contractors, short-term-rentals, trucking, sanctions, government-contracts, healthcare, inspections, childcare, environmental-data, company-data, film-permits
 
 ## Documentation URL
 https://github.com/steel-lantern/civicdataforge-mcp#readme

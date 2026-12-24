@@ -96,10 +96,10 @@ test('Gateway handoff is scoped, budget-visible, no-auth until execution, and in
   assert.equal((await preflight(...args)).firstCheck.costScenario,null);
 });
 
-test('new mobile and commercial tools resolve without calling a run', async () => {
+test('new trucking and building permit tools resolve without calling a run', async () => {
   for (const [query, expected] of [
-    ['compare reviews after a mobile app release','mobile-release-incident-feed'],
-    ['track commercial lease availability and rent changes','commercial-lease-change-watch']
+    ['check this trucking company','fmcsa-carrier-authority-leads'],
+    ['new building permits in Miami','building-permits-scraper']
   ]) {
     const result=await preflight(query,async()=>({ok:false,status:503}),clock);
     assert.equal(result.actor,'civicdataforge/'+expected);

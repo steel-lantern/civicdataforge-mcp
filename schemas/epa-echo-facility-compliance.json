@@ -1,13 +1,206 @@
 {
-  "title": "EPA ECHO facility evidence input",
-  "description": "Provide a 12-digit EPA FRS Registry ID, or a bounded facility name/address query. Exact FRS ID is the strongest selector.",
+  "title": "EPA ECHO Scraper: Violations, Penalties & Facilities",
+  "description": "EPA violations, penalties, inspections and permits for 3.2 million US facilities from EPA ECHO. Filter by state, industry, violation, penalty and date.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "searchStates": {
+      "title": "States",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "AL",
+          "AK",
+          "AZ",
+          "AR",
+          "CA",
+          "CO",
+          "CT",
+          "DE",
+          "DC",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IL",
+          "IN",
+          "IA",
+          "KS",
+          "KY",
+          "LA",
+          "ME",
+          "MD",
+          "MA",
+          "MI",
+          "MN",
+          "MS",
+          "MO",
+          "MT",
+          "NE",
+          "NV",
+          "NH",
+          "NJ",
+          "NM",
+          "NY",
+          "NC",
+          "ND",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VT",
+          "VA",
+          "WA",
+          "WV",
+          "WI",
+          "WY",
+          "PR",
+          "VI",
+          "GU",
+          "AS",
+          "MP"
+        ]
+      },
+      "description": "Pick one or more. Empty means every state, as long as another option below is set."
+    },
+    "industry": {
+      "title": "Industry",
+      "type": "string",
+      "description": "NAICS digits (325, 3328) or a word: chemical, refinery, oil, mining, power, water, landfill, waste, metal, plating, plastics, food, paper, construction, automotive, dry cleaning, farm, hospital, trucking. A comma means \"or\"."
+    },
+    "complianceFilter": {
+      "title": "Violations",
+      "type": "string",
+      "enum": [
+        "any",
+        "violation",
+        "significant",
+        "no_violation"
+      ],
+      "enumTitles": [
+        "Any status",
+        "Any violation",
+        "Significant violation only",
+        "No violation identified"
+      ],
+      "default": "any",
+      "description": "EPA's published status for the facility."
+    },
+    "penaltyWithinDays": {
+      "title": "Penalized in the last (days)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3650,
+      "nullable": true,
+      "description": "90 lists facilities with a penalty in the last three months."
+    },
+    "minPenaltiesUsd": {
+      "title": "Minimum penalties, last 5 years (USD)",
+      "type": "integer",
+      "minimum": 0,
+      "nullable": true,
+      "description": "Only facilities with at least this much in EPA-recorded penalties."
+    },
+    "inspectedWithinDays": {
+      "title": "Inspected in the last (days)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3650,
+      "nullable": true,
+      "description": "Facilities EPA or the state visited lately."
+    },
+    "programFilter": {
+      "title": "Regulated under",
+      "type": "string",
+      "enum": [
+        "any",
+        "air",
+        "water",
+        "waste",
+        "drinking_water",
+        "toxics",
+        "greenhouse_gas"
+      ],
+      "enumTitles": [
+        "Any program",
+        "Clean Air Act",
+        "Clean Water Act",
+        "RCRA hazardous waste",
+        "Safe Drinking Water Act",
+        "Toxics Release Inventory",
+        "Greenhouse gas reporting"
+      ],
+      "default": "any",
+      "description": "Only facilities with a permit or report under this program."
+    },
+    "sortBy": {
+      "title": "Order",
+      "type": "string",
+      "enum": [
+        "worst",
+        "latest_penalty",
+        "biggest_penalty",
+        "latest_inspection"
+      ],
+      "enumTitles": [
+        "Worst record first",
+        "Newest penalty first",
+        "Biggest penalties first",
+        "Newest inspection first"
+      ],
+      "default": "worst",
+      "description": "What comes first in the list."
+    },
+    "searchCity": {
+      "title": "City",
+      "type": "string",
+      "nullable": true,
+      "description": "Exact city name, for example Houston."
+    },
+    "searchCounty": {
+      "title": "County",
+      "type": "string",
+      "nullable": true,
+      "description": "For example Harris."
+    },
+    "searchZip": {
+      "title": "ZIP code",
+      "type": "string",
+      "nullable": true,
+      "description": "Five digits."
+    },
+    "searchNameContains": {
+      "title": "Facility name contains",
+      "type": "string",
+      "nullable": true,
+      "description": "At least 3 letters, for example refinery."
+    },
+    "activeOnly": {
+      "title": "Active facilities only",
+      "type": "boolean",
+      "default": true,
+      "description": "Leave on to skip facilities EPA does not flag as active."
+    },
+    "maxFacilities": {
+      "title": "Maximum facilities",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 100000,
+      "default": 25,
+      "description": "You pay per facility returned."
+    },
     "facilityId": {
       "title": "EPA FRS Registry ID",
       "type": "string",
-      "description": "Exact 12-digit Facility Registry Service ID, for example 110000367567.",
+      "description": "EPA's 12-digit number for one facility, like 110000367567.",
       "pattern": "^[0-9]{12}$"
     },
     "facilityName": {
@@ -20,8 +213,17 @@
     "nameMatchMode": {
       "title": "Name matching",
       "type": "string",
-      "description": "Exact is the responsible default. Contains is discovery-only and may require review.",
-      "enum": ["exact", "contains", "begins"],
+      "description": "How the name must match.",
+      "enum": [
+        "exact",
+        "contains",
+        "begins"
+      ],
+      "enumTitles": [
+        "Exact published name",
+        "Contains text",
+        "Begins with text"
+      ],
       "default": "exact"
     },
     "streetAddress": {
@@ -31,12 +233,267 @@
       "minLength": 5,
       "maxLength": 200
     },
-    "city": {"title": "City", "type": "string", "maxLength": 100},
-    "state": {"title": "State", "type": "string", "pattern": "^[A-Za-z]{2}$"},
-    "zip": {"title": "ZIP code", "type": "string", "pattern": "^[0-9]{5}(-[0-9]{4})?$"},
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "Single city used to narrow the selected EPA query.",
+      "maxLength": 100
+    },
+    "state": {
+      "title": "State",
+      "type": "string",
+      "description": "Two-letter USPS state or territory code.",
+      "pattern": "^[A-Za-z]{2}$"
+    },
+    "zip": {
+      "title": "ZIP code",
+      "type": "string",
+      "description": "Five-digit or ZIP+4 code used to narrow the selected EPA query.",
+      "pattern": "^[0-9]{5}(-[0-9]{4})?$"
+    },
+    "searchState": {
+      "title": "State (one)",
+      "type": "string",
+      "enum": [
+        "",
+        "AL",
+        "AK",
+        "AZ",
+        "AR",
+        "CA",
+        "CO",
+        "CT",
+        "DE",
+        "DC",
+        "FL",
+        "GA",
+        "HI",
+        "ID",
+        "IL",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "NC",
+        "ND",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "WA",
+        "WV",
+        "WI",
+        "WY",
+        "PR",
+        "VI",
+        "GU",
+        "AS",
+        "MP"
+      ],
+      "enumTitles": [
+        "Any state",
+        "AL",
+        "AK",
+        "AZ",
+        "AR",
+        "CA",
+        "CO",
+        "CT",
+        "DE",
+        "DC",
+        "FL",
+        "GA",
+        "HI",
+        "ID",
+        "IL",
+        "IN",
+        "IA",
+        "KS",
+        "KY",
+        "LA",
+        "ME",
+        "MD",
+        "MA",
+        "MI",
+        "MN",
+        "MS",
+        "MO",
+        "MT",
+        "NE",
+        "NV",
+        "NH",
+        "NJ",
+        "NM",
+        "NY",
+        "NC",
+        "ND",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "UT",
+        "VT",
+        "VA",
+        "WA",
+        "WV",
+        "WI",
+        "WY",
+        "PR",
+        "VI",
+        "GU",
+        "AS",
+        "MP"
+      ],
+      "nullable": true,
+      "description": "Kept for saved orders. Use States above."
+    },
+    "queries": {
+      "title": "Facility portfolio",
+      "type": "array",
+      "description": "Optional batch of one to ten bounded facility queries. When present, query-level fields override the shared defaults below.",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "properties": {
+          "facilityId": {
+            "title": "EPA FRS Registry ID",
+            "type": "string",
+            "description": "Exact 12-digit EPA FRS Registry ID."
+          },
+          "facilityName": {
+            "title": "Facility name",
+            "type": "string",
+            "description": "Published facility name used for this portfolio query."
+          },
+          "streetAddress": {
+            "title": "Street address",
+            "type": "string",
+            "description": "Published street address used to narrow this portfolio query."
+          },
+          "city": {
+            "title": "City",
+            "type": "string",
+            "description": "City used to narrow this portfolio query."
+          },
+          "state": {
+            "title": "State",
+            "type": "string",
+            "description": "Two-letter state or territory code used to narrow this portfolio query."
+          },
+          "zip": {
+            "title": "ZIP code",
+            "type": "string",
+            "description": "ZIP or ZIP+4 code used to narrow this portfolio query."
+          },
+          "nameMatchMode": {
+            "title": "Name matching",
+            "type": "string",
+            "description": "Exact is the responsible default; broader modes may require review.",
+            "enum": [
+              "exact",
+              "contains",
+              "begins"
+            ]
+          },
+          "maxCandidates": {
+            "title": "Maximum candidates",
+            "type": "integer",
+            "description": "Hard response cap for this portfolio query.",
+            "minimum": 1,
+            "maximum": 10
+          },
+          "includeProgramDetails": {
+            "title": "Retrieve program details",
+            "type": "boolean",
+            "description": "Retrieve EPA compliance, inspection, and enforcement summaries when one facility resolves."
+          },
+          "previousRecordFingerprint": {
+            "title": "Previous record fingerprint",
+            "type": "string",
+            "description": "Optional prior material fingerprint for change monitoring."
+          },
+          "previousFacilityId": {
+            "title": "Previous exact FRS ID",
+            "type": "string",
+            "pattern": "^[0-9]{12}$",
+            "description": "Optional caller-retained prior FRS ID; must equal the current exact facilityId. No caller authentication is implied."
+          },
+          "previousDecision": {
+            "title": "Previous decision",
+            "type": "string",
+            "description": "Optional prior bounded decision for change monitoring.",
+            "enum": [
+              "EVIDENCE_FOUND",
+              "NO_PUBLISHED_MATCH",
+              "REVIEW_REQUIRED",
+              "SOURCE_UNAVAILABLE",
+              "SCOPE_INCOMPLETE"
+            ]
+          },
+          "previousDecisionReceiptHash": {
+            "title": "Previous decision receipt",
+            "type": "string",
+            "description": "Optional prior decision receipt hash bound into change monitoring."
+          },
+          "reviewDisposition": {
+            "title": "Review disposition",
+            "type": "string",
+            "description": "Caller-supplied human review state; never an autonomous legal or safety verdict.",
+            "enum": [
+              "NOT_REVIEWED",
+              "CLEARED",
+              "CONFIRMED_FOR_FOLLOW_UP",
+              "ESCALATED"
+            ]
+          },
+          "reviewReference": {
+            "title": "Review reference",
+            "type": "string",
+            "maxLength": 200,
+            "description": "Optional non-sensitive caller case reference."
+          }
+        }
+      }
+    },
+    "batchReference": {
+      "title": "Batch reference",
+      "type": "string",
+      "maxLength": 200,
+      "description": "Optional non-sensitive caller reference bound into the batch receipt."
+    },
     "maxCandidates": {
       "title": "Maximum candidates",
       "type": "integer",
+      "description": "Hard response cap. Queries with more matches return SCOPE_INCOMPLETE instead of implying a complete result.",
       "minimum": 1,
       "maximum": 10,
       "default": 5
@@ -44,7 +501,54 @@
     "includeProgramDetails": {
       "title": "Retrieve program details",
       "type": "boolean",
+      "description": "For one resolved facility, retrieve EPA DFR compliance, inspection, and enforcement summaries.",
       "default": true
+    },
+    "previousRecordFingerprint": {
+      "title": "Previous record fingerprint",
+      "type": "string",
+      "description": "Optional prior material-record SHA-256 used for single-facility change classification."
+    },
+    "previousFacilityId": {
+      "title": "Previous exact FRS ID",
+      "type": "string",
+      "pattern": "^[0-9]{12}$",
+      "description": "Optional caller-retained prior FRS ID; must equal facilityId for identity-bound watchlists."
+    },
+    "previousDecision": {
+      "title": "Previous decision",
+      "type": "string",
+      "description": "Optional prior bounded decision used only for change classification.",
+      "enum": [
+        "EVIDENCE_FOUND",
+        "NO_PUBLISHED_MATCH",
+        "REVIEW_REQUIRED",
+        "SOURCE_UNAVAILABLE",
+        "SCOPE_INCOMPLETE"
+      ]
+    },
+    "previousDecisionReceiptHash": {
+      "title": "Previous decision receipt",
+      "type": "string",
+      "description": "Optional prior decision receipt hash bound into change monitoring."
+    },
+    "reviewDisposition": {
+      "title": "Caller review disposition",
+      "type": "string",
+      "enum": [
+        "NOT_REVIEWED",
+        "CLEARED",
+        "CONFIRMED_FOR_FOLLOW_UP",
+        "ESCALATED"
+      ],
+      "default": "NOT_REVIEWED",
+      "description": "Caller-asserted workflow state. It never changes the EPA evidence decision."
+    },
+    "reviewReference": {
+      "title": "Review reference",
+      "type": "string",
+      "maxLength": 200,
+      "description": "Optional non-sensitive case reference. Do not submit confidential notes or personal data."
     }
   }
 }

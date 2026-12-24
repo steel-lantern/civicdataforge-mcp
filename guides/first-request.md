@@ -10,7 +10,7 @@ An agent integration has two different questions: **is this valid input?** and *
 curl https://civicdataforge.steellantern.com/api/quote
 ```
 
-Use `supported_tasks[].example_quote_request` from that response rather than guessing a field name. Examples include U.S. property, India company, and EPA facility evidence. Availability is bounded by the task and issuing sources, not a promise of universal coverage.
+Use `supported_tasks[].example_quote_request` from that response rather than guessing a field name. Examples include U.S. property and EPA facility evidence. Availability is bounded by the task and issuing sources, not a promise of universal coverage.
 
 ## 2. Check an example — no purchase
 

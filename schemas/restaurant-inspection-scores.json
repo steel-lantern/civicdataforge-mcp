@@ -1,87 +1,259 @@
 {
-  "title": "Restaurant Inspection Evidence input",
+  "title": "Restaurant leads and inspections",
+  "description": "Pick a list, pick where, press Start.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
+    "list": {
+      "title": "List",
+      "type": "string",
+      "description": "What you want. Restaurant lists give one row per restaurant. Full inspection records give every visit or violation as the city or state publishes it.",
+      "enum": [
+        "new",
+        "failed",
+        "all",
+        "inspections"
+      ],
+      "enumTitles": [
+        "Newly opened or newly licensed restaurants",
+        "Failed inspections: closures, serious violations, low grades",
+        "All restaurants in a place",
+        "Full inspection records"
+      ]
+    },
     "cities": {
-      "title": "Jurisdictions",
+      "title": "Where",
       "type": "array",
-      "description": "Official inspection feeds to query. Every output and run receipt discloses source age, row grain, and source status.",
-      "editor": "select",
+      "uniqueItems": true,
+      "description": "One or more places. Phone numbers come with Florida, New York City, Seattle, Wake County and Cincinnati. Owners come with Florida, Texas, Los Angeles, Chicago, New York State, Seattle and Montgomery County.",
       "items": {
         "type": "string",
         "enum": [
+          "florida",
           "nyc",
+          "texas",
+          "los_angeles",
           "chicago",
+          "new_york_state",
+          "king_county",
+          "seattle",
+          "wake_county",
           "austin",
           "cincinnati",
-          "boulder",
           "montgomery",
-          "king_county"
+          "boulder"
         ],
         "enumTitles": [
+          "Florida, statewide",
           "New York City, NY",
+          "Texas, statewide (openings and full list)",
+          "Los Angeles County, CA",
           "Chicago, IL",
+          "New York State outside New York City",
+          "King County, WA",
+          "Seattle, WA (business licenses with phone)",
+          "Wake County, NC (Raleigh; openings and full list with phone)",
           "Austin, TX",
           "Cincinnati, OH",
-          "Boulder County, CO",
           "Montgomery County, MD",
-          "King County, WA"
+          "Boulder County, CO"
         ]
-      },
-      "default": [
-        "chicago"
-      ],
-      "prefill": [
-        "chicago"
-      ]
+      }
     },
-    "businessNameContains": {
-      "title": "Business name contains",
-      "type": "string",
-      "description": "Case-insensitive establishment-name substring. Applied server-side where supported and verified client-side for every source.",
-      "editor": "textfield",
+    "days": {
+      "title": "Opened or inspected in the last (days)",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3650,
+      "description": "For example 30. Left empty, openings and failed inspections go back 90 days and the full list has no limit.",
       "nullable": true
     },
-    "resultContains": {
-      "title": "Result or grade contains",
+    "maxRows": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 250000,
+      "description": "For the whole order, over all places together. The best rows come first: reachable by phone or email, then newest. Left empty, 100.",
+      "nullable": true
+    },
+    "onlyWithPhone": {
+      "title": "Only with a phone number",
+      "type": "boolean",
+      "description": "Leave out restaurants without a phone number.",
+      "nullable": true
+    },
+    "state": {
+      "title": "State",
       "type": "string",
-      "description": "Case-insensitive substring on the jurisdiction's published result or grade. A source with no such field returns no matches; scores are never guessed into grades.",
-      "editor": "textfield",
+      "description": "For example FL or Florida. Picks every place we cover in that state.",
+      "nullable": true
+    },
+    "county": {
+      "title": "County",
+      "type": "string",
+      "description": "One or more, with commas: Miami-Dade, Broward.",
+      "nullable": true
+    },
+    "city": {
+      "title": "City",
+      "type": "string",
+      "description": "One or more, with commas: Tampa, St. Petersburg. In New York City a borough works too.",
+      "nullable": true
+    },
+    "zip": {
+      "title": "ZIP code",
+      "type": "string",
+      "description": "One or more, with commas: 33139, 33140.",
+      "nullable": true
+    },
+    "nameContains": {
+      "title": "Name or keyword",
+      "type": "string",
+      "description": "Part of the restaurant or owner name: pizza, sushi, holdings.",
+      "nullable": true
+    },
+    "minSerious": {
+      "title": "Minimum serious violations",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100,
+      "description": "For example 3. Works in Florida, New York City, Los Angeles, Chicago, New York State and King County, which mark the serious ones.",
+      "nullable": true
+    },
+    "gradeOrWorse": {
+      "title": "Grade",
+      "type": "string",
+      "enum": [
+        "B",
+        "C"
+      ],
+      "enumTitles": [
+        "B or worse",
+        "C or worse"
+      ],
+      "description": "Works in New York City and Los Angeles, which give letter grades.",
+      "nullable": true
+    },
+    "alsoInclude": {
+      "title": "With newly opened, also include",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "planned",
+          "new_owner"
+        ],
+        "enumTitles": [
+          "Places that applied and are not licensed yet (Florida)",
+          "Restaurants with a new owner (Florida)"
+        ]
+      },
+      "description": "Two more kinds of fresh leads from Florida. The Opening stage column tells them apart.",
+      "nullable": true
+    },
+    "includeOther": {
+      "title": "Also include groceries, schools and other food places",
+      "type": "boolean",
+      "description": "Left off, you get restaurants, bars, cafes, food trucks and caterers.",
       "nullable": true
     },
     "since": {
       "title": "Inspections since",
       "type": "string",
-      "description": "Inclusive ISO date YYYY-MM-DD.",
-      "editor": "textfield",
+      "description": "First day, as YYYY-MM-DD. Used instead of the number of days.",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "nullable": true
     },
     "until": {
       "title": "Inspections through",
       "type": "string",
-      "description": "Inclusive ISO date YYYY-MM-DD.",
-      "editor": "textfield",
+      "description": "Last day, as YYYY-MM-DD.",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
       "nullable": true
     },
+    "businessNameContains": {
+      "title": "Business name contains (older box)",
+      "type": "string",
+      "description": "The same as Name or keyword above. Kept for saved orders.",
+      "nullable": true
+    },
+    "resultContains": {
+      "title": "Result or grade contains",
+      "type": "string",
+      "description": "For full inspection records: part of the published result or grade, for example Fail or Closed.",
+      "nullable": true
+    },
     "maxRecordsPerCity": {
-      "title": "Maximum records per jurisdiction",
+      "title": "Maximum records per place (older box)",
       "type": "integer",
-      "description": "Bounded newest-first query limit per jurisdiction (1-5,000).",
+      "description": "For saved orders without Maximum rows: up to this many inspection records from each place, 1 to 5,000.",
       "minimum": 1,
       "maximum": 5000,
-      "default": 100,
-      "prefill": 25
+      "default": 100
     },
     "socrataAppToken": {
-      "title": "Socrata application token",
+      "title": "Socrata app token",
       "type": "string",
-      "description": "Optional caller-owned app token for a dedicated Socrata rate-limit pool. It is sent only as X-App-Token and never returned.",
-      "editor": "textfield",
+      "description": "Optional. Your own token for the city data portals. It is sent only to them and never shown.",
       "isSecret": true,
       "nullable": true
+    },
+    "portfolio": {
+      "title": "Restaurants to watch",
+      "type": "array",
+      "description": "1 to 25 restaurants, each with your reference, the place (jurisdictionId) and the official restaurant number (businessId). Gives their whole inspection history and what changed. Works for the first seven places: nyc, chicago, austin, cincinnati, boulder, montgomery, king_county.",
+      "minItems": 1,
+      "maxItems": 25,
+      "items": {
+        "type": "object",
+        "required": [
+          "reference",
+          "jurisdictionId",
+          "businessId"
+        ],
+        "properties": {
+          "reference": {
+            "title": "Caller reference",
+            "description": "Caller-controlled identifier for this establishment within the private portfolio.",
+            "type": "string"
+          },
+          "jurisdictionId": {
+            "title": "Jurisdiction identifier",
+            "description": "Exact supported jurisdiction identifier for the official inspection source.",
+            "type": "string"
+          },
+          "businessId": {
+            "title": "Official establishment identifier",
+            "description": "Exact establishment identifier published by the selected jurisdiction.",
+            "type": "string"
+          },
+          "expectedAddress": {
+            "title": "Expected establishment address",
+            "description": "Optional caller-provided address used to flag identity conflicts, not to invent an identifier.",
+            "type": "string"
+          }
+        }
+      }
+    },
+    "maxRowsPerSite": {
+      "title": "Maximum records per watched restaurant",
+      "type": "integer",
+      "default": 1000,
+      "minimum": 1,
+      "maximum": 5000,
+      "description": "If a restaurant has more records than this, its comparison is marked as incomplete."
+    },
+    "previousSnapshot": {
+      "title": "Your last snapshot",
+      "type": "object",
+      "description": "The PORTFOLIO-SNAPSHOT saved by your last check. Leave empty the first time."
+    },
+    "previousSnapshotReceiptHash": {
+      "title": "Code of your last snapshot",
+      "type": "string",
+      "pattern": "^sha256:[a-f0-9]{64}$",
+      "description": "The receipt_hash from that snapshot. Needed together with it."
     }
   }
 }

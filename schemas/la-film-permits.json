@@ -1,0 +1,80 @@
+{
+  "title": "West Hollywood film permits",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "search": {
+      "title": "Street or production name",
+      "type": "string",
+      "description": "Part of a street address or a title, like Sunset Blvd or Selling Sunset. Leave empty for all.",
+      "nullable": true
+    },
+    "categories": {
+      "title": "Categories",
+      "type": "array",
+      "description": "Choose one or more kinds of production. Leave empty for all.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "TV Reality",
+          "TV Episodic",
+          "TV",
+          "Feature",
+          "Commercial",
+          "Documentary",
+          "Music Video",
+          "Still",
+          "Web",
+          "Student",
+          "Short",
+          "Promo",
+          "PSA"
+        ],
+        "enumTitles": [
+          "TV: reality",
+          "TV: episodic",
+          "TV: all",
+          "Feature film",
+          "Commercial",
+          "Documentary",
+          "Music video",
+          "Still photography",
+          "Web",
+          "Student",
+          "Short film",
+          "Promo",
+          "Public service (PSA)"
+        ]
+      },
+      "uniqueItems": true,
+      "nullable": true
+    },
+    "company": {
+      "title": "Production company",
+      "type": "string",
+      "description": "Part of the company name, like 20th Television. Leave empty for all.",
+      "nullable": true
+    },
+    "since": {
+      "title": "Shoots from",
+      "type": "string",
+      "description": "First day to include, like 2026-01-01. Leave empty for everything on file.",
+      "nullable": true
+    },
+    "until": {
+      "title": "Shoots to",
+      "type": "string",
+      "description": "Last day to include, like 2026-12-31. Leave empty for no end date.",
+      "nullable": true
+    },
+    "maxRecords": {
+      "title": "How many permits",
+      "type": "integer",
+      "description": "The most permits to return, newest first. Clear the box to get every match.",
+      "minimum": 1,
+      "maximum": 100000,
+      "nullable": true,
+      "default": 100
+    }
+  }
+}

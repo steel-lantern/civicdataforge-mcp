@@ -1,0 +1,98 @@
+[
+  {
+    "name": "civicdataforge-evidence-gateway",
+    "apifyId": "y1xw8kPgXj1xIsJO1",
+    "title": "Government Records API and MCP Server for AI Agents",
+    "description": "Use for one question about one subject when a single JSON answer with its records is enough: a U.S. rental permit by address, a name on the US sanctions lists, or an EPA facility. For lists and lead searches use the matching specialist tool."
+  },
+  {
+    "name": "str-permit-registry",
+    "apifyId": "NJbyqWXpegfaImequ",
+    "title": "Airbnb Host Leads & Emails: US Rental Owners",
+    "description": "Use for owners and managers of U.S. short-term rentals from official permit lists (outputMode host_leads), or for permit records and address checks across 161 US jurisdictions (registry_records, address_evidence). Florida county results are state licenses, not municipal approvals. For Florida statewide DBPR licenses use fl-dbpr-vacation-rentals. A missing match does not show that a permit is missing or required."
+  },
+  {
+    "name": "fl-dbpr-vacation-rentals",
+    "apifyId": "DcVHAhDzE2eVnmHMg",
+    "title": "Florida Vacation Rental License Leads: Airbnb Owners (DBPR)",
+    "description": "Use for Florida state (DBPR) vacation-rental licenses: lists of owners and managers by county, city, ZIP, home value or new license, or up to 100 exact CND or DWE license numbers. For municipal rental permits use str-permit-registry; for code violations use property-violations."
+  },
+  {
+    "name": "property-violations",
+    "apifyId": "5Ne1jNQCukLW4offn",
+    "title": "Distressed Property List: Tax Delinquent, Foreclosure, Vacant",
+    "description": "Use for building and property code violations in 11 US cities, with the owner's name and mailing address in Philadelphia, Detroit, Nashville, New York, Chicago and Cincinnati. Filter by type, date, ZIP and absentee owner. Do not use for rental licensing or restaurant health inspections. maxRows caps the whole order; the older maxRecordsPerCity is still accepted."
+  },
+  {
+    "name": "building-permits-scraper",
+    "apifyId": "18hyegDfTBICzushC",
+    "title": "Building Permits Scraper: Contractor Leads with Phone",
+    "description": "Use for issued building permits from US cities and counties by trade, date, project value, ZIP or keyword, with the contractor, phone, email, owner and job address where the permit or the license files print them. The cities field lists the places covered. For contractor licenses use contractor-license-lookup."
+  },
+  {
+    "name": "contractor-license-lookup",
+    "apifyId": "0PasYNnYX2j6a6eaj",
+    "title": "Contractor License Lookup & Leads: CSLB, FL, TX, WA + 10 States",
+    "description": "Use to check up to 5,000 contractor license numbers or business names (field licenses), or to list licensed contractors in California, Florida, Texas, Washington, Oregon, Virginia, Minnesota, Connecticut and New York City by trade, place, new license or insurance end date. Confirm a decision that matters with the issuing board."
+  },
+  {
+    "name": "leie-exclusion-screening",
+    "apifyId": "tjDCKBrcuGaVcf62A",
+    "title": "OIG Exclusion List Check: LEIE and New York Medicaid",
+    "description": "Use to check people and companies against the federal OIG exclusion list (LEIE) and the New York Medicaid exclusion list, by name, birth date or NPI, or to list federal exclusions by state, specialty or code. A match is for a person to review; it is not proof of identity or an eligibility decision."
+  },
+  {
+    "name": "restaurant-inspection-scores",
+    "apifyId": "bBZtR2jMMwiavqSBk",
+    "title": "Restaurant Leads: New Openings & Failed Health Inspections",
+    "description": "Use for restaurants in 13 US places from official health and license records: newly opened, failed inspections, every restaurant, or full inspection records, with phone and owner where published. Exact establishments can be compared over time with portfolio. Do not use for property-code violations or childcare inspections."
+  },
+  {
+    "name": "multistate-childcare-licensing",
+    "apifyId": "DDy9hjKyAsSXiGG8E",
+    "title": "Daycare Leads: US Child Care Centers with Phone and Email",
+    "description": "Use for child care centers and home daycares from the official license files of 15 states, with phone and email where the state publishes them. Filter by place, size, new licenses or rating, or ask for one row per owner. For Texas inspection history or deficiencies use texas-childcare-licensing."
+  },
+  {
+    "name": "texas-childcare-licensing",
+    "apifyId": "RgxfuTacueSbESAJL",
+    "title": "Texas Childcare & Daycare Leads — Phone, Director, Email (HHSC)",
+    "description": "Use for Texas child care operations with phone, director, email, website and capacity, by county, city, ZIP, new permit or Texas Rising Star rating, or for the inspection history of up to 50 exact operation IDs. For other states use multistate-childcare-licensing."
+  },
+  {
+    "name": "fmcsa-carrier-authority-leads",
+    "apifyId": "UdKps4KmHts85rUGK",
+    "title": "FMCSA Carrier Lookup & Trucking Leads: DOT, MC, Insurance",
+    "description": "Use to check up to 5,000 U.S. trucking companies by USDOT number, MC number or name (field companies) for license, insurance and out-of-service orders, or to list carriers and freight brokers: insurance cancelled or renewing, newly approved, pending or newest. Confirm a decision that matters in FMCSA's own systems."
+  },
+  {
+    "name": "epa-echo-facility-compliance",
+    "apifyId": "8KrgJjVYCfBmDtdlB",
+    "title": "EPA ECHO Scraper: Violations, Penalties & Facilities",
+    "description": "Use for EPA ECHO records on US facilities: lists by state, industry, violation, penalty or inspection date, or one facility by FRS ID or name. The output is published compliance, inspection and enforcement evidence. It is never an environmental safety verdict."
+  },
+  {
+    "name": "cross-border-restricted-party-evidence",
+    "apifyId": "c8kc65IZxqSTdCrRD",
+    "title": "Sanctions Screening: US, UK, EU & UN Restricted Party Check",
+    "description": "Use to check up to 5,000 companies and people against the US Consolidated Screening List, the UK Sanctions List with its UN listings, and the EU sanctions list, with a result, score, reason, list and link in each row. A match is for a person to review. No match is never legal clearance."
+  },
+  {
+    "name": "sam-gov-bids-scraper",
+    "apifyId": "dRzaf5qOch8UFqyst",
+    "title": "SAM.gov Scraper: Government Contracts, Bids & RFPs by State",
+    "description": "Use for US government contracts, bids and RFPs from SAM.gov plus state, city, school and library bids and federal grants: by keyword, NAICS, PSC, set-aside, state, agency or due date, with contacts, moved deadlines and award winners. Reuse a watchlist name with onlyNew to receive only what is new or changed."
+  },
+  {
+    "name": "nyc-film-permits",
+    "apifyId": "ImmRrE4Msebkpm1KZ",
+    "title": "NYC Film Permits by Borough, ZIP and Street",
+    "description": "Use for New York City film, TV, commercial, theater and photo shoot permits by borough, category, ZIP code, street and date, with the blocks held for parking. The City releases shoots about three months late, so this is not a notice of current street closures. For West Hollywood use la-film-permits."
+  },
+  {
+    "name": "la-film-permits",
+    "apifyId": "f4Id11WUxHCDYsUmr",
+    "title": "West Hollywood Film Permits: TV, Film and Photo Shoots",
+    "description": "Use for City of West Hollywood film, TV, commercial, music video and photo shoot permits by street, title, company, category and date. It covers West Hollywood only, not the City of Los Angeles. For New York City use nyc-film-permits."
+  }
+]

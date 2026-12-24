@@ -1,37 +1,53 @@
-# Four small Apify workflows for monitoring and QA
+# Four small Apify workflows for repeat checks
 
-Start with an exact Actor and a small input. Each workflow below links to the live tool and describes what to keep in the handoff.
+Start with an exact Actor and a small input. Each input below uses fields from the live form. Check the price on the listing and set a spending limit before you run or schedule one.
 
-## What changed in a competitor's LinkedIn ads?
+## Which building permits are new in our territory?
 
-Use CivicDataForge's [LinkedIn Ad Change Watch](https://apify.com/civicdataforge/linkedin-ad-change-watch) for weekly B2B paid-media reviews. Search the public Ad Library or select an authorized ad dataset. Reuse the same watchlist name and search to compare runs automatically. [Open the example](https://apify.com/civicdataforge/linkedin-ad-change-watch/examples/watch-three-competitor-linkedin-ads).
+Use [Building Permits Scraper](https://apify.com/civicdataforge/building-permits-scraper) with one city and one trade. `onlyNewSince` is the name of your list: run it again with the same name and you only get, and pay for, permits it has not given you before.
 
 ```json
-{"keyword":"hubspot","watchlist":"weekly-competitor-review","maxAds":3,"mode":"watch"}
+{"cities": ["austin"], "trades": ["Roofing"], "onlyNewSince": "austin-roofing", "maxResults": 25}
 ```
 
-The first run establishes the baseline. Later runs return newly observed ads and measured changes. Keep the old and new copy, CTA or destination, the source ad link, and the observation time. A missing ad in the search window gives no evidence about whether it stopped. The list price observed at release was $1.80 per 1,000 delivered rows. Unchanged repeats produce no billed rows.
+Keep the issue date, permit number, status and source page. A permit shows that work was approved, not that the job is still open to bids.
 
-The saved starter caps Actor event charges at $0.01 per run. An illustrative change from a controlled replay is ad copy moving from “Try a 7-day trial” to “Try a 30-day trial,” with the CTA changing from “Start trial” to “Try 30 days.”
+## Which government bids are new or changed?
 
-## What did this RFP amendment change?
+Use [SAM.gov Bids Scraper](https://apify.com/civicdataforge/sam-gov-bids-scraper) with one keyword and a named watchlist. With `onlyNew`, a later run returns only what the watchlist has not given you before, or what changed since. Moved deadlines are shown in their own columns.
 
-Use [RFP Amendment Alerts](https://apify.com/civicdataforge/rfp-amendment-alerts) to compare two authoritative revisions of the same bid. Start with the official notice and one amended attachment. Use the same attachment key in both revisions and submit the published deadlines as timezone-qualified timestamps. Send the proposal lead the old and new deadlines, wording, and source page. The Actor compares supplied revisions. The release list price was $0.02 per report. [Open the example](https://apify.com/civicdataforge/rfp-amendment-alerts/examples/compare-an-rfp-deadline-amendment).
+```json
+{"keyword": "janitorial", "source": "contracts", "watchlist": "weekly-janitorial", "onlyNew": true, "maxResults": 25}
+```
 
-## Which NYC permit milestones appeared in our territory?
+Open the official notice before you act on a deadline.
 
-Use [Permit Milestone Leads](https://apify.com/civicdataforge/permit-milestone-leads) with a named watchlist and a borough or trade filter. Start with Brooklyn and Plumbing. Keep the issue date, permit sequence, observed status, and [NYC Open Data record source](https://data.cityofnewyork.us/d/rbx6-tga4). Check the output coverage before using it as a territory report. The release list price was $2 per 1,000 rows. [Open the example](https://apify.com/civicdataforge/permit-milestone-leads/examples/watch-brooklyn-plumbing-permits).
+## Whose contractor insurance ends soon?
 
-## Which links in captured AI answers need attention?
+Use [Contractor License Lookup](https://apify.com/civicdataforge/contractor-license-lookup) with the boards that publish an insurance end date. A watchlist name with `onlyNewLeads` leaves out the licenses you already received.
 
-Use [AI Citation QA](https://apify.com/civicdataforge/ai-citation-qa) with a few captured answers and an approved domain. Keep provider, prompt group, URL, status, and the inspection evidence. Distinguish a confirmed broken URL from an unverifiable one. Use it with existing answer collection workflows. The release list price was $3 per 1,000 prompt-group audit rows. [Open the example](https://apify.com/civicdataforge/ai-citation-qa/examples/audit-one-broken-ai-citation).
+```json
+{"jurisdictions": ["wa_li", "or_ccb"], "coverageEndsWithinDays": 30, "watchlist": "insurance-ends", "onlyNewLeads": true, "maxResults": 25}
+```
+
+The end date is the one in the board's record. A contractor may already have renewed.
+
+## Are the carriers we use still licensed and insured?
+
+Use [FMCSA Carrier Lookup](https://apify.com/civicdataforge/fmcsa-carrier-authority-leads) and paste the companies you work with, one per line: USDOT numbers, MC numbers or names. You get an answer for every line.
+
+```json
+{"companies": "USDOT 264184\nMC133655"}
+```
+
+Confirm a problem in FMCSA's own systems before you drop or pay a carrier.
 
 ## Agent setup
 
 Use [Apify's read-only discovery endpoint](https://mcp.apify.com?tools=fetch-actor-details) and call `fetch-actor-details` with the exact identifier. Refresh the live schema and price. Use the caller's authorized Apify account to run a bounded request only after confirming the scope and budget.
 
 ```sh
-node guides/apify-discover.mjs "Find LinkedIn competitor ads"
+node guides/apify-discover.mjs "Find roofing permits in Austin"
 ```
 
-Start from the [machine-readable catalog](apify-agent-catalog.json) for all four Actor identifiers and pricing links.
+Start from the [machine-readable catalog](apify-agent-catalog.json) for all Actor identifiers and pricing links.

@@ -1,28 +1,30 @@
 {
-  "title": "Florida DBPR Vacation Rentals input",
+  "title": "Florida vacation rental leads",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "county": {
       "title": "County",
       "type": "string",
-      "description": "Filter to one Florida county by property location (e.g. Orange, Osceola, Dade, Monroe, St. Johns). Leave empty for statewide.",
-      "editor": "textfield",
-      "prefill": "Orange",
+      "description": "One or more Florida counties, separated by commas: Osceola, Orange, Miami-Dade. Leave empty for the whole state.",
       "nullable": true
     },
     "city": {
       "title": "City",
       "type": "string",
-      "description": "Filter by property location city (e.g. Kissimmee, Orlando, Destin). Leave empty for all.",
-      "editor": "textfield",
+      "description": "One or more cities, separated by commas: Kissimmee, Destin. Different spellings of a city are matched for you (Ft Myers and Fort Myers).",
       "nullable": true
+    },
+    "zip": {
+      "title": "ZIP codes",
+      "type": "string",
+      "nullable": true,
+      "description": "Separated by commas. The first 3 digits take a whole area: 347."
     },
     "status": {
       "title": "License status",
       "type": "string",
-      "description": "Current = up to date with DBPR; Delinquent = license not renewed on time (expiry date has passed).",
-      "editor": "select",
+      "description": "Current: the license is up to date. Delinquent: it was not renewed on time, so the owner may be late or may have stopped renting.",
       "enum": [
         "all",
         "current",
@@ -33,52 +35,164 @@
         "Current only",
         "Delinquent only"
       ],
+      "default": "all"
+    },
+    "licensedSince": {
+      "title": "Newly licensed since",
+      "type": "string",
+      "nullable": true,
+      "description": "Only rentals the State approved on or after this date. Pick a date, or a span such as 30 days. The State's list of new licenses starts on July 1 each year."
+    },
+    "contact": {
+      "title": "Must have",
+      "type": "string",
+      "enum": [
+        "any",
+        "phone",
+        "email",
+        "property_owner"
+      ],
+      "enumTitles": [
+        "Any row",
+        "A phone",
+        "An email",
+        "The home's owner (from the tax roll)"
+      ],
+      "default": "any",
+      "description": "Only rows with a usable phone, an email, or the name and address of the person who owns the home. With the home's owner, One row per owner gives each homeowner once."
+    },
+    "oneRowPerOwner": {
+      "title": "One row per owner (call list)",
+      "type": "boolean",
+      "default": false,
+      "description": "Each owner or manager once, instead of a row for every rental. \"Owner's rentals\" says how many rentals they hold. Best for calls and mail, and it costs less."
+    },
+    "minOwnerRentals": {
+      "title": "Owner has at least this many rentals",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "description": "Counted across the whole state. 5 or more finds managers and investors, 20 or more finds the large property managers."
+    },
+    "ownerType": {
+      "title": "Owner type",
+      "type": "string",
+      "enum": [
+        "all",
+        "company",
+        "individual"
+      ],
+      "enumTitles": [
+        "Companies and people",
+        "Companies only (LLC, Inc, Corp...)",
+        "People only"
+      ],
       "default": "all",
-      "prefill": "current"
+      "description": "Read from the license holder's name: a company has LLC, Inc, Corp, LP or similar in it."
+    },
+    "outOfStateOwners": {
+      "title": "Only owners with a mailing address outside Florida",
+      "type": "boolean",
+      "default": false,
+      "description": "Owners who live or do business in another state or country. With a home option on, it looks at the home's owner instead of the license holder."
+    },
+    "ownerBehindManager": {
+      "title": "Only homes where the owner is not the license holder",
+      "type": "boolean",
+      "default": false,
+      "description": "The license is in a manager's or another name, and the tax roll shows who really owns the home."
+    },
+    "minPropertyValue": {
+      "title": "Home worth at least ($)",
+      "type": "integer",
+      "minimum": 0,
+      "nullable": true,
+      "description": "The county's market value, for example 500000."
+    },
+    "recentlyBought": {
+      "title": "Only homes bought recently",
+      "type": "boolean",
+      "default": false,
+      "description": "Homes with a sale on the latest tax roll: this year or last year."
     },
     "licenseType": {
-      "title": "License type",
+      "title": "Rental type",
       "type": "string",
-      "description": "DBPR licenses vacation rentals as Condos (type 2006) or Dwellings (type 2007, incl. single-family homes & townhouses).",
-      "editor": "select",
+      "description": "Florida licenses vacation rentals as condos, or as dwellings (houses and townhouses).",
       "enum": [
         "all",
         "condo",
         "dwelling"
       ],
       "enumTitles": [
-        "Both types",
-        "Vacation Rental — Condo",
-        "Vacation Rental — Dwelling"
+        "Both",
+        "Condos",
+        "Houses and townhouses"
       ],
       "default": "all"
+    },
+    "expiresBefore": {
+      "title": "License expires on or before",
+      "type": "string",
+      "nullable": true,
+      "description": "For example 2027-02-01, to reach owners before they renew."
     },
     "nameContains": {
       "title": "Name contains",
       "type": "string",
-      "description": "Case-insensitive substring match on the business name or licensee name.",
-      "editor": "textfield",
+      "description": "Any part of the rental name or the owner's name.",
       "nullable": true
     },
     "maxRecords": {
       "title": "Max records",
       "type": "integer",
-      "description": "Cap total records returned (statewide is ~174k).",
+      "description": "The most rows you want. The whole state is about 181,000. You pay per row, so also set the run's spending limit to cover a large list.",
       "minimum": 1,
-      "default": 100,
-      "prefill": 25
+      "default": 100
+    },
+    "exactLicenseIds": {
+      "title": "License numbers",
+      "type": "string",
+      "description": "Up to 100 full license numbers (CND or DWE and seven digits), one per line or separated by commas. When filled, every list option above except Max records is ignored, and rows come exactly as the State wrote them.",
+      "nullable": true
+    },
+    "trackLicenseChanges": {
+      "title": "Track changes for these licenses",
+      "type": "boolean",
+      "default": false,
+      "description": "Optional. Requires exact license IDs, Max records of 1–500 and a run charge limit that covers all matches. Saves license IDs plus published status and expiry in a private Apify store in your account. Identical files do not add a baseline. Does not send alerts, schedule runs, or renew licenses."
+    },
+    "paidBaselineProof": {
+      "title": "Check a prior paid export (paste proof)",
+      "type": "string",
+      "description": "Optional. Copy the proof value from LICENSE-BASELINE-PROOF in your own complete exact-list export (Max records 1–500). Clear other filters and leave defaults. Returns a status/expiry decision and zero rows; a start fee may apply. Proof expires after 14 days."
+    },
+    "bulkSourceCheck": {
+      "title": "Check statewide source before downloading rows",
+      "type": "boolean",
+      "default": false,
+      "description": "Optional. Leave county, city, exact IDs and name blank, select All licenses and Both types, and turn off proxy and exact-list tracking. Writes only a BULK-SOURCE-RECEIPT, not dataset rows. The start event may still charge."
+    },
+    "previousBulkSourceSha256": {
+      "title": "Previous statewide source fingerprint (optional)",
+      "type": "string",
+      "nullable": true,
+      "description": "Paste source_fingerprint from a complete prior BULK-SOURCE-RECEIPT. Compares the seven district files' publisher bytes, not individual records."
+    },
+    "previousBulkLicenseFieldsFingerprint": {
+      "title": "Previous license status/expiry fingerprint (optional)",
+      "type": "string",
+      "nullable": true,
+      "description": "In statewide source-check mode only, paste license_fields_comparison.fingerprint from a complete prior BULK-SOURCE-RECEIPT. Compares full license membership and each license's published primary status and expiry, not addresses or units."
     },
     "proxyConfiguration": {
       "title": "Proxy",
       "type": "object",
-      "description": "The state site blocks plain datacenter traffic; Apify Proxy is used by default. Switch to residential if datacenter IPs get blocked.",
-      "editor": "proxy",
+      "description": "Optional. By default the Actor reads official Florida files directly in verified segments. Set a proxy here only when you want requests routed through your own configuration.",
       "default": {
-        "useApifyProxy": true
-      },
-      "prefill": {
-        "useApifyProxy": true
+        "useApifyProxy": false
       }
     }
-  }
+  },
+  "description": "Pick a place, then press Start. Leave the place empty for the whole state. You pay only for the leads you get."
 }

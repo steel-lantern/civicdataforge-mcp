@@ -14,13 +14,13 @@ test("local package matches its lock and source; hosted registry has its own ver
     readFile(new URL("../server.mjs", import.meta.url), "utf8"),
     readdir(new URL("../schemas/", import.meta.url)),
   ]);
-  assert.equal(pkg.version, "1.5.0");
+  assert.equal(pkg.version, "1.6.0");
   assert.equal(lock.version, pkg.version);
   assert.equal(lock.packages[""].version, pkg.version);
-  assert.equal(server.version, "1.4.5");
-  assert.match(source, /name: "civicdataforge", version: "1\.5\.0"/);
+  assert.equal(server.version, "1.6.0");
+  assert.match(source, /name: "civicdataforge", version: "1\.6\.0"/);
   assert.match(pkg.description, /sixteen CivicDataForge/);
-  assert.match(server.description, /No-key city STR permit checks/);
+  assert.match(server.description, /Free rental permit check/);
   assert(server.description.length <= 100, "MCP Registry description must not exceed 100 characters");
   assert.equal(schemas.filter((name) => name.endsWith(".json")).length, 16);
 

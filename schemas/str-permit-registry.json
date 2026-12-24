@@ -1,13 +1,169 @@
 {
-  "title": "STR Permit Registry input",
+  "title": "US Airbnb and short-term rental host leads",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
-    "cities": {
-      "title": "Cities",
+    "outputMode": {
+      "title": "What do you need?",
+      "type": "string",
+      "description": "Host leads: owners and managers of short-term rentals with their phone, email and mailing address. The other choices look up permits.",
+      "enum": [
+        "host_leads",
+        "registry_records",
+        "address_evidence",
+        "market_evidence"
+      ],
+      "enumTitles": [
+        "Host leads (owners and managers)",
+        "Permit records for a city",
+        "Check addresses for a permit",
+        "Compare your own listing data with a permit list"
+      ]
+    },
+    "hostCities": {
+      "title": "Cities or counties",
       "type": "array",
-      "description": "Choose from 121 sources across 120 US jurisdictions. Choose Sarasota, FL for city certificates and Sarasota County, FL for state lodging licenses. Florida county results are not municipal approvals. Include city, unit and ZIP. Marin County is paused. Bedford includes active and expiring permits.",
-      "editor": "select",
+      "items": {
+        "type": "string"
+      },
+      "nullable": true,
+      "description": "One per line: New Orleans, LA or Osceola County, FL. Any city in Florida or Texas works. Leave empty for every place, or for the states picked below."
+    },
+    "hostStates": {
+      "title": "States",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "TX",
+          "FL",
+          "LA",
+          "CA",
+          "KY",
+          "MN",
+          "NM",
+          "WI",
+          "CO",
+          "VA",
+          "MI",
+          "TN",
+          "OR",
+          "PA",
+          "DC"
+        ],
+        "enumTitles": [
+          "Texas (statewide, mailing addresses)",
+          "Florida (statewide)",
+          "Louisiana (New Orleans)",
+          "California (San Diego, San Bernardino County, Sacramento)",
+          "Kentucky (Louisville)",
+          "Minnesota (Minneapolis, Cook County)",
+          "New Mexico (Ruidoso)",
+          "Wisconsin (Green Bay)",
+          "Colorado (Clear Creek County, Breckenridge)",
+          "Virginia (Norfolk)",
+          "Michigan (Long Lake Township)",
+          "Tennessee (Nashville)",
+          "Oregon (Bend)",
+          "Pennsylvania (Philadelphia)",
+          "Washington, DC"
+        ]
+      },
+      "nullable": true,
+      "uniqueItems": true,
+      "description": "Every place we cover in these states. Used together with Cities or counties: either one is enough."
+    },
+    "hostContact": {
+      "title": "Must have",
+      "type": "string",
+      "enum": [
+        "email_or_phone",
+        "email",
+        "phone",
+        "email_and_phone",
+        "any"
+      ],
+      "enumTitles": [
+        "An email or a phone",
+        "An email",
+        "A phone",
+        "Both an email and a phone",
+        "Any contact, mailing address included"
+      ],
+      "default": "email_or_phone",
+      "description": "Texas statewide, Nashville, Bend, Philadelphia, Washington DC and Breckenridge publish mailing addresses only: choose Any contact for those."
+    },
+    "newInLastDays": {
+      "title": "New permits in the last days",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "description": "Only hosts with a permit issued in this many days, for example 30. In cities that issue a new permit every year this includes renewals."
+    },
+    "minRentals": {
+      "title": "At least this many rentals",
+      "type": "integer",
+      "minimum": 1,
+      "nullable": true,
+      "description": "5 or more finds managers and investors."
+    },
+    "outOfStateOwners": {
+      "title": "Only owners who live out of state",
+      "type": "boolean",
+      "default": false,
+      "description": "The mailing address is in another state than the rental. Needs a published mailing address."
+    },
+    "hostType": {
+      "title": "Companies or people",
+      "type": "string",
+      "enum": [
+        "all",
+        "company",
+        "person"
+      ],
+      "enumTitles": [
+        "Both",
+        "Companies only",
+        "People only"
+      ],
+      "default": "all",
+      "description": "Read from the published name: LLC, Inc, Rentals, Management and similar words make it a company."
+    },
+    "oneRowPerOwner": {
+      "title": "One row per owner or manager",
+      "type": "boolean",
+      "default": true,
+      "description": "On: each contact once, with how many rentals they have. Off: one row for every rental."
+    },
+    "leaveOutEmergencyContacts": {
+      "title": "Leave out emergency and local contacts",
+      "type": "boolean",
+      "default": false,
+      "description": "Some cities publish the person to call about a problem instead of the owner. Those rows always say so in Contact type."
+    },
+    "includeInactivePermits": {
+      "title": "Include expired, delinquent and closed permits",
+      "type": "boolean",
+      "default": false,
+      "description": "Off: only hosts with a current permit."
+    },
+    "includeApartmentsAndHotels": {
+      "title": "Include Texas apartments and hotels",
+      "type": "boolean",
+      "default": false,
+      "description": "The Texas hotel tax list also holds apartment buildings, hotels and campgrounds. They are left out unless you tick this."
+    },
+    "maxLeads": {
+      "title": "Maximum rows",
+      "type": "integer",
+      "minimum": 1,
+      "default": 100,
+      "description": "For the whole order. It is shared fairly between the places, newest permits first."
+    },
+    "cities": {
+      "title": "Permit list to search",
+      "type": "array",
+      "description": "Choose from 163 sources across 161 US jurisdictions. Sarasota County, FL gives state lodging licenses. Florida county results are not municipal approvals. Include city, unit and ZIP. Marin County comes from the county’s dated license list. Bedford includes active and expiring permits. St. Johns County, FL has two entries: state licenses, and the county's own registrations. A few lists are updated once a year or less: see \"List dates\" in the README.",
       "items": {
         "type": "string",
         "enum": [
@@ -20,6 +176,7 @@
           "new_orleans",
           "denver",
           "chicago",
+          "marin",
           "norfolk",
           "nashville",
           "osceola_county",
@@ -29,7 +186,6 @@
           "sacramento",
           "san_bernardino",
           "bend",
-          "aspen",
           "philadelphia",
           "albuquerque",
           "asheville",
@@ -39,9 +195,7 @@
           "scottsdale",
           "huntington_beach",
           "coconino",
-          "san_juan",
           "chattanooga",
-          "boston",
           "las_vegas",
           "kansas_city",
           "washington_dc",
@@ -128,10 +282,60 @@
           "taylor_county_fl",
           "wakulla_county_fl",
           "washington_county_fl",
-          "charleston_sc",
+          "hardee_county_fl",
+          "union_county_fl",
           "south_lake_tahoe_ca",
+          "snowmass_village_co",
+          "summit_county_ut",
+          "washington_city_ut",
+          "lake_havasu_city_az",
+          "yucca_valley_ca",
+          "mesquite_nv",
+          "northampton_ma",
+          "los_angeles_county_ca",
+          "stillwater_ok",
+          "paradise_valley_az",
+          "lake_county_mn",
+          "st_johns_county_fl_registry",
+          "belleville_il",
+          "millcreek_ut",
+          "greensboro_nc",
+          "tempe_az",
+          "virginia_beach_va",
+          "carlsbad_ca",
+          "hallandale_beach_fl",
+          "lauderdale_by_the_sea_fl",
+          "clark_county_nv",
+          "grove_ok",
+          "new_braunfels_tx",
+          "kennett_square_pa",
+          "shoreview_mn",
+          "rhode_island",
+          "steamboat_springs_co",
+          "sedona_az",
+          "indio_ca",
+          "traverse_city_mi",
+          "boulder_county_co",
+          "logan_ut",
+          "college_station_tx",
+          "newport_or",
+          "alpharetta_ga",
+          "placentia_ca",
+          "boone_county_ky",
+          "deerfield_beach_fl",
+          "warren_county_va",
+          "pearland_tx",
+          "ferndale_mi",
+          "lakeway_tx",
+          "merriam_ks",
+          "burlington_vt",
+          "burleson_tx",
+          "sarasota_city_fl",
+          "aspen",
+          "boston",
+          "charleston_sc",
           "columbia_sc",
-          "sarasota_city_fl"
+          "san_juan"
         ],
         "enumTitles": [
           "Minneapolis, MN",
@@ -143,6 +347,7 @@
           "New Orleans, LA",
           "Denver, CO",
           "Chicago, IL",
+          "Marin County, CA",
           "Norfolk, VA",
           "Nashville, TN",
           "Osceola County, FL",
@@ -152,7 +357,6 @@
           "Sacramento, CA",
           "San Bernardino County, CA",
           "Bend, OR",
-          "Aspen, CO",
           "Philadelphia, PA",
           "Albuquerque, NM",
           "Asheville, NC",
@@ -162,9 +366,7 @@
           "Scottsdale, AZ",
           "Huntington Beach, CA",
           "Coconino County, AZ",
-          "San Juan County, WA",
           "Chattanooga, TN",
-          "Boston, MA",
           "Las Vegas, NV",
           "Kansas City, MO",
           "Washington, DC",
@@ -251,27 +453,87 @@
           "Taylor County, FL",
           "Wakulla County, FL",
           "Washington County, FL",
-          "Charleston, SC",
+          "Hardee County, FL",
+          "Union County, FL",
           "South Lake Tahoe, CA",
-          "Columbia, SC",
-          "Sarasota, FL"
+          "Snowmass Village, CO",
+          "Summit County, UT",
+          "Washington City, UT",
+          "Lake Havasu City, AZ",
+          "Yucca Valley, CA",
+          "Mesquite, NV",
+          "Northampton, MA",
+          "Los Angeles County, CA",
+          "Stillwater, OK",
+          "Paradise Valley, AZ",
+          "Lake County, MN",
+          "St. Johns County, FL (county registrations)",
+          "Belleville, IL",
+          "Millcreek, UT",
+          "Greensboro, NC",
+          "Tempe, AZ",
+          "Virginia Beach, VA",
+          "Carlsbad, CA",
+          "Hallandale Beach, FL",
+          "Lauderdale-By-The-Sea, FL",
+          "Clark County, NV",
+          "Grove, OK",
+          "New Braunfels, TX",
+          "Kennett Square, PA",
+          "Shoreview, MN",
+          "Rhode Island (statewide registrations)",
+          "Steamboat Springs, CO",
+          "Sedona, AZ",
+          "Indio, CA",
+          "Traverse City, MI",
+          "Boulder County, CO",
+          "Logan, UT",
+          "College Station, TX",
+          "Newport, OR",
+          "Alpharetta, GA",
+          "Placentia, CA",
+          "Boone County, KY",
+          "Deerfield Beach, FL",
+          "Warren County, VA",
+          "Pearland, TX",
+          "Ferndale, MI",
+          "Lakeway, TX",
+          "Merriam, KS",
+          "Burlington, VT",
+          "Burleson, TX",
+          "Sarasota, FL (no longer covered)",
+          "Aspen, CO (no longer covered)",
+          "Boston, MA (no longer covered)",
+          "Charleston, SC (no longer covered)",
+          "Columbia, SC (no longer covered)",
+          "San Juan County, WA (no longer covered)"
         ]
+      }
+    },
+    "towns": {
+      "title": "Towns (Rhode Island only)",
+      "type": "array",
+      "description": "Rhode Island publishes one list for the whole state. Name one or more towns to get only those, for example Newport or Narragansett. Block Island is New Shoreham. Leave empty for the whole state.",
+      "items": {
+        "type": "string"
       },
-      "default": [
-        "orlando"
-      ],
-      "prefill": [
-        "orlando"
-      ],
-      "example": [
-        "orlando"
-      ]
+      "maxItems": 50,
+      "uniqueItems": true
+    },
+    "addresses": {
+      "title": "Addresses to check",
+      "type": "array",
+      "description": "Address evidence mode only. Enter 1-25 addresses, including units. Include the borough for NYC and the postal town for San Luis Obispo County. A review candidate is not an exact match. A match does not establish current authorization.",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "maxItems": 25
     },
     "status": {
       "title": "Permit status filter",
       "type": "string",
       "description": "Return all permits, or only currently-active licenses.",
-      "editor": "select",
       "enum": [
         "all",
         "active"
@@ -279,30 +541,88 @@
       "enumTitles": [
         "All permits",
         "Active only"
-      ],
-      "default": "all",
-      "prefill": "active"
+      ]
     },
     "maxRecordsPerCity": {
       "title": "Max records per city",
       "type": "integer",
-      "description": "Cap records per city (leave empty for the full registry).",
+      "description": "Registry-record mode only: cap records per city. Address evidence mode always checks the complete selected publisher query.",
       "minimum": 1,
-      "nullable": true,
-      "default": 50,
-      "prefill": 25
+      "nullable": true
     },
     "resolveJurisdiction": {
       "title": "Resolve governing jurisdiction",
       "type": "boolean",
-      "description": "Use coordinates and Census boundaries to distinguish an incorporated city from an unincorporated county area. Disable for a faster raw-source pull.",
-      "default": true
+      "description": "Use coordinates and Census boundaries to distinguish an incorporated city from an unincorporated county area. Disable for a faster raw-source pull."
     },
     "snapshot": {
       "title": "Monitor changes from a complete pull",
       "type": "boolean",
-      "description": "Persist a query-scoped baseline and compare it with the prior complete run. Requires maxRecordsPerCity to be cleared; capped results are rejected so they cannot create false disappearance alerts.",
-      "default": false
+      "description": "Persist a query-scoped baseline and compare it with the prior complete run. Clear Max records for city-wide monitoring. For a Denver watchlist, Max records may cover all requested IDs or be cleared. Partial results never advance monitoring."
+    },
+    "denverPublisher": {
+      "title": "Denver source (registry records only)",
+      "type": "string",
+      "description": "Keep the existing Colorado mirror, or select Denver's direct city feed for registry records with Denver selected. The direct feed has its own monitoring baseline and does not supply the multiple-license indicator.",
+      "enum": [
+        "state_mirror",
+        "city_direct"
+      ],
+      "enumTitles": [
+        "Colorado state mirror (existing)",
+        "Denver direct city feed"
+      ]
+    },
+    "denverExactPermitIds": {
+      "title": "Denver exact permit watchlist (optional)",
+      "type": "string",
+      "description": "Up to 50 full YYYY-BFN-NNNNNNN permits, one per line or comma-separated. Select Denver alone, Denver direct city feed, Registry records, and All records. Max records must cover the full watchlist or be cleared. Leave empty for the existing city-wide export.",
+      "maxLength": 2048
+    },
+    "marketSources": {
+      "title": "Authorized market observation sources",
+      "type": "array",
+      "description": "Market-evidence mode only. Provide 1-10 official, openly licensed, customer-authorized, or contracted sources and their observations. Every source must record an allowed commercial-use and redistribution basis; unresolved or prohibited rights fail closed.",
+      "minItems": 1,
+      "maxItems": 10,
+      "items": {
+        "type": "object"
+      }
+    },
+    "caseWorkflow": {
+      "title": "Create portable review cases",
+      "type": "boolean",
+      "description": "Address-evidence mode only. Writes a CASE-BUNDLE whose source decision, reviewer dispositions, and hash-chained transitions can be verified outside CivicDataForge. Raw addresses are not stored in the case file."
+    },
+    "priorCases": {
+      "title": "Prior customer-owned cases",
+      "type": "array",
+      "description": "Optional prior CASE-BUNDLE cases for continuity. Receipts are verified and a changed official-source decision reopens a resolved case.",
+      "maxItems": 25,
+      "items": {
+        "type": "object"
+      }
+    },
+    "caseActions": {
+      "title": "Audited case dispositions",
+      "type": "array",
+      "description": "Optional optimistic-lock transitions requiring case_id, expected_case_receipt, expected_version, to_status, actor_ref, reason, and at. Stale or forged writes fail closed.",
+      "maxItems": 100,
+      "items": {
+        "type": "object"
+      }
+    },
+    "webhookUrl": {
+      "title": "Case bundle webhook",
+      "type": "string",
+      "description": "Optional public HTTPS endpoint. Delivery uses a stable event ID, an HMAC signature, up to three attempts, and a redacted WEBHOOK-DELIVERY receipt."
+    },
+    "webhookSecret": {
+      "title": "Webhook signing secret",
+      "type": "string",
+      "description": "At least 16 characters. Used only to sign the exact webhook body and never written to output.",
+      "isSecret": true
     }
-  }
+  },
+  "description": "Pick places and press Start for a list of rental owners and managers. Permit lookup is further down."
 }

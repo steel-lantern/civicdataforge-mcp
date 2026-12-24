@@ -1,0 +1,211 @@
+{
+  "title": "SAM.gov Scraper: Government Contracts, Bids & RFPs",
+  "description": "Government contracts, bids and RFPs from SAM.gov, plus state, county, city, school and library bids and federal grants. Contacts with email and phone, due dates, files and moved deadlines.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keyword": {
+      "title": "What do you sell?",
+      "type": "string",
+      "description": "A comma means \"or\": janitorial, custodial. Quotes keep words together: \"roof repair\". Empty is fine when you pick a filter below."
+    },
+    "source": {
+      "title": "Where to look",
+      "type": "string",
+      "enum": [
+        "all",
+        "contracts",
+        "local",
+        "grants",
+        "both"
+      ],
+      "enumTitles": [
+        "Everything: federal, state, county, city, schools and grants",
+        "Federal contracts (SAM.gov)",
+        "State, county, city, school and library bids",
+        "Federal grants (Grants.gov)",
+        "Federal contracts and grants"
+      ],
+      "default": "both",
+      "description": "Schools and libraries in every state ask for internet, Wi-Fi and network services here too."
+    },
+    "list": {
+      "title": "Kind of notice",
+      "type": "string",
+      "enum": [
+        "open",
+        "solicitations",
+        "presolicitations",
+        "sources_sought",
+        "awards"
+      ],
+      "enumTitles": [
+        "Everything open to bid",
+        "Solicitations only",
+        "Presolicitations: coming soon",
+        "Sources sought: agencies asking who can do it",
+        "Awards: who won, and for how much"
+      ],
+      "default": "open",
+      "description": "Awards show the winner and the amount."
+    },
+    "maxResults": {
+      "title": "Maximum results",
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20000,
+      "default": 20,
+      "description": "You pay per result."
+    },
+    "states": {
+      "title": "States",
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "AL",
+          "AK",
+          "AZ",
+          "AR",
+          "CA",
+          "CO",
+          "CT",
+          "DE",
+          "DC",
+          "FL",
+          "GA",
+          "HI",
+          "ID",
+          "IL",
+          "IN",
+          "IA",
+          "KS",
+          "KY",
+          "LA",
+          "ME",
+          "MD",
+          "MA",
+          "MI",
+          "MN",
+          "MS",
+          "MO",
+          "MT",
+          "NE",
+          "NV",
+          "NH",
+          "NJ",
+          "NM",
+          "NY",
+          "NC",
+          "ND",
+          "OH",
+          "OK",
+          "OR",
+          "PA",
+          "RI",
+          "SC",
+          "SD",
+          "TN",
+          "TX",
+          "UT",
+          "VT",
+          "VA",
+          "WA",
+          "WV",
+          "WI",
+          "WY",
+          "PR",
+          "GU",
+          "VI"
+        ]
+      },
+      "description": "Where the work is. Empty means everywhere. Choose one state alone to get its longest lists in full (South Carolina, Washington)."
+    },
+    "dueWithinDays": {
+      "title": "Due within (days)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 730,
+      "description": "14 shows what closes in the next two weeks."
+    },
+    "dueAfterDays": {
+      "title": "Due no sooner than (days)",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 730,
+      "description": "10 leaves out bids you no longer have time for."
+    },
+    "setAside": {
+      "title": "Set-aside",
+      "type": "string",
+      "description": "Show only contracts reserved for your kind of business.",
+      "enum": [
+        "any",
+        "small_business",
+        "8a",
+        "hubzone",
+        "sdvosb",
+        "wosb",
+        "veteran",
+        "indian"
+      ],
+      "enumTitles": [
+        "Any",
+        "Small business",
+        "8(a)",
+        "HUBZone",
+        "Service-disabled veteran-owned",
+        "Women-owned",
+        "Veteran-owned (VA)",
+        "Indian-owned"
+      ],
+      "default": "any"
+    },
+    "naics": {
+      "title": "NAICS codes",
+      "type": "string",
+      "description": "Full codes or the first digits, separated by commas: 541512, 5616."
+    },
+    "psc": {
+      "title": "Product and service codes (PSC)",
+      "type": "string",
+      "description": "Full codes or the first letters: S201 for janitorial, D for IT, Z for building repair."
+    },
+    "agency": {
+      "title": "Agency contains",
+      "type": "string",
+      "description": "For example navy, veterans affairs, transportation or school district."
+    },
+    "excludeWords": {
+      "title": "Leave out",
+      "type": "string",
+      "description": "Bids with these words are dropped. A comma means \"or\"."
+    },
+    "solicitationNumbers": {
+      "title": "Solicitation numbers",
+      "type": "array",
+      "description": "Look up bids you already know, one per line."
+    },
+    "postedWithinDays": {
+      "title": "Posted within (days)",
+      "type": "integer",
+      "description": "How far back to read SAM.gov notices. A longer window also shows more of the deadline history.",
+      "default": 90,
+      "minimum": 1,
+      "maximum": 730
+    },
+    "watchlist": {
+      "title": "Watchlist name",
+      "type": "string",
+      "description": "Run the same name again: every deadline, status or revision change since last time is marked and comes first.",
+      "default": "federal-rfp"
+    },
+    "onlyNew": {
+      "title": "Only new or changed",
+      "type": "boolean",
+      "default": false,
+      "description": "You get, and pay for, only what this watchlist has not given you before, or what changed since."
+    }
+  }
+}

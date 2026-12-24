@@ -6,7 +6,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev --ignore-scripts \
     && npm cache clean --force
 
-COPY server.mjs server.json glama.json README.md LICENSE ./
+COPY server.mjs tools.json server.json glama.json README.md LICENSE ./
 COPY schemas ./schemas
 
 USER node

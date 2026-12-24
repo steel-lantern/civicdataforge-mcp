@@ -1,9 +1,9 @@
 {
   "name": "civicdataforge-mcp-gateway",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": false,
   "type": "module",
-  "description": "Installable stdio MCP gateway for sixteen CivicDataForge public-record and commercial data Actors.",
+  "description": "Installable stdio MCP gateway for sixteen CivicDataForge public-record products on Apify.",
   "engines": {
     "node": ">=22"
   },
@@ -14,6 +14,7 @@
     "server.mjs",
     "server.json",
     "glama.json",
+    "tools.json",
     "schemas/",
     "README.md",
     "LICENSE",
@@ -25,6 +26,8 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test test/*.test.mjs",
+    "sync": "node scripts/sync-schemas.mjs",
+    "sync:check": "node scripts/sync-schemas.mjs --check",
     "test:package-boundary": "node --test test/package-boundary.test.mjs"
   },
   "dependencies": {

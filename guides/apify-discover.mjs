@@ -5,10 +5,10 @@ import { pathToFileURL } from 'node:url';
 const catalog = JSON.parse(readFileSync(new URL('./apify-agent-catalog.json', import.meta.url), 'utf8'));
 const actors = catalog.sections.flatMap(section => section.entries);
 const aliases = {
-  'linkedin-ad-change-watch': ['linkedin ad change watch', 'linkedin ad changes', 'linkedin competitor ads', 'linkedin ad library', 'competitor linkedin ads'],
-  'rfp-amendment-alerts': ['rfp amendment', 'rfp amendments', 'solicitation amendment', 'solicitation revisions', 'bid deadline change'],
-  'permit-milestone-leads': ['nyc construction permit', 'nyc building permits', 'brooklyn plumbing permit', 'nyc permit milestones', 'nyc construction permit milestones'],
-  'ai-citation-qa': ['ai citation qa', 'ai citation audit', 'audit ai citations', 'broken ai citations', 'llm citation links'],
+  'sam-gov-bids-scraper': ['sam.gov', 'government contracts', 'government bids', 'rfp', 'rfps', 'rfp amendments', 'solicitation amendment', 'solicitation revisions', 'bid deadline change'],
+  'building-permits-scraper': ['building permit', 'construction permit', 'roofing permit', 'plumbing permit', 'nyc permit milestones', 'nyc construction permit milestones'],
+  'contractor-license-lookup': ['contractor license', 'licensed contractors', 'cslb'],
+  'fmcsa-carrier-authority-leads': ['fmcsa', 'usdot', 'mc number', 'motor carrier', 'trucking company', 'trucking companies', 'freight broker authority'],
   'str-permit-registry': ['orlando rental permit', 'municipal short term rental permit', 'city str permit'],
   'fl-dbpr-vacation-rentals': ['florida dbpr license', 'vacation rental license florida', 'cnd license', 'dwe license'],
   'restaurant-inspection-scores': ['restaurant inspection', 'chicago health inspection', 'restaurant health violation', 'restaurant health inspection'],
@@ -16,25 +16,11 @@ const aliases = {
   'texas-childcare-licensing': ['texas childcare', 'texas child care', 'hhsc operation'],
   'multistate-childcare-licensing': ['multistate childcare', 'child care license delaware', 'child care inspections connecticut'],
   'leie-exclusion-screening': ['oig exclusion', 'leie screening', 'npi exclusion'],
-  'india-company-registry': ['indian company cin', 'india company cin', 'gleif lei', 'mca company'],
-  'norway-company-evidence': ['norwegian company', 'norway organisation number', 'norway organization number'],
-  'cross-border-restricted-party-evidence': ['consolidated screening list', 'us trade screening', 'ita restricted party'],
+  'cross-border-restricted-party-evidence': ['consolidated screening list', 'us trade screening', 'ita restricted party', 'sanctions list', 'sanctions screening', 'ofac'],
   'epa-echo-facility-compliance': ['epa frs', 'epa echo', 'facility enforcement'],
-  'evidence-review-workflow': ['evidence review queue', 'government records case review'],
   'civicdataforge-evidence-gateway': ['government evidence gateway', 'government records mcp', 'civicdataforge mcp gateway'],
   'nyc-film-permits': ['nyc film permit', 'new york city filming', 'manhattan film permit'],
   'la-film-permits': ['west hollywood film permit', 'west hollywood filming'],
-  'music-publishing-splits': ['songwriter share', 'music publisher split', 'mlc song', 'iswc lookup'],
-  'devto-publication-evidence': ['dev.to publication status', 'dev article publication', 'dev article status'],
-  'earth-observation-evidence': ['nasa hls', 'copernicus sentinel', 'satellite scene metadata'],
-  'civic-telemetry-spine': ['us earthquake feed', 'us water feed', 'india sachet', 'public safety alerts india'],
-  'job-feed-cleanup': ['greenhouse job feed', 'lever job feed', 'ashby job feed', 'job feed deduplication'],
-  'ad-to-offer-tracker': ['ad landing page offer', 'ad to offer', 'offer change from ad'],
-  'used-equipment-sold-comps': ['used equipment sold comps', 'equipment sold price', 'completed equipment sales'],
-  'amazon-review-defect-alerts': ['amazon review defect', 'child asin review', 'amazon defect topic'],
-  'retail-price-stock-watch': ['retail price and stock', 'barcode stock', 'compare retail offers'],
-  'mobile-release-incident-feed': ['mobile release incident feed', 'reviews after a mobile app release', 'mobile app release reviews', 'app release review changes'],
-  'commercial-lease-change-watch': ['commercial lease change watch', 'commercial lease availability and rent changes', 'commercial suite lease changes', 'compare commercial lease listings']
 };
 const normalize = value => String(value).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const noRun = { startsRun: false, retrievesEvidence: false, authorizesSpend: false };

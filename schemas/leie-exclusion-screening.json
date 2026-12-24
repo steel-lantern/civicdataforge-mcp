@@ -1,31 +1,64 @@
 {
-  "title": "Healthcare exclusion screening input",
+  "title": "Healthcare exclusion check",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "mode": {
-      "title": "Mode",
+      "title": "What to do",
       "type": "string",
-      "description": "screen checks people/entities and returns evidence records; filter pulls source LEIE records with provenance.",
-      "editor": "select",
+      "description": "Check your names, or list exclusions by state and specialty.",
       "enum": [
         "screen",
         "filter"
       ],
       "enumTitles": [
-        "Screen a list",
-        "Filter the LEIE list"
+        "Check my names",
+        "List exclusions"
       ],
-      "default": "screen",
-      "prefill": "filter"
+      "default": "screen"
+    },
+    "names": {
+      "title": "Names to check",
+      "type": "string",
+      "description": "One person or company per line, up to 5,000. You may add birth date, state, NPI or your own reference after a | sign: Jane Doe | 1970-05-31 | NC."
+    },
+    "csvUrl": {
+      "title": "Address of a CSV file",
+      "type": "string",
+      "description": "Web address of a CSV file or open Google Sheet with a column name, or first name and last name. Columns date of birth, NPI, state and ID are used too."
+    },
+    "stateLists": {
+      "title": "State lists",
+      "type": "array",
+      "uniqueItems": true,
+      "description": "Checked together with the federal list.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "ny"
+        ],
+        "enumTitles": [
+          "New York State Medicaid Exclusion List"
+        ]
+      },
+      "default": [
+        "ny"
+      ]
+    },
+    "minimumScore": {
+      "title": "Minimum score",
+      "type": "integer",
+      "description": "75 finds every listed person by first and last name. Use 70 to catch more typing slips in short names, 85 for the same first and last name only.",
+      "minimum": 65,
+      "maximum": 100,
+      "default": 75
     },
     "screenList": {
-      "title": "People / entities to screen",
+      "title": "People and companies with details (JSON)",
       "type": "array",
-      "description": "For screen mode. Each item: { \"name\": \"JOHN SMITH\" or \"ACME HOME HEALTH\", \"npi\": \"1234567893\" (optional valid test NPI), \"state\": \"NC\" (optional), \"ref\": \"your-id\" (optional) }. Name-only matches are normalized exact-name candidates, constrained by state when supplied, and require human review.",
-      "editor": "json",
+      "description": "For systems that send data: { \"name\": \"Jane Doe\", \"dob\": \"1970-05-31\", \"npi\": \"1234567893\", \"state\": \"NC\", \"ref\": \"your-id\" }. Only the name or the NPI is needed. Up to 5,000 per order.",
       "default": [],
-      "maxItems": 500,
+      "maxItems": 5000,
       "items": {
         "type": "object",
         "properties": {
@@ -33,93 +66,128 @@
             "title": "Name",
             "type": "string",
             "minLength": 1,
-            "description": "Person or entity name. Required when NPI is omitted."
+            "description": "First and last name in either order, or a company name. A middle name is welcome and not needed."
+          },
+          "dob": {
+            "title": "Date of birth",
+            "type": "string",
+            "description": "1970-05-31 or 05/31/1970. With the right name it gives a Match; another date lowers the score and never hides the person."
           },
           "npi": {
             "title": "NPI",
             "type": "string",
             "pattern": "^[0-9]{10}$",
-            "description": "Optional 10-digit NPI. The Actor also validates the NPI check digit and rejects invalid values."
+            "description": "10-digit NPI. The strongest match."
           },
           "state": {
             "title": "State",
             "type": "string",
-            "pattern": "^[A-Za-z]{2}$",
-            "description": "Optional two-letter state used to constrain name candidates."
+            "description": "State code or name. Another state on the list lowers the score and never hides the person."
           },
           "ref": {
-            "title": "Caller reference",
+            "title": "Your reference",
             "type": "string",
-            "description": "Optional caller reference returned with the evidence record."
+            "description": "Your own ID, returned in the row."
           }
         }
       }
     },
     "enrichNpi": {
-      "title": "Resolve identity with CMS NPPES",
+      "title": "Add NPI Registry details",
       "type": "boolean",
-      "description": "Look up matched LEIE NPIs or a caller-supplied NPI in the official CMS registry and return explainable correlation signals. NPI status is not licensure or eligibility.",
+      "description": "Looks up matched federal records and the NPIs you send in the CMS NPI Registry.",
       "default": true
     },
     "maxNpiLookups": {
-      "title": "Maximum CMS NPI lookups",
+      "title": "Most NPI Registry look-ups",
       "type": "integer",
-      "description": "Caps NPPES calls per run. Remaining rows still receive LEIE results and show that enrichment was skipped.",
+      "description": "Names from your order to look up in the NPI Registry. The exclusion check itself always covers every name.",
       "minimum": 0,
       "maximum": 25,
       "default": 10
     },
     "includeSam": {
-      "title": "Also check SAM.gov active exclusions",
+      "title": "Also check SAM.gov",
       "type": "boolean",
-      "description": "Opt in to the official GSA SAM.gov Exclusions API. Requires your own public SAM.gov API key.",
+      "description": "Checks active SAM.gov exclusions with your own free SAM.gov key.",
       "default": false
     },
     "samApiKey": {
-      "title": "SAM.gov API key",
+      "title": "Your SAM.gov key",
       "type": "string",
-      "description": "Caller-supplied SAM.gov public API key. Required only when includeSam is enabled; never returned in output.",
-      "editor": "textfield",
+      "description": "Needed only for SAM.gov. It is never written to the results.",
       "isSecret": true
     },
     "maxSamQueries": {
-      "title": "Maximum SAM.gov queries",
+      "title": "Most SAM.gov checks",
       "type": "integer",
-      "description": "Caps SAM.gov calls per run to respect the official API's role-dependent rate limits.",
+      "description": "Up to 10 names per order. Names after that say Not fully checked.",
       "minimum": 0,
       "maximum": 10,
       "default": 10
     },
     "state": {
-      "title": "State (filter mode)",
+      "title": "State (for listing)",
       "type": "string",
-      "description": "Two-letter state code, for example TX.",
-      "editor": "textfield",
-      "nullable": true,
-      "prefill": "FL"
+      "description": "Two-letter code or name, for example TX or Texas.",
+      "nullable": true
     },
     "specialty": {
-      "title": "Specialty (filter mode)",
+      "title": "Specialty (for listing)",
       "type": "string",
-      "description": "Substring match on specialty, such as NURSING, PHARMACY, or HOME HEALTH.",
-      "editor": "textfield",
+      "description": "A word in the specialty, such as NURSE, PHARMACY or HOME HEALTH.",
       "nullable": true
     },
     "exclusionType": {
-      "title": "Exclusion type (filter mode)",
+      "title": "Exclusion code (for listing)",
       "type": "string",
-      "description": "OIG exclusion authority code, such as 1128a1 or 1128b5.",
-      "editor": "textfield",
+      "description": "For example 1128a1 for program-related crimes or 1128b4 for a lost license.",
       "nullable": true
     },
     "maxRecords": {
-      "title": "Max records (filter mode)",
+      "title": "Most records (for listing)",
       "type": "integer",
-      "description": "Caps LEIE records returned in filter mode.",
+      "description": "The final message says how many fit in all.",
       "minimum": 1,
       "nullable": true,
-      "default": 100,
-      "prefill": 50
+      "default": 100
+    },
+    "caseWorkflow": {
+      "title": "Keep review cases",
+      "type": "boolean",
+      "description": "Saves a CASE-BUNDLE file with one review case per name, for up to 500 names.",
+      "default": false
+    },
+    "priorCases": {
+      "title": "Earlier review cases",
+      "type": "array",
+      "description": "Cases from an earlier CASE-BUNDLE. A case reopens when its result has changed.",
+      "default": [],
+      "maxItems": 500,
+      "items": {
+        "type": "object"
+      }
+    },
+    "caseActions": {
+      "title": "Review decisions",
+      "type": "array",
+      "description": "Each needs case_id, expected_case_receipt, expected_version, to_status, actor_ref, reason and at.",
+      "default": [],
+      "maxItems": 500,
+      "items": {
+        "type": "object"
+      }
+    },
+    "webhookUrl": {
+      "title": "Send review cases to",
+      "type": "string",
+      "description": "Public https address that receives the CASE-BUNDLE file."
+    },
+    "webhookSecret": {
+      "title": "Signing secret",
+      "type": "string",
+      "description": "At least 16 characters, used to sign what is sent. Never written to the results.",
+      "isSecret": true
     }
   }
 }

@@ -1,9 +1,9 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.steel-lantern/civicdataforge",
-  "title": "CivicDataForge: Permit, License & Inspection Evidence",
-  "description": "No-key city STR permit checks. Source-linked Florida licenses, inspections and registry evidence.",
-  "version": "1.4.5",
+  "title": "CivicDataForge: US Permits, Licenses & Public Records",
+  "description": "Free rental permit check, plus permits, licenses, trucking, bids, sanctions and company records.",
+  "version": "1.6.0",
   "repository": {
     "url": "https://github.com/steel-lantern/civicdataforge-mcp",
     "source": "github"

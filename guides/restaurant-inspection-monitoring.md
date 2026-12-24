@@ -1,17 +1,18 @@
 # Export and monitor official restaurant inspections
 
-Use CivicDataForge’s Restaurant Health Inspection & Violation Lookup to export official inspection records across seven supported U.S. jurisdictions. Use the city and business-name filters for discovery, then use an exact publisher-issued establishment ID to compare a location’s inspections over time. [Open the Actor](https://apify.com/civicdataforge/restaurant-inspection-scores)
+Use CivicDataForge’s restaurant data tool to list new restaurants, failed inspections or full inspection records in 13 U.S. places. Use the place and name filters for discovery, then use an exact publisher-issued establishment ID to compare a location’s inspections over time. The exact comparison works in seven places: New York City, Chicago, Austin, Cincinnati, Boulder County, Montgomery County and King County. [Open the Actor](https://apify.com/civicdataforge/restaurant-inspection-scores)
 
-The Actor price is **$2 per 1,000 verified dataset records** across Apify tiers, plus a startup event of $0.00005 per GB of run memory with a one-event minimum. A publisher may report separate violation rows for a single inspection. The Pricing tab carries the current event terms. [Check live pricing](https://apify.com/civicdataforge/restaurant-inspection-scores/pricing)
+The price shown on the listing on December 24, 2026 is **$2 per 1,000 rows** across Apify tiers, plus a small startup event. A publisher may report separate violation rows for a single inspection. The Pricing tab carries the current event terms. [Check live pricing](https://apify.com/civicdataforge/restaurant-inspection-scores/pricing)
 
 ## Export five Chicago records
 
-Open the Chicago example, set the maximum to five, and run it. Review each inspection date, result, publisher ID, and source reference. Keep the original local label in exports used by other teams. [Chicago example](https://apify.com/civicdataforge/restaurant-inspection-scores/examples/get-latest-chicago-restaurant-inspections) · [City of Chicago data](https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5)
+Run this small input, or open the Chicago example. Review each inspection date, result, publisher ID, and source reference. Keep the original local label in exports used by other teams. [Chicago example](https://apify.com/civicdataforge/restaurant-inspection-scores/examples/get-latest-chicago-restaurant-inspections) · [City of Chicago data](https://data.cityofchicago.org/Health-Human-Services/Food-Inspections/4ijn-s7e5)
 
 ```json
 {
+  "list": "inspections",
   "cities": ["chicago"],
-  "maxRecordsPerCity": 5
+  "maxRows": 5
 }
 ```
 

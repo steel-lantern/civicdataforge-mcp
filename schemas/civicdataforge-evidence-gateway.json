@@ -1,22 +1,209 @@
 {
-  "title": "CivicDataForge evidence gateway input",
-  "description": "Route a U.S., India, global screening, EPA, or China-facing evidence task through one receipt-bound contract.",
+  "title": "Ask one public-records question",
+  "description": "Choose the question, then give the address, company or area it is about. The other boxes are optional.",
   "type": "object",
   "schemaVersion": 1,
   "properties": {
     "task": {
-      "title": "Evidence task",
+      "title": "Question",
       "type": "string",
-      "enum": ["us_property_decision", "india_company_evidence", "india_supplier_pack", "restricted_party_screening", "epa_facility_evidence", "earth_observation_evidence", "china_counterparty_intake"]
+      "description": "What you want to know. One question per run.",
+      "enum": [
+        "us_property_decision",
+        "india_company_evidence",
+        "india_supplier_pack",
+        "restricted_party_screening",
+        "epa_facility_evidence",
+        "earth_observation_evidence",
+        "area_multimodal_evidence",
+        "china_counterparty_intake"
+      ],
+      "enumTitles": [
+        "Does this US address have a short-term rental permit?",
+        "What does India's company register say about this company?",
+        "India supplier file: the company record plus your own papers",
+        "Is this name on a US restricted-party list?",
+        "What does the EPA have on this facility?",
+        "Which satellite images cover this area? (not open to the public yet)",
+        "What is happening in this area? (not open to the public yet)",
+        "China supplier file: your papers plus a US restricted-party check"
+      ],
+      "default": "us_property_decision"
     },
-    "subject": { "title": "Exact subject identifiers", "type": "object", "additionalProperties": true },
-    "evidence": { "title": "Rights-labeled customer or licensed evidence", "type": "array", "items": { "type": "object", "additionalProperties": true }, "default": [] },
-    "purpose": { "title": "Purpose", "type": "string" },
-    "retentionDays": { "title": "Packet retention days", "type": "integer", "minimum": 0, "maximum": 365, "default": 30 },
-    "previousReceiptHash": { "title": "Previous evidence-state receipt", "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
-    "transactionGate": { "title": "Include caller-policy transaction state", "type": "boolean", "default": false },
-    "screenRestrictedParties": { "title": "Screen China-facing subject against the U.S. ITA CSL", "type": "boolean", "default": true },
-    "batchReference": { "title": "Customer batch reference", "type": "string", "maxLength": 120 }
+    "subject": {
+      "title": "Who or what it is about",
+      "type": "object",
+      "description": "Rental permit: address, city, state. India: cin. Restricted parties: name. EPA: frsId or facilityName. Satellite images: bbox as [west, south, east, north]. Area: bbox, country, state. China: chineseLegalName, uscc."
+    },
+    "purpose": {
+      "title": "Why you are asking",
+      "type": "string",
+      "description": "Needed for the India supplier file and the China supplier file. It is copied into the answer."
+    },
+    "batchReference": {
+      "title": "Your own reference",
+      "type": "string",
+      "description": "An order or case number of yours. It is copied into the answer.",
+      "maxLength": 120
+    },
+    "previousReceiptHash": {
+      "title": "Fingerprint of an earlier answer",
+      "type": "string",
+      "description": "Paste evidence_state_receipt_hash from an earlier answer, and this one tells you whether anything changed.",
+      "pattern": "^sha256:[a-f0-9]{64}$"
+    },
+    "earthObservationSources": {
+      "title": "Satellite catalogs",
+      "type": "array",
+      "description": "For the two area questions. Leave empty for all four.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "nasa_hls_landsat",
+          "nasa_hls_sentinel",
+          "copernicus_sentinel_2_l2a",
+          "copernicus_sentinel_1_grd"
+        ],
+        "enumTitles": [
+          "NASA HLS, Landsat",
+          "NASA HLS, Sentinel-2",
+          "Copernicus Sentinel-2",
+          "Copernicus Sentinel-1 radar"
+        ]
+      }
+    },
+    "maxItemsPerSource": {
+      "title": "Images from each catalog",
+      "type": "integer",
+      "description": "The most images to list from each satellite catalog, newest first.",
+      "minimum": 1,
+      "maximum": 100,
+      "default": 10
+    },
+    "maxCloudCover": {
+      "title": "Most cloud allowed, %",
+      "type": "number",
+      "description": "Leaves out cloudier images, where the catalog gives cloud cover.",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "telemetrySources": {
+      "title": "Alerts and sensors",
+      "type": "array",
+      "description": "For the area question. Leave empty for all that fit the country.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "nws_alerts",
+          "usgs_earthquakes",
+          "usgs_water",
+          "india_sachet_alerts"
+        ],
+        "enumTitles": [
+          "US weather alerts",
+          "Earthquakes",
+          "US river levels and flow",
+          "India disaster alerts"
+        ]
+      }
+    },
+    "earthquakeWindow": {
+      "title": "Earthquakes in the last",
+      "type": "string",
+      "description": "How far back to look for earthquakes.",
+      "enum": [
+        "hour",
+        "day",
+        "week",
+        "month"
+      ],
+      "enumTitles": [
+        "Hour",
+        "Day",
+        "Week",
+        "Month"
+      ],
+      "default": "day"
+    },
+    "minMagnitude": {
+      "title": "Smallest earthquake",
+      "type": "number",
+      "description": "Leaves out earthquakes below this magnitude.",
+      "minimum": -1,
+      "maximum": 10,
+      "default": 1
+    },
+    "maxRecordsPerSource": {
+      "title": "Records from each alert or sensor source",
+      "type": "integer",
+      "description": "The most records to take from each one.",
+      "minimum": 1,
+      "maximum": 1000,
+      "default": 250
+    },
+    "waterParameterCodes": {
+      "title": "River measurements",
+      "type": "array",
+      "description": "USGS codes. 00060 is flow and 00065 is water level.",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "00060",
+        "00065"
+      ]
+    },
+    "snapshot": {
+      "title": "Save the alert and sensor data",
+      "type": "boolean",
+      "description": "Keeps a copy of what was read in the storage of the run that read it.",
+      "default": true
+    },
+    "screenRestrictedParties": {
+      "title": "China supplier: also check US restricted-party lists",
+      "type": "boolean",
+      "description": "Looks the Chinese name up in the US Consolidated Screening List.",
+      "default": true
+    },
+    "evidence": {
+      "title": "Your own papers",
+      "type": "array",
+      "description": "For the two supplier files: licenses, certificates and the like. Each needs label, sourceAuthority, accessMode, and either its content or its sha256. The answer lists a fingerprint of each paper, never its content.",
+      "items": {
+        "type": "object"
+      },
+      "default": []
+    },
+    "retentionDays": {
+      "title": "Days you plan to keep the answer",
+      "type": "integer",
+      "description": "Written into the answer as a note. It does not delete anything.",
+      "minimum": 0,
+      "maximum": 365,
+      "default": 0
+    },
+    "transactionGate": {
+      "title": "Add a ready or not ready flag",
+      "type": "boolean",
+      "description": "Adds one field your software can branch on: the records are complete, need a person, or could not be read.",
+      "default": false
+    },
+    "sourceRightsPassports": {
+      "title": "Data rights records",
+      "type": "array",
+      "description": "Advanced. What you are allowed to do with data that crosses a border. Send it together with the delivery request below.",
+      "items": {
+        "type": "object"
+      }
+    },
+    "exchangeRequest": {
+      "title": "Cross-border delivery request",
+      "type": "object",
+      "description": "Advanced. exchangeId, destinationCountry, recipientClass and requestedOperations, checked against the data rights records above."
+    }
   },
-  "required": ["task", "subject"]
+  "required": [
+    "task",
+    "subject"
+  ]
 }
